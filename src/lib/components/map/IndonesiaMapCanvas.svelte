@@ -3,6 +3,7 @@
   import 'leaflet/dist/leaflet.css';
   import type LType from 'leaflet';
   import { PROVINCE_COORDS } from '#lib/data';
+  import { getChartPalette } from '#lib/utils/theme';
   import { themeStore } from '#lib/stores/theme.svelte';
   import VSegmented from '#lib/components/ui/navigation/VSegmented.svelte';
 
@@ -54,7 +55,7 @@
   const createPinIcon = () =>
     L!.divIcon({
       className: 'vexa-map-pin',
-      html: `<div style="width:16px;height:16px;border-radius:9999px;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 4px var(--primary-ring), 0 4px 12px rgba(0,0,0,0.28);"></div>`,
+      html: `<div style="width:16px;height:16px;border-radius:9999px;background:var(--primary);border:3px solid var(--bg-card);box-shadow:0 0 0 4px var(--primary-ring), 0 4px 12px rgba(0,0,0,0.28);"></div>`,
       iconSize: [16, 16],
       iconAnchor: [8, 8]
     });
@@ -103,6 +104,11 @@
     if (hotspotLayer) hotspotLayer.remove();
     hotspotLayer = L.layerGroup().addTo(map);
 
+    const palette = getChartPalette(
+      themeStore.config.mode,
+      themeStore.config.preset,
+      themeStore.config.customColor
+    );
     for (const item of hotspots) {
       const pos = PROVINCE_COORDS[item.id];
       if (!pos) continue;
@@ -110,9 +116,9 @@
       const radius = Math.max(7, Math.round(item.volume / 24));
       const circle = L.circleMarker(pos, {
         radius: isSel ? radius + 3 : radius,
-        color: '#ffffff',
+        color: palette.card,
         weight: isSel ? 2.5 : 1.5,
-        fillColor: isSel ? '#10b981' : '#3b82f6',
+        fillColor: isSel ? palette.success : palette.info,
         fillOpacity: isSel ? 0.85 : 0.42
       });
       circle.bindTooltip(

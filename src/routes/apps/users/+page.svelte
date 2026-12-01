@@ -118,7 +118,7 @@
   >
     {#snippet actions()}
       <VBadge variant={vexaClient.mode === 'live' ? 'success' : 'neutral'}>
-        SDK: {vexaClient.mode === 'live' ? 'Live Syathir API' : 'Mock Mode'}
+        SDK: {vexaClient.mode === 'live' ? 'Live API' : 'Mock Mode'}
       </VBadge>
     {/snippet}
   </VPageHeader>
@@ -233,7 +233,7 @@
   <VModal
     bind:open={modalOpen}
     title="Add New User"
-    description="Validated via @vexa/sdk (Syathir HTTP 422 contract)."
+    description="Validated with Zod schema and HTTP 422 field error mapping."
   >
     <form class="space-y-3.5" onsubmit={addUser}>
       {#if formMessage}

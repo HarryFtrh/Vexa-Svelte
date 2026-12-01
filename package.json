@@ -1,6 +1,6 @@
 {
   "name": "vexa-svelte",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "description": "Standalone SvelteKit + Svelte 5 + Tailwind CSS v4 Enterprise SaaS Admin Dashboard Template",

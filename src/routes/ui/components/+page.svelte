@@ -158,9 +158,9 @@
             <VCopyButton value="npm run build" label="Copy cmd" />
           </div>
           <div class="flex flex-wrap items-center gap-3">
-            <VAvatar initials="HA" color="#6366f1" size="sm" />
-            <VAvatar initials="VR" color="#10b981" size="md" />
-            <VAvatar initials="SV" color="#f59e0b" size="lg" />
+            <VAvatar initials="HA" color="var(--primary)" size="sm" />
+            <VAvatar initials="VR" color="var(--success)" size="md" />
+            <VAvatar initials="SV" color="var(--warning)" size="lg" />
             <VSegmented bind:value={demoSegment} options={['Monthly', 'Annual']} />
           </div>
         </div>

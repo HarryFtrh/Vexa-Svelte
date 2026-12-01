@@ -81,7 +81,7 @@
         <VBadge variant="info">Syncing...</VBadge>
       {/if}
       <VBadge variant={vexaClient.mode === 'live' ? 'success' : 'neutral'}>
-        SDK: {vexaClient.mode === 'live' ? 'Live Syathir API' : 'Mock Mode'}
+        SDK: {vexaClient.mode === 'live' ? 'Live API' : 'Mock Mode'}
       </VBadge>
     {/snippet}
   </VPageHeader>
