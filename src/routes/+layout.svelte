@@ -2,6 +2,7 @@
   import '@fontsource-variable/public-sans';
   import '../app.css';
   import { onMount, type Snippet } from 'svelte';
+  import { QueryClient, QueryClientProvider } from '@tanstack/svelte-query';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { startAutoTranslate } from '#lib/utils/theme';
@@ -14,6 +15,16 @@
   import { abilityStore } from '#lib/stores/ability.svelte';
 
   let { children }: { children: Snippet } = $props();
+
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 30_000,
+        retry: 1,
+        refetchOnWindowFocus: false
+      }
+    }
+  });
 
   onMount(() => startAutoTranslate(loadLocale()));
 
@@ -31,14 +42,16 @@
   let isBlank = $derived(page.url.pathname.startsWith('/auth/') || page.url.pathname.startsWith('/errors/'));
 </script>
 
-{#if isBlank}
-  {@render children()}
-{:else}
-  <DashboardShell>
+<QueryClientProvider client={queryClient}>
+  {#if isBlank}
     {@render children()}
-  </DashboardShell>
-{/if}
+  {:else}
+    <DashboardShell>
+      {@render children()}
+    </DashboardShell>
+  {/if}
 
-<VToaster />
-<VDialogHost />
-<VNetworkBanner />
+  <VToaster />
+  <VDialogHost />
+  <VNetworkBanner />
+</QueryClientProvider>

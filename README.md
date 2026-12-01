@@ -8,7 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-A modern, standalone **SvelteKit + Svelte 5 (Runes) + Tailwind CSS v4** enterprise SaaS admin dashboard template with **48 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and static SPA deployment out of the box.
+A modern, standalone **SvelteKit + Svelte 5 (Runes) + Tailwind CSS v4** enterprise SaaS admin dashboard template with **51 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and static SPA deployment out of the box.
 
 > Looking for the Vue 3 version? Check out **[vexa-vue](https://github.com/HarryFtrh/vexa-vue)**.
 
