@@ -1,14 +1,14 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { page } from '$app/state';
   import { VexaValidationError } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
+  import { validateResetPassword } from '#lib/utils/validation';
   import { toast } from '#lib/stores/toast.svelte';
   import { KeyRound } from '@lucide/svelte';
   import { VAlert, VAuthShell, VButton, VInput } from '#lib/components/ui';
 
-  let email = $state(page.url.searchParams.get('email') || 'harry@vexa.dev');
-  let token = $state(page.url.searchParams.get('token') || 'rst_vexa_demo_token');
+  let email = $state('harry@vexa.dev');
+  let token = $state('rst_vexa_demo_token');
   let password = $state('');
   let passwordConfirmation = $state('');
   let loading = $state(false);
@@ -17,15 +17,23 @@
 
   const submitReset = async (e: Event) => {
     e.preventDefault();
-    loading = true;
     errorMsg = '';
     fieldErrors = {};
+    const check = validateResetPassword({ password, confirm: passwordConfirmation });
+    if (!check.ok) {
+      fieldErrors = {
+        password: check.errors.password ?? [],
+        password_confirmation: check.errors.confirm ?? []
+      };
+      return;
+    }
+    loading = true;
     try {
       await vexaClient.auth.resetPassword({
         token,
         email,
-        password,
-        password_confirmation: passwordConfirmation
+        password: check.data.password,
+        password_confirmation: check.data.confirm
       });
       toast.success('Password updated', { description: 'You can now sign in with your new password.' });
       goto('/auth/login');
@@ -45,34 +53,32 @@
 <VAuthShell
   title="Set new password"
   subtitle="Minimum 8 characters with uppercase, number, and symbol"
-  brandLabel="Vexa Auth"
+  brandLabel="Vexa"
 >
   {#snippet logoIcon()}
-    <KeyRound size={18} />
+    <KeyRound size={16} />
   {/snippet}
 
   {#if errorMsg}
     <VAlert variant="danger" description={errorMsg} />
   {/if}
 
-  <form class="space-y-4" onsubmit={submitReset}>
-    <VInput id="rst-email" bind:value={email} label="Account Email" type="email" required />
-    <VInput id="rst-token" bind:value={token} label="Reset Token" required />
+  <form class="space-y-4" novalidate onsubmit={submitReset}>
+    <VInput bind:value={email} label="Account Email" type="email" floating required />
+    <VInput bind:value={token} label="Reset Token" floating required />
     <VInput
-      id="rst-pass"
       bind:value={password}
       label="New Password (min. 8 chars)"
       type="password"
-      placeholder="••••••••"
+      floating
       required
       error={fieldErrors.password}
     />
     <VInput
-      id="rst-confirm"
       bind:value={passwordConfirmation}
       label="Confirm New Password"
       type="password"
-      placeholder="••••••••"
+      floating
       required
       error={fieldErrors.password_confirmation}
     />

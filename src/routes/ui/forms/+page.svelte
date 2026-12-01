@@ -113,20 +113,13 @@
 
       {#if step === 1}
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <VInput id="wiz-user" bind:value={form.username} label="Username" placeholder="johndoe" required />
-          <VInput
-            id="wiz-email"
-            bind:value={form.email}
-            label="Email"
-            type="email"
-            placeholder="john@vexa.dev"
-            required
-          />
+          <VInput id="wiz-user" bind:value={form.username} label="Username" floating required />
+          <VInput id="wiz-email" bind:value={form.email} label="Email" type="email" floating required />
         </div>
       {:else if step === 2}
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <VInput id="wiz-first" bind:value={form.firstName} label="First Name" placeholder="John" required />
-          <VInput id="wiz-last" bind:value={form.lastName} label="Last Name" placeholder="Doe" required />
+          <VInput id="wiz-first" bind:value={form.firstName} label="First Name" floating required />
+          <VInput id="wiz-last" bind:value={form.lastName} label="Last Name" floating required />
           <VSelect
             id="wiz-country"
             bind:value={form.country}
