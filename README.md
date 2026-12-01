@@ -53,9 +53,22 @@ A modern, standalone **SvelteKit + Svelte 5 (Runes) + Tailwind CSS v4** enterpri
 
 ## Quick Start
 
+### Full Version (`main`)
+
 ```bash
 git clone https://github.com/HarryFtrh/Vexa-Svelte.git
 cd Vexa-Svelte
+npm install
+npm run dev
+```
+
+### Starter Kit (`starter` — Clean, No Demo Routes)
+
+Includes all 48 Svelte 5 UI components, Theme Studio, TanStack Table v9, Floating UI, AutoAnimate, and Zod Login with all demo routes stripped out:
+
+```bash
+git clone -b starter https://github.com/HarryFtrh/Vexa-Svelte.git my-app
+cd my-app
 npm install
 npm run dev
 ```
