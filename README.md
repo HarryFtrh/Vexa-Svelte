@@ -1,14 +1,24 @@
 # Vexa Dashboard — Svelte 5
 
+![CI](https://github.com/HarryFtrh/Vexa-Svelte/actions/workflows/ci.yml/badge.svg)
 ![Svelte 5](https://img.shields.io/badge/Svelte-5-ff3e00?logo=svelte&logoColor=white)
 ![SvelteKit](https://img.shields.io/badge/SvelteKit-3-ff3e00?logo=svelte&logoColor=white)
 ![Vite 8](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 ![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?logo=tailwindcss&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 A modern, standalone **SvelteKit + Svelte 5 (Runes) + Tailwind CSS v4** enterprise SaaS admin dashboard template with **48 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and static SPA deployment out of the box.
 
 > Looking for the Vue 3 version? Check out **[vexa-vue](https://github.com/HarryFtrh/vexa-vue)**.
+
+---
+
+## Preview
+
+| Dark Mode — Analytics Dashboard | Light Mode — Data Tables (TanStack v9) |
+| --- | --- |
+| ![Vexa Svelte Dark Mode Analytics](docs/preview-dark.png) | ![Vexa Svelte Light Mode Data Tables](docs/preview-light.png) |
 
 ---
 
