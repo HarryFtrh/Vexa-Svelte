@@ -7,6 +7,7 @@ export { default as VEChart } from './VEChart.svelte';
 export { default as VEmptyState } from './VEmptyState.svelte';
 export { default as VFileUpload } from './VFileUpload.svelte';
 export { default as VImageGallery } from './VImageGallery.svelte';
+export { default as VQrCode } from './VQrCode.svelte';
 export { default as VMultiSelect } from './VMultiSelect.svelte';
 export { default as VRichEditor } from './VRichEditor.svelte';
 export { default as VSearchInput } from './VSearchInput.svelte';

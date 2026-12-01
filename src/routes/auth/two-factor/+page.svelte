@@ -5,7 +5,7 @@
   import { validateTwoFactor } from '#lib/utils/validation';
   import { toast } from '#lib/stores/toast.svelte';
   import { ShieldCheck } from '@lucide/svelte';
-  import { VAlert, VAuthShell, VButton, VInput } from '#lib/components/ui';
+  import { VAlert, VAuthShell, VButton, VInput, VQrCode } from '#lib/components/ui';
 
   let useRecovery = $state(false);
   let otpCode = $state('');
@@ -56,6 +56,19 @@
 
   {#if errorMsg}
     <VAlert variant="danger" description={errorMsg} />
+  {/if}
+
+  {#if !useRecovery}
+    <div
+      class="flex flex-col items-center gap-2 rounded-xl border p-4"
+      style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+    >
+      <VQrCode
+        value="otpauth://totp/Vexa:harry@vexa.dev?secret=JBSWY3DPEHPK3PXP&issuer=Vexa"
+        size={124}
+        caption="Secret: JBSW Y3DP EHPK 3PXP"
+      />
+    </div>
   {/if}
 
   <form class="space-y-4" novalidate onsubmit={verify}>

@@ -5,6 +5,7 @@
   import { getChartPalette } from '#lib/utils/theme';
   import { themeStore } from '#lib/stores/theme.svelte';
   import { toast } from '#lib/stores/toast.svelte';
+  import { startDashboardTour } from '#lib/utils/tour';
   import VBadge from '#lib/components/ui/primitives/VBadge.svelte';
   import VButton from '#lib/components/ui/primitives/VButton.svelte';
   import VCard from '#lib/components/ui/primitives/VCard.svelte';
@@ -172,6 +173,7 @@
   <VPageHeader title="Overview" subtitle="Revenue, traffic sources, and workspace performance.">
     {#snippet actions()}
       <VSegmented value={range} options={['7D', '30D', '90D']} onchange={(v) => (range = v as RangeKey)} />
+      <VButton variant="ghost" size="sm" onclick={() => startDashboardTour()}>Tour</VButton>
       <VButton variant="secondary" size="sm" onclick={exportReport}>
         <Download size={13} /> Export CSV
       </VButton>

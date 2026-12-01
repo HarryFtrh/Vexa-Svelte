@@ -5,6 +5,7 @@
   import { toast } from '#lib/stores/toast.svelte';
   import { VAvatar, VBadge, VButton, VDataTable, VPageHeader, VSegmented } from '#lib/components/ui';
   import MemberInspectDrawer from '#lib/components/tables/MemberInspectDrawer.svelte';
+  import VirtualEventFeed from '#lib/components/tables/VirtualEventFeed.svelte';
   import {
     Calendar,
     Check,
@@ -380,6 +381,8 @@
       {/if}
     {/snippet}
   </VDataTable>
+
+  <VirtualEventFeed />
 
   <MemberInspectDrawer
     bind:open={drawerOpen}
