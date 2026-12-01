@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { dragAndDrop } from '@formkit/drag-and-drop';
+  import { GripVertical } from '@lucide/svelte';
   import {
     VAlert,
     VButton,
@@ -9,6 +12,7 @@
     VInput,
     VPageHeader,
     VSelect,
+    VSignaturePad,
     VStepper
   } from '#lib/components/ui';
   import type { DateRangeValue } from '#lib/utils/theme';
@@ -29,6 +33,28 @@
   let error = $state('');
   let launchDate = $state<string | DateRangeValue>('2026-11-28');
   let sprintRange = $state<string | DateRangeValue>({ start: '2026-11-21', end: '2026-11-28' });
+  let phoneMasked = $state('+62 812-3456-7890');
+  let taxIdMasked = $state('01.234.567.8-901.000');
+  let cardMasked = $state('4532 8910 2234 9081');
+  let signatureData = $state('');
+  let priorityListEl: HTMLUListElement | null = $state(null);
+  let priorityItems = $state([
+    { id: 'p1', label: 'Verify domain DNS & SSL certificate', tag: 'Infra' },
+    { id: 'p2', label: 'Configure RBAC roles & tenant isolation', tag: 'Security' },
+    { id: 'p3', label: 'Connect billing webhook & invoice PDF', tag: 'Billing' },
+    { id: 'p4', label: 'Invite workspace administrators', tag: 'Team' }
+  ]);
+
+  onMount(() => {
+    if (!priorityListEl) return;
+    dragAndDrop({
+      parent: priorityListEl,
+      getValues: () => priorityItems,
+      setValues: (next) => {
+        priorityItems = next;
+      }
+    });
+  });
 
   let form = $state({
     username: '',
@@ -156,4 +182,65 @@
       </div>
     {/if}
   </div>
+
+  <!-- Masked Inputs, Drag-and-Drop Priority & Digital Signature -->
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <VCard title="Input Masks (Maska)" subtitle="Auto-formatted floating inputs for phone, tax ID, and card">
+      <div class="space-y-4">
+        <VInput
+          id="mask-phone"
+          bind:value={phoneMasked}
+          label="Phone Number (ID)"
+          mask="+62 ###-####-####"
+          floating
+        />
+        <VInput
+          id="mask-npwp"
+          bind:value={taxIdMasked}
+          label="Tax ID / NPWP"
+          mask="##.###.###.#-###.###"
+          floating
+        />
+        <VInput
+          id="mask-card"
+          bind:value={cardMasked}
+          label="Corporate Card"
+          mask="#### #### #### ####"
+          floating
+        />
+      </div>
+    </VCard>
+
+    <VCard
+      title="Digital Signature (Signature Pad)"
+      subtitle="HiDPI canvas with theme-adaptive ink, undo, and PNG export"
+    >
+      <VSignaturePad bind:value={signatureData} label="Authorized Signatory" height={156} />
+    </VCard>
+  </div>
+
+  <VCard
+    title="Sortable Launch Checklist (@formkit/drag-and-drop)"
+    subtitle="Drag items to reorder onboarding priority (desktop & touch)"
+  >
+    <ul bind:this={priorityListEl} class="space-y-2">
+      {#each priorityItems as item (item.id)}
+        <li
+          class="vexa-table-row flex cursor-grab items-center justify-between rounded-lg border px-3.5 py-2.5 text-xs active:cursor-grabbing"
+          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+        >
+          <span class="flex items-center gap-2.5 font-medium">
+            <GripVertical size={14} style="color: var(--text-muted)" />
+            {item.label}
+          </span>
+          <span
+            class="rounded-md border px-2 py-0.5 font-mono text-[10px]"
+            style="border-color: var(--border-color); color: var(--text-muted); background-color: var(--bg-card)"
+          >
+            {item.tag}
+          </span>
+        </li>
+      {/each}
+    </ul>
+  </VCard>
 </div>

@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import { Mask } from 'maska';
   import { Eye, EyeOff } from '@lucide/svelte';
 
   let {
@@ -9,6 +10,7 @@
     placeholder = '',
     hint = '',
     error = '',
+    mask = '',
     required = false,
     disabled = false,
     floating = false,
@@ -21,6 +23,7 @@
     placeholder?: string;
     hint?: string;
     error?: string | string[];
+    mask?: string;
     required?: boolean;
     disabled?: boolean;
     floating?: boolean;
@@ -32,6 +35,14 @@
   let errorMessage = $derived(Array.isArray(error) ? (error[0] ?? '') : error);
   let resolvedType = $derived(type === 'password' ? (showPassword ? 'text' : 'password') : type);
   let useFloating = $derived(floating && Boolean(label));
+  let masker = $derived(mask ? new Mask({ mask }) : null);
+
+  const handleInput = (e: Event) => {
+    const input = e.currentTarget as HTMLInputElement;
+    const nextVal = masker ? masker.masked(input.value) : input.value;
+    if (input.value !== nextVal) input.value = nextVal;
+    value = nextVal;
+  };
 </script>
 
 <div>
@@ -53,7 +64,8 @@
   <div class="relative">
     <input
       id={id || undefined}
-      bind:value
+      {value}
+      oninput={handleInput}
       type={resolvedType}
       placeholder={useFloating ? ' ' : placeholder}
       {required}
