@@ -2,6 +2,7 @@ export { default as VAccordion } from './VAccordion.svelte';
 export { default as VBarcode } from './VBarcode.svelte';
 export { default as VBarcodeScanner } from './VBarcodeScanner.svelte';
 export { default as VCodeBlock } from './VCodeBlock.svelte';
+export { default as VDataMatrix } from './VDataMatrix.svelte';
 export { default as VDataTable } from './VDataTable.svelte';
 export { default as VDatePicker } from './VDatePicker.svelte';
 export { default as VDescriptionList } from './VDescriptionList.svelte';
