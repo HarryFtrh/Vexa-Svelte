@@ -79,15 +79,29 @@ Open `http://localhost:5174` in your browser.
 
 ## Available Scripts
 
-| Command           | Description                                         |
-| ----------------- | --------------------------------------------------- |
-| `npm run dev`     | Start Vite dev server on `http://localhost:5174`    |
-| `npm run build`   | Static SPA production build to `build/`             |
-| `npm run preview` | Preview production build on `http://localhost:4174` |
-| `npm run check`   | Run `svelte-kit sync && svelte-check`               |
-| `npm run lint`    | Run ESLint across `.ts` and `.svelte` files         |
-| `npm run format`  | Format files with Prettier                          |
-| `npm run test`    | Run unit tests with Vitest                          |
+| Command                | Description                                                 |
+| ---------------------- | ----------------------------------------------------------- |
+| `npm run dev`          | Start Vite dev server on `http://localhost:5174`            |
+| `npm run build`        | Static SPA production build to `build/`                     |
+| `npm run preview`      | Preview production build on `http://localhost:4174`         |
+| `npm run check`        | Run `svelte-kit sync && svelte-check`                       |
+| `npm run lint`         | Run ESLint across `.ts` and `.svelte` files                 |
+| `npm run format`       | Format files with Prettier                                  |
+| `npm run format:check` | Verify Prettier formatting without writing                  |
+| `npm run test`         | Run unit tests with Vitest                                  |
+| `npm run check:all`    | Run `format:check`, `lint`, `check`, and `test` in one pass |
+
+---
+
+## Environment & Live API
+
+Copy `.env.example` to `.env` to connect the SDK to your own REST backend:
+
+```bash
+cp .env.example .env
+```
+
+Leave `VITE_API_BASE_URL` empty to run in built-in **mock mode** (zero backend required), or point it to your REST/Laravel/Go/Rust API (`VITE_API_BASE_URL=https://api.example.com`).
 
 ---
 
@@ -107,10 +121,9 @@ Open `http://localhost:5174` in your browser.
 
 ```text
 src/
-├── app.css              # Tailwind CSS v4 + design tokens entry
+├── app.css              # Tailwind CSS v4 + modular stylesheet imports
 ├── app.html
-├── styles/
-│   └── tokens.css       # Design tokens, dark/light/semi-dark themes & animations
+├── styles/              # Modular CSS: tokens.css, components.css, motion.css
 ├── lib/
 │   ├── components/
 │   │   ├── layout/      # DashboardShell, SidebarNav, CommandPalette, ThemePopover, TopbarMenus
@@ -123,14 +136,17 @@ src/
 │   │       ├── widgets/     # VDataTable, VSelect, VMultiSelect, VDatePicker, VEChart, VImageGallery, ...
 │   │       └── shells/      # VAuthShell, VErrorPage
 │   ├── data/            # Navigation, dashboard metrics, SaaS & app datasets
-│   ├── sdk/             # Dual-mode API client, RBAC ability, CSV/Excel export
+│   ├── sdk/             # Dual-mode API client (client.ts, enterprise.ts), RBAC ability, export, schemas
 │   ├── stores/          # Svelte 5 rune stores (theme, toast, dialog, tenant, ability)
-│   └── utils/           # theme.ts, i18n.ts, echarts.ts, floating.ts, focusTrap.ts, validation.ts
+│   └── utils/           # theme.ts, i18n.ts (+ i18n/dictionary & lexicon), echarts, floating, focusTrap, validation
 └── routes/              # 30+ SvelteKit file-based routes (dashboards, apps, system, ui, pages, auth, errors)
 ```
 
 ---
 
-## License
+## Documentation & Governance
 
-MIT
+- [Changelog](CHANGELOG.md) — release history and upgrade notes
+- [Contributing Guide](CONTRIBUTING.md) — development workflow and PR checklist
+- [Security Policy](SECURITY.md) — vulnerability disclosure process
+- [License](LICENSE) — MIT License
