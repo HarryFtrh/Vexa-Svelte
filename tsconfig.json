@@ -1,0 +1,14 @@
+{
+  "extends": "$app/tsconfig",
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true,
+    "paths": {
+      "#lib/*": ["./src/lib/*"],
+      "@vexa/tokens": ["./src/lib/core/tokens/index.ts"],
+      "@vexa/mock-data": ["./src/lib/core/mock-data/index.ts"],
+      "@vexa/sdk": ["./src/lib/core/sdk/index.ts"]
+    }
+  },
+  "include": ["src", "*"]
+}

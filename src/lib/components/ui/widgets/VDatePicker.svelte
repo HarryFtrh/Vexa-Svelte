@@ -1,0 +1,471 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { Calendar, ChevronLeft, ChevronRight, X } from '@lucide/svelte';
+  import type { DateRangeValue } from '@vexa/tokens';
+  import { attachFloating } from '#lib/floating';
+
+  type PickerMode = 'single' | 'range' | 'month' | 'year';
+  type PanelView = 'days' | 'months' | 'years';
+
+  let {
+    mode = 'single',
+    value = $bindable<string | DateRangeValue>(''),
+    placeholder = 'Select date...'
+  }: {
+    mode?: PickerMode;
+    value?: string | DateRangeValue;
+    placeholder?: string;
+  } = $props();
+
+  let rootEl: HTMLDivElement | undefined = $state();
+  let triggerEl: HTMLDivElement | undefined = $state();
+  let panelEl: HTMLDivElement | undefined = $state();
+  let open = $state(false);
+
+  $effect(() => {
+    if (!open || !triggerEl || !panelEl) return;
+    return attachFloating(triggerEl, panelEl, { placement: 'bottom-start', offsetPx: 8 });
+  });
+  let hoverIso = $state('');
+
+  const now = new Date();
+  const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  let viewYear = $state(now.getFullYear());
+  let viewMonth = $state(now.getMonth());
+  let panel = $state<PanelView>('days');
+
+  const monthNames = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December'
+  ];
+
+  const toIso = (y: number, m: number, d: number) =>
+    `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+
+  const formatDisplay = (iso: string) => {
+    if (!iso) return '';
+    if (mode === 'year') return iso;
+    if (mode === 'month') {
+      const [y, m] = iso.split('-').map(Number);
+      return `${monthNames[m - 1]?.slice(0, 3)} ${y}`;
+    }
+    const [y, m, d] = iso.split('-').map(Number);
+    return `${String(d).padStart(2, '0')} ${monthNames[m - 1]?.slice(0, 3)} ${y}`;
+  };
+
+  let currentRange = $derived<DateRangeValue>(
+    mode === 'range' && typeof value === 'object' && value ? value : { start: '', end: '' }
+  );
+
+  let visualRange = $derived.by(() => {
+    const { start, end } = currentRange;
+    if (start && end) return { start, end, isPreview: false };
+    if (start && hoverIso) {
+      return hoverIso < start
+        ? { start: hoverIso, end: start, isPreview: true }
+        : { start, end: hoverIso, isPreview: true };
+    }
+    return { start, end: '', isPreview: false };
+  });
+
+  let dayCount = $derived.by(() => {
+    const { start, end } = visualRange;
+    if (!start || !end) return 0;
+    const a = new Date(`${start}T00:00:00`).getTime();
+    const b = new Date(`${end}T00:00:00`).getTime();
+    return Math.round(Math.abs(b - a) / 86400000) + 1;
+  });
+
+  let displayText = $derived.by(() => {
+    if (mode !== 'range') return typeof value === 'string' && value ? formatDisplay(value) : '';
+    const { start, end } = currentRange;
+    if (start && end) return `${formatDisplay(start)} — ${formatDisplay(end)}`;
+    if (start) return `${formatDisplay(start)} — ...`;
+    return '';
+  });
+
+  let yearDecadeStart = $derived(Math.floor(viewYear / 12) * 12);
+  let yearGrid = $derived(Array.from({ length: 12 }, (_, i) => yearDecadeStart + i));
+
+  let calendarCells = $derived.by(() => {
+    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const cells: Array<{ day: number | null; iso: string }> = [];
+    for (let i = 0; i < firstDay; i++) cells.push({ day: null, iso: '' });
+    for (let d = 1; d <= daysInMonth; d++) cells.push({ day: d, iso: toIso(viewYear, viewMonth, d) });
+    return cells;
+  });
+
+  const syncViewToValue = () => {
+    const iso = mode === 'range' ? currentRange.start : typeof value === 'string' ? value : '';
+    if (!iso) return;
+    const parts = iso.split('-').map(Number);
+    if (parts[0]) viewYear = parts[0];
+    if (parts[1]) viewMonth = parts[1] - 1;
+  };
+
+  const toggleOpen = () => {
+    open = !open;
+    hoverIso = '';
+    if (open) {
+      syncViewToValue();
+      panel = mode === 'year' ? 'years' : mode === 'month' ? 'months' : 'days';
+    }
+  };
+
+  const prevNav = () => {
+    if (panel === 'years') viewYear -= 12;
+    else if (panel === 'months') viewYear -= 1;
+    else if (viewMonth === 0) {
+      viewMonth = 11;
+      viewYear -= 1;
+    } else viewMonth -= 1;
+  };
+
+  const nextNav = () => {
+    if (panel === 'years') viewYear += 12;
+    else if (panel === 'months') viewYear += 1;
+    else if (viewMonth === 11) {
+      viewMonth = 0;
+      viewYear += 1;
+    } else viewMonth += 1;
+  };
+
+  const isRangeStart = (iso: string) => mode === 'range' && Boolean(iso) && visualRange.start === iso;
+  const isRangeEnd = (iso: string) => mode === 'range' && Boolean(iso) && visualRange.end === iso;
+  const isInRange = (iso: string) => {
+    if (!iso || mode !== 'range') return false;
+    const { start, end } = visualRange;
+    if (!start || !end) return false;
+    return iso > start && iso < end;
+  };
+
+  const getDayClass = (iso: string) => {
+    if (!iso) return 'invisible';
+    if (mode !== 'range') return 'rounded-md';
+    const s = isRangeStart(iso);
+    const e = isRangeEnd(iso);
+    const mid = isInRange(iso);
+    if (s && e) return 'rounded-md';
+    if (s && visualRange.end) return 'rounded-l-md rounded-r-none';
+    if (e && visualRange.start) return 'rounded-r-md rounded-l-none';
+    if (mid) return 'rounded-none';
+    return 'rounded-md';
+  };
+
+  const getDayStyle = (iso: string) => {
+    if (!iso) return '';
+    if (mode !== 'range') {
+      return value === iso
+        ? 'background-color: var(--primary); color: var(--primary-foreground); font-weight: 700;'
+        : 'color: var(--text-primary);';
+    }
+    const s = isRangeStart(iso);
+    const e = isRangeEnd(iso);
+    if (s || e) {
+      const op = visualRange.isPreview && hoverIso === iso ? 'opacity: 0.85;' : '';
+      return `background-color: var(--primary); color: var(--primary-foreground); font-weight: 700; ${op}`;
+    }
+    if (isInRange(iso)) {
+      return 'background-color: var(--primary-soft); color: var(--primary); font-weight: 600;';
+    }
+    return 'color: var(--text-primary);';
+  };
+
+  const pickDay = (iso: string) => {
+    if (!iso) return;
+    if (mode === 'single') {
+      value = iso;
+      open = false;
+      return;
+    }
+    const { start, end } = currentRange;
+    if (!start || (start && end)) {
+      value = { start: iso, end: '' };
+      hoverIso = iso;
+    } else if (iso < start) {
+      value = { start: iso, end: start };
+      hoverIso = '';
+      open = false;
+    } else {
+      value = { start, end: iso };
+      hoverIso = '';
+      open = false;
+    }
+  };
+
+  const pickMonth = (monthIdx: number) => {
+    viewMonth = monthIdx;
+    if (mode === 'month') {
+      value = `${viewYear}-${String(monthIdx + 1).padStart(2, '0')}`;
+      open = false;
+      return;
+    }
+    panel = 'days';
+  };
+
+  const pickYear = (year: number) => {
+    viewYear = year;
+    if (mode === 'year') {
+      value = String(year);
+      open = false;
+      return;
+    }
+    panel = 'months';
+  };
+
+  const applyPreset = (days: number | 'month') => {
+    const end = new Date();
+    const start =
+      days === 'month'
+        ? new Date(end.getFullYear(), end.getMonth(), 1)
+        : new Date(end.getFullYear(), end.getMonth(), end.getDate() - days);
+    const sIso = toIso(start.getFullYear(), start.getMonth(), start.getDate());
+    const eIso = toIso(end.getFullYear(), end.getMonth(), end.getDate());
+    if (mode === 'range') value = { start: sIso, end: eIso };
+    else if (mode === 'month') value = `${end.getFullYear()}-${String(end.getMonth() + 1).padStart(2, '0')}`;
+    else if (mode === 'year') value = String(end.getFullYear());
+    else value = eIso;
+    viewYear = end.getFullYear();
+    viewMonth = end.getMonth();
+    hoverIso = '';
+    open = false;
+  };
+
+  const clearVal = (e?: Event) => {
+    e?.stopPropagation();
+    hoverIso = '';
+    value = mode === 'range' ? { start: '', end: '' } : '';
+  };
+
+  onMount(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (rootEl && !rootEl.contains(e.target as Node)) {
+        open = false;
+        hoverIso = '';
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  });
+</script>
+
+<div bind:this={rootEl} class="relative inline-block w-full">
+  <div
+    bind:this={triggerEl}
+    role="button"
+    tabindex="0"
+    class="vexa-input flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-xs"
+    onclick={toggleOpen}
+    onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && toggleOpen()}
+  >
+    <span class="flex items-center gap-2 truncate">
+      <Calendar size={14} strokeWidth={1.75} style="color: var(--text-muted)" />
+      {#if displayText}
+        <span class="font-mono font-medium">{displayText}</span>
+      {:else}
+        <span style="color: var(--text-muted)">{placeholder}</span>
+      {/if}
+    </span>
+    {#if displayText}
+      <button
+        type="button"
+        aria-label="Clear date"
+        class="cursor-pointer rounded p-0.5 hover:opacity-80"
+        style="color: var(--text-muted)"
+        onclick={clearVal}
+      >
+        <X size={12} />
+      </button>
+    {/if}
+  </div>
+
+  {#if open}
+    <div
+      bind:this={panelEl}
+      class="vexa-modal-in fixed z-50 w-72 space-y-3 rounded-xl p-3"
+      style="background-color: var(--bg-card); border: 1px solid var(--border-color); box-shadow: var(--shadow-dropdown)"
+    >
+      <div class="flex flex-wrap gap-1 border-b pb-2.5" style="border-color: var(--border-color)">
+        <button
+          type="button"
+          class="vexa-table-row cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
+          style="background: var(--bg-subtle)"
+          onclick={() => applyPreset(0)}
+        >
+          {mode === 'year' ? 'This Year' : mode === 'month' ? 'This Month' : 'Today'}
+        </button>
+        {#if mode === 'range'}
+          <button
+            type="button"
+            class="vexa-table-row cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
+            style="background: var(--bg-subtle)"
+            onclick={() => applyPreset(6)}
+          >
+            7D
+          </button>
+          <button
+            type="button"
+            class="vexa-table-row cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
+            style="background: var(--bg-subtle)"
+            onclick={() => applyPreset(29)}
+          >
+            30D
+          </button>
+          <button
+            type="button"
+            class="vexa-table-row cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
+            style="background: var(--bg-subtle)"
+            onclick={() => applyPreset('month')}
+          >
+            This Month
+          </button>
+        {/if}
+      </div>
+
+      <div class="flex items-center justify-between gap-1">
+        <button
+          type="button"
+          aria-label="Previous"
+          class="cursor-pointer rounded-md p-1 transition hover:opacity-80"
+          style="background: var(--bg-subtle)"
+          onclick={prevNav}
+        >
+          <ChevronLeft size={14} />
+        </button>
+
+        <div class="flex items-center gap-1">
+          {#if panel === 'days'}
+            <button
+              type="button"
+              class="cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition hover:opacity-80"
+              style="background: var(--bg-subtle)"
+              onclick={() => (panel = 'months')}
+            >
+              {monthNames[viewMonth]}
+            </button>
+          {/if}
+          <button
+            type="button"
+            class="cursor-pointer rounded-md px-2 py-1 font-mono text-xs font-semibold transition hover:opacity-80"
+            style="background: var(--bg-subtle)"
+            onclick={() => (panel = panel === 'years' ? (mode === 'year' ? 'years' : 'months') : 'years')}
+          >
+            {panel === 'years' ? `${yearDecadeStart}–${yearDecadeStart + 11}` : viewYear}
+          </button>
+        </div>
+
+        <button
+          type="button"
+          aria-label="Next"
+          class="cursor-pointer rounded-md p-1 transition hover:opacity-80"
+          style="background: var(--bg-subtle)"
+          onclick={nextNav}
+        >
+          <ChevronRight size={14} />
+        </button>
+      </div>
+
+      {#if panel === 'years'}
+        <div class="grid grid-cols-3 gap-1.5">
+          {#each yearGrid as yr (yr)}
+            <button
+              type="button"
+              class="cursor-pointer rounded-md py-2 font-mono text-xs font-medium transition"
+              style={(mode === 'year' && value === String(yr)) || viewYear === yr
+                ? 'background-color: var(--primary); color: var(--primary-foreground); font-weight: 700;'
+                : 'background-color: var(--bg-subtle); color: var(--text-primary);'}
+              onclick={() => pickYear(yr)}
+            >
+              {yr}
+            </button>
+          {/each}
+        </div>
+      {:else if panel === 'months'}
+        <div class="grid grid-cols-3 gap-1.5">
+          {#each monthNames as mName, mIdx (mName)}
+            <button
+              type="button"
+              class="cursor-pointer rounded-md py-2 text-xs font-medium transition"
+              style={(mode === 'month' && value === `${viewYear}-${String(mIdx + 1).padStart(2, '0')}`) ||
+              (mode !== 'month' && viewMonth === mIdx)
+                ? 'background-color: var(--primary); color: var(--primary-foreground); font-weight: 700;'
+                : 'background-color: var(--bg-subtle); color: var(--text-primary);'}
+              onclick={() => pickMonth(mIdx)}
+            >
+              {mName.slice(0, 3)}
+            </button>
+          {/each}
+        </div>
+      {:else}
+        <div class="grid grid-cols-7 text-center text-[10px] font-semibold" style="color: var(--text-muted)">
+          {#each ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] as w}
+            <span>{w}</span>
+          {/each}
+        </div>
+        <div
+          role="grid"
+          tabindex="-1"
+          class="grid grid-cols-7 gap-x-0 gap-y-1"
+          onmouseleave={() => (hoverIso = '')}
+        >
+          {#each calendarCells as cell, idx (idx)}
+            <button
+              type="button"
+              disabled={!cell.day}
+              class="relative flex h-8 w-full cursor-pointer items-center justify-center font-mono text-xs transition-colors duration-100 hover:bg-[var(--bg-subtle)] disabled:cursor-default {getDayClass(
+                cell.iso
+              )}"
+              style={getDayStyle(cell.iso)}
+              onmouseenter={() => mode === 'range' && cell.iso && (hoverIso = cell.iso)}
+              onclick={() => pickDay(cell.iso)}
+            >
+              {cell.day ?? ''}
+              {#if cell.iso === todayIso && !isRangeStart(cell.iso) && !isRangeEnd(cell.iso) && value !== cell.iso}
+                <span class="absolute bottom-1 h-1 w-1 rounded-full" style="background-color: var(--primary)"
+                ></span>
+              {/if}
+            </button>
+          {/each}
+        </div>
+
+        {#if mode === 'range'}
+          <div
+            class="flex items-center justify-between border-t pt-2 text-[11px]"
+            style="border-color: var(--border-color); color: var(--text-muted)"
+          >
+            {#if !currentRange.start}
+              <span>Pick start date</span>
+            {:else if !currentRange.end}
+              <span>{dayCount > 1 ? `${dayCount} days preview` : 'Pick end date'}</span>
+            {:else}
+              <span class="font-mono font-medium" style="color: var(--text-secondary)">
+                {dayCount} day{dayCount > 1 ? 's' : ''} selected
+              </span>
+            {/if}
+            {#if currentRange.start}
+              <button
+                type="button"
+                class="cursor-pointer font-medium hover:underline"
+                style="color: var(--primary)"
+                onclick={() => clearVal()}
+              >
+                Reset
+              </button>
+            {/if}
+          </div>
+        {/if}
+      {/if}
+    </div>
+  {/if}
+</div>
