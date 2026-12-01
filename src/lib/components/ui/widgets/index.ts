@@ -11,5 +11,6 @@ export { default as VMultiSelect } from './VMultiSelect.svelte';
 export { default as VRichEditor } from './VRichEditor.svelte';
 export { default as VSearchInput } from './VSearchInput.svelte';
 export { default as VSelect } from './VSelect.svelte';
+export { default as VSignaturePad } from './VSignaturePad.svelte';
 export { default as VStatCard } from './VStatCard.svelte';
 export { default as VTimeline } from './VTimeline.svelte';
