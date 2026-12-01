@@ -88,7 +88,7 @@
   };
 
   let velocityOption = $derived.by<EChartsCoreOption>(() => {
-    const { primary, muted, grid, card, text } = getChartPalette(
+    const { primary, muted, grid, card, text, success } = getChartPalette(
       themeStore.config.mode,
       themeStore.config.preset
     );
@@ -143,11 +143,11 @@
           symbolSize: 7,
           lineStyle: {
             width: 2.5,
-            color: '#34d399',
+            color: success,
             shadowBlur: 10,
             shadowColor: 'rgba(52, 211, 153, 0.45)'
           },
-          itemStyle: { color: '#34d399' },
+          itemStyle: { color: success },
           areaStyle: {
             color: {
               type: 'linear',

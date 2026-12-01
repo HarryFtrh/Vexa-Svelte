@@ -235,7 +235,7 @@
   });
 
   let regionDonutOption = $derived.by<EChartsCoreOption>(() => {
-    const { primary, muted, grid, card, text } = getChartPalette(
+    const { primary, muted, grid, card, text, success, info, warning, violet, pink } = getChartPalette(
       themeStore.config.mode,
       themeStore.config.preset
     );
@@ -266,11 +266,11 @@
           label: { show: false },
           data: [
             { value: 58, name: 'Jawa', itemStyle: { color: primary } },
-            { value: 18, name: 'Sumatera', itemStyle: { color: '#10b981' } },
-            { value: 9, name: 'Kalimantan', itemStyle: { color: '#0ea5e9' } },
-            { value: 8, name: 'Sulawesi', itemStyle: { color: '#f59e0b' } },
-            { value: 5, name: 'Bali & Nusra', itemStyle: { color: '#8b5cf6' } },
-            { value: 2, name: 'Papua & Maluku', itemStyle: { color: '#ec4899' } }
+            { value: 18, name: 'Sumatera', itemStyle: { color: success } },
+            { value: 9, name: 'Kalimantan', itemStyle: { color: info } },
+            { value: 8, name: 'Sulawesi', itemStyle: { color: warning } },
+            { value: 5, name: 'Bali & Nusra', itemStyle: { color: violet } },
+            { value: 2, name: 'Papua & Maluku', itemStyle: { color: pink } }
           ]
         }
       ]

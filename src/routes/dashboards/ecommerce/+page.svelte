@@ -24,7 +24,7 @@
   );
 
   let volumeOption = $derived.by<EChartsCoreOption>(() => {
-    const { primary, muted, grid, card, text } = getChartPalette(
+    const { primary, muted, grid, card, text, success } = getChartPalette(
       themeStore.config.mode,
       themeStore.config.preset
     );
@@ -72,8 +72,8 @@
           smooth: true,
           symbol: 'circle',
           symbolSize: 6,
-          lineStyle: { width: 2, color: '#10b981' },
-          itemStyle: { color: '#10b981' },
+          lineStyle: { width: 2, color: success },
+          itemStyle: { color: success },
           data: report.map((r) => Math.max(0, r.net - r.refunds))
         }
       ]

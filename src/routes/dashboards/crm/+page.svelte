@@ -19,7 +19,7 @@
   );
 
   let velocityOption = $derived.by<EChartsCoreOption>(() => {
-    const { primary, muted, grid, card, text } = getChartPalette(
+    const { primary, muted, grid, card, text, info } = getChartPalette(
       themeStore.config.mode,
       themeStore.config.preset
     );
@@ -63,7 +63,7 @@
           type: 'line',
           smooth: true,
           symbol: 'none',
-          lineStyle: { width: 1.5, type: 'dashed', color: '#0ea5e9' },
+          lineStyle: { width: 1.5, type: 'dashed', color: info },
           data: vals.map(() => avg)
         }
       ]
