@@ -186,31 +186,32 @@
         <div class="grow border-t" style="border-color: var(--border-color)"></div>
       </div>
 
-      <form class="space-y-4" onsubmit={login}>
+      <form class="space-y-4" novalidate onsubmit={login}>
         <VInput
           id="login-email"
           bind:value={email}
-          label="Email"
+          label="Work Email"
           type="email"
+          floating
           required
           error={fieldErrors.email}
         />
 
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <label for="login-password" class="text-xs font-semibold">Password</label>
-            <a href="/auth/forgot-password" class="text-xs font-medium" style="color: var(--primary)">
+        <VInput
+          id="login-password"
+          bind:value={password}
+          label="Password"
+          type="password"
+          floating
+          required
+          error={fieldErrors.password}
+        >
+          {#snippet labelRight()}
+            <a href="/auth/forgot-password" class="text-[11px] font-medium" style="color: var(--primary)">
               Forgot password?
             </a>
-          </div>
-          <VInput
-            id="login-password"
-            bind:value={password}
-            type="password"
-            required
-            error={fieldErrors.password}
-          />
-        </div>
+          {/snippet}
+        </VInput>
 
         <div class="flex items-center justify-between text-xs">
           <VCheckbox bind:checked={rememberMe} label="Remember session" />
