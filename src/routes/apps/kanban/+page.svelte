@@ -1,6 +1,6 @@
 <script lang="ts">
   import autoAnimate from '@formkit/auto-animate';
-  import { INITIAL_KANBAN, type KanbanColumn, type KanbanTask } from '@vexa/mock-data';
+  import { INITIAL_KANBAN, type KanbanColumn, type KanbanTask } from '#lib/data';
   import { toast } from '#lib/stores/toast.svelte';
   import { dialog } from '#lib/stores/dialog.svelte';
   import { VBadge, VButton, VDrawer, VInput, VPageHeader, VSelect, VTextarea } from '#lib/components/ui';

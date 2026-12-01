@@ -5,7 +5,7 @@
     UI_SHOWCASE_META,
     UI_SHOWCASE_TABLE_ROWS,
     UI_SHOWCASE_TIMELINE
-  } from '@vexa/mock-data';
+  } from '#lib/data';
   import { toast } from '#lib/stores/toast.svelte';
   import { dialog } from '#lib/stores/dialog.svelte';
   import {

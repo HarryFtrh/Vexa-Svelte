@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { attachFloating } from '#lib/floating';
+  import { attachFloating } from '#lib/utils/floating';
 
   let {
     text,

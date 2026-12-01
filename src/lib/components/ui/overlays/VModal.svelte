@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { X } from '@lucide/svelte';
-  import { trapFocus } from '#lib/focusTrap';
+  import { trapFocus } from '#lib/utils/focusTrap';
 
   let {
     open = $bindable(false),

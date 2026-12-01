@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { EChartsCoreOption } from 'echarts/core';
-  import { CRM_DATA } from '@vexa/mock-data';
-  import { getChartPalette } from '@vexa/tokens';
+  import { CRM_DATA } from '#lib/data';
+  import { getChartPalette } from '#lib/utils/theme';
   import { themeStore } from '#lib/stores/theme.svelte';
   import { VBadge, VCard, VEChart, VPageHeader, VProgress, VSegmented, VStatCard } from '#lib/components/ui';
   import { TrendingUp, Target, Wallet, Activity } from '@lucide/svelte';

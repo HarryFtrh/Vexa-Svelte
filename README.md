@@ -107,6 +107,10 @@ Open `http://localhost:5174` in your browser.
 
 ```text
 src/
+├── app.css              # Tailwind CSS v4 + design tokens entry
+├── app.html
+├── styles/
+│   └── tokens.css       # Design tokens, dark/light/semi-dark themes & animations
 ├── lib/
 │   ├── components/
 │   │   ├── layout/      # DashboardShell, SidebarNav, CommandPalette, ThemePopover, TopbarMenus
@@ -118,12 +122,10 @@ src/
 │   │       ├── overlays/    # VModal, VDrawer, VPopover, VDropdown, VTooltip, VToaster, ...
 │   │       ├── widgets/     # VDataTable, VSelect, VMultiSelect, VDatePicker, VEChart, VImageGallery, ...
 │   │       └── shells/      # VAuthShell, VErrorPage
-│   ├── core/
-│   │   ├── tokens/      # Design tokens (tokens.css), themes, font switcher, i18n
-│   │   ├── mock-data/   # Navigation, dashboard metrics, SaaS & app datasets
-│   │   └── sdk/         # Dual-mode API client, RBAC ability, CSV/Excel export
+│   ├── data/            # Navigation, dashboard metrics, SaaS & app datasets
+│   ├── sdk/             # Dual-mode API client, RBAC ability, CSV/Excel export
 │   ├── stores/          # Svelte 5 rune stores (theme, toast, dialog, tenant, ability)
-│   └── ...              # echarts.ts, floating.ts, focusTrap.ts, sdk.ts, validation.ts
+│   └── utils/           # theme.ts, i18n.ts, echarts.ts, floating.ts, focusTrap.ts, validation.ts
 └── routes/              # 30+ SvelteKit file-based routes (dashboards, apps, system, ui, pages, auth, errors)
 ```
 

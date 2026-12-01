@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, type Snippet } from 'svelte';
-  import { attachFloating } from '#lib/floating';
+  import { attachFloating } from '#lib/utils/floating';
 
   let {
     align = 'right',

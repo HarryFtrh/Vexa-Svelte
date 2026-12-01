@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { AuditLogEntry } from '@vexa/mock-data';
-  import { vexaClient } from '#lib/sdk';
+  import type { AuditLogEntry } from '#lib/data';
+  import { vexaClient } from '#lib/sdk/instance';
   import { tenantStore } from '#lib/stores/tenant.svelte';
   import {
     VBadge,

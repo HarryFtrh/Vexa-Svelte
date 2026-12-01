@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { Calendar, ChevronLeft, ChevronRight, X } from '@lucide/svelte';
-  import type { DateRangeValue } from '@vexa/tokens';
-  import { attachFloating } from '#lib/floating';
+  import type { DateRangeValue } from '#lib/utils/theme';
+  import { attachFloating } from '#lib/utils/floating';
 
   type PickerMode = 'single' | 'range' | 'month' | 'year';
   type PanelView = 'days' | 'months' | 'years';

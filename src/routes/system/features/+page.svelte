@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { FeatureFlagItem } from '@vexa/mock-data';
-  import { vexaClient } from '#lib/sdk';
+  import type { FeatureFlagItem } from '#lib/data';
+  import { vexaClient } from '#lib/sdk/instance';
   import { tenantStore } from '#lib/stores/tenant.svelte';
   import { toast } from '#lib/stores/toast.svelte';
   import { VBadge, VEmptyState, VPageHeader, VSearchInput, VSwitch } from '#lib/components/ui';

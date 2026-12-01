@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { INITIAL_USERS, type UserRecord } from '@vexa/mock-data';
-  import { exportToCsv, exportToExcel, type ExportColumn } from '@vexa/sdk';
-  import { formatDate } from '#lib/validation';
+  import { INITIAL_USERS, type UserRecord } from '#lib/data';
+  import { exportToCsv, exportToExcel, type ExportColumn } from '#lib/sdk';
+  import { formatDate } from '#lib/utils/validation';
   import { toast } from '#lib/stores/toast.svelte';
   import { VAvatar, VBadge, VButton, VDataTable, VPageHeader, VSegmented } from '#lib/components/ui';
   import MemberInspectDrawer from '#lib/components/tables/MemberInspectDrawer.svelte';

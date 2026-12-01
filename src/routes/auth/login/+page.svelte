@@ -1,8 +1,8 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { VexaValidationError } from '@vexa/sdk';
-  import { vexaClient } from '#lib/sdk';
-  import { validateLogin } from '#lib/validation';
+  import { VexaValidationError } from '#lib/sdk';
+  import { vexaClient } from '#lib/sdk/instance';
+  import { validateLogin } from '#lib/utils/validation';
   import { abilityStore } from '#lib/stores/ability.svelte';
   import { toast } from '#lib/stores/toast.svelte';
   import { Command, Fingerprint, ShieldCheck, ArrowUpRight, Lock, Zap, Layers } from '@lucide/svelte';

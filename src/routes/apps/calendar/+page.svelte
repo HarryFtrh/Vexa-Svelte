@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { INITIAL_CALENDAR_EVENTS, type CalendarEvent } from '@vexa/mock-data';
-  import type { DateRangeValue } from '@vexa/tokens';
+  import { INITIAL_CALENDAR_EVENTS, type CalendarEvent } from '#lib/data';
+  import type { DateRangeValue } from '#lib/utils/theme';
   import {
     VBadge,
     VButton,

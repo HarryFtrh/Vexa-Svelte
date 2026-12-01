@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { INITIAL_NOTIFICATIONS } from '@vexa/mock-data';
+  import { INITIAL_NOTIFICATIONS } from '#lib/data';
   import { VBadge, VButton, VCard, VEmptyState, VPageHeader, VSearchInput, VTabs } from '#lib/components/ui';
   import { dialog } from '#lib/stores/dialog.svelte';
   import { toast } from '#lib/stores/toast.svelte';

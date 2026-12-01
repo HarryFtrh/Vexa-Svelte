@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { MoreHorizontal } from '@lucide/svelte';
-  import { attachFloating } from '#lib/floating';
+  import { attachFloating } from '#lib/utils/floating';
 
   export interface VDropdownItem {
     label: string;

@@ -4,8 +4,8 @@
   import { onMount, type Snippet } from 'svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { startAutoTranslate } from '@vexa/tokens';
-  import { loadLocale, ROUTE_PERMISSIONS } from '@vexa/sdk';
+  import { startAutoTranslate } from '#lib/utils/theme';
+  import { loadLocale, ROUTE_PERMISSIONS } from '#lib/sdk';
   import DashboardShell from '#lib/components/layout/DashboardShell.svelte';
   import VDialogHost from '#lib/components/ui/overlays/VDialogHost.svelte';
   import VNetworkBanner from '#lib/components/ui/overlays/VNetworkBanner.svelte';

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tenantStore } from '#lib/stores/tenant.svelte';
   import { themeStore } from '#lib/stores/theme.svelte';
-  import { vexaClient } from '#lib/sdk';
+  import { vexaClient } from '#lib/sdk/instance';
   import VBadge from '#lib/components/ui/primitives/VBadge.svelte';
   import { Building2, ChevronDown } from '@lucide/svelte';
 

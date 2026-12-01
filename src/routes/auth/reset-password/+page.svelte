@@ -1,8 +1,8 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { VexaValidationError } from '@vexa/sdk';
-  import { vexaClient } from '#lib/sdk';
+  import { VexaValidationError } from '#lib/sdk';
+  import { vexaClient } from '#lib/sdk/instance';
   import { toast } from '#lib/stores/toast.svelte';
   import { KeyRound } from '@lucide/svelte';
   import { VAlert, VAuthShell, VButton, VInput } from '#lib/components/ui';

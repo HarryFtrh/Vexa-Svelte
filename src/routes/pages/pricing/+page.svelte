@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { PRICING_PLANS } from '@vexa/mock-data';
+  import { PRICING_PLANS } from '#lib/data';
   import { toast } from '#lib/stores/toast.svelte';
   import VBadge from '#lib/components/ui/primitives/VBadge.svelte';
   import VButton from '#lib/components/ui/primitives/VButton.svelte';

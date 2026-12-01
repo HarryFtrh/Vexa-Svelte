@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { NavGroup } from '@vexa/mock-data';
+  import type { NavGroup } from '#lib/data';
   import { themeStore } from '#lib/stores/theme.svelte';
   import Icon from '../Icon.svelte';
   import TenantSwitcher from './TenantSwitcher.svelte';

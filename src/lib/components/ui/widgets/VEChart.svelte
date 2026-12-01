@@ -3,7 +3,7 @@
 
   function loadECharts() {
     if (!echartsPromise) {
-      echartsPromise = import('#lib/echarts').then((m) => m.echarts);
+      echartsPromise = import('#lib/utils/echarts').then((m) => m.echarts);
     }
     return echartsPromise;
   }

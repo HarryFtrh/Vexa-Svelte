@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Check, ChevronDown, Search } from '@lucide/svelte';
-  import { attachFloating } from '#lib/floating';
+  import { attachFloating } from '#lib/utils/floating';
 
   type SelectOption = string | number | { value: string | number; label: string };
 

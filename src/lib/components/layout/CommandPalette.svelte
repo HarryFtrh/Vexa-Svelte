@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { GlobalSearchHit } from '@vexa/sdk';
-  import { vexaClient } from '#lib/sdk';
+  import type { GlobalSearchHit } from '#lib/sdk';
+  import { vexaClient } from '#lib/sdk/instance';
   import { themeStore } from '#lib/stores/theme.svelte';
   import { Search, X } from '@lucide/svelte';
 

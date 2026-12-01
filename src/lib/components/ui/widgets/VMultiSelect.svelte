@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { Check, ChevronDown, Search, X } from '@lucide/svelte';
-  import { attachFloating } from '#lib/floating';
+  import { attachFloating } from '#lib/utils/floating';
 
   interface MultiSelectOption {
     value: string;

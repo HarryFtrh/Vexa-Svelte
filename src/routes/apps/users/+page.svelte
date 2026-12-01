@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { UserRecord } from '@vexa/mock-data';
-  import { VexaValidationError } from '@vexa/sdk';
-  import { vexaClient } from '#lib/sdk';
+  import type { UserRecord } from '#lib/data';
+  import { VexaValidationError } from '#lib/sdk';
+  import { vexaClient } from '#lib/sdk/instance';
   import { tenantStore } from '#lib/stores/tenant.svelte';
   import { toast } from '#lib/stores/toast.svelte';
   import {

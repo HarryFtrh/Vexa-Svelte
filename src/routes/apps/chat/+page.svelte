@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { INITIAL_CHATS, type ChatContact } from '@vexa/mock-data';
+  import { INITIAL_CHATS, type ChatContact } from '#lib/data';
   import { VAvatar, VBadge, VButton, VDescriptionList, VSearchInput } from '#lib/components/ui';
   import { toast } from '#lib/stores/toast.svelte';
   import { Info, Phone, Send, Video } from '@lucide/svelte';

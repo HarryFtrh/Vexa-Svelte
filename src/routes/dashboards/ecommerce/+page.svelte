@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { EChartsCoreOption } from 'echarts/core';
-  import { ECOMMERCE_DATA } from '@vexa/mock-data';
-  import { getChartPalette } from '@vexa/tokens';
+  import { ECOMMERCE_DATA } from '#lib/data';
+  import { getChartPalette } from '#lib/utils/theme';
   import { themeStore } from '#lib/stores/theme.svelte';
   import VBadge from '#lib/components/ui/primitives/VBadge.svelte';
   import VCard from '#lib/components/ui/primitives/VCard.svelte';

@@ -14,7 +14,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "vitest run src/lib/core"
+    "test": "vitest run src/lib"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",

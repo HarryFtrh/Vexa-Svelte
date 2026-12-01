@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { INITIAL_NOTIFICATIONS, type NotificationItem } from '@vexa/mock-data';
-  import { vexaClient } from '#lib/sdk';
+  import { INITIAL_NOTIFICATIONS, type NotificationItem } from '#lib/data';
+  import { vexaClient } from '#lib/sdk/instance';
   import { tenantStore } from '#lib/stores/tenant.svelte';
   import { toast } from '#lib/stores/toast.svelte';
   import { Bell, CreditCard, LogOut, Palette, Settings, User } from '@lucide/svelte';

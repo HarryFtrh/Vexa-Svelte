@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { INITIAL_STORAGE_FILES, type StorageFile } from '@vexa/mock-data';
+  import { INITIAL_STORAGE_FILES, type StorageFile } from '#lib/data';
   import {
     VBadge,
     VButton,
@@ -15,7 +15,7 @@
   } from '#lib/components/ui';
   import { dialog } from '#lib/stores/dialog.svelte';
   import { toast } from '#lib/stores/toast.svelte';
-  import { vexaClient } from '#lib/sdk';
+  import { vexaClient } from '#lib/sdk/instance';
   import {
     FileCode2,
     FileSpreadsheet,

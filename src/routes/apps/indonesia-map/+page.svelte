@@ -10,8 +10,8 @@
     formatWilayahName,
     geocodeWilayah,
     type WilayahItem
-  } from '@vexa/mock-data';
-  import { getChartPalette } from '@vexa/tokens';
+  } from '#lib/data';
+  import { getChartPalette } from '#lib/utils/theme';
   import { themeStore } from '#lib/stores/theme.svelte';
   import {
     VBadge,

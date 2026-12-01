@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { FailedQueueJob, HealthProbeItem, QueueStatsSummary } from '@vexa/mock-data';
-  import { vexaClient } from '#lib/sdk';
+  import type { FailedQueueJob, HealthProbeItem, QueueStatsSummary } from '#lib/data';
+  import { vexaClient } from '#lib/sdk/instance';
   import { toast } from '#lib/stores/toast.svelte';
   import {
     VBadge,

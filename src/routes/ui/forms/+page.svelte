@@ -11,8 +11,8 @@
     VSelect,
     VStepper
   } from '#lib/components/ui';
-  import type { DateRangeValue } from '@vexa/tokens';
-  import { vexaClient } from '#lib/sdk';
+  import type { DateRangeValue } from '#lib/utils/theme';
+  import { vexaClient } from '#lib/sdk/instance';
 
   const handleUpload = async (file: File, onProgress: (pct: number) => void) => {
     await vexaClient.storage.presignAndUpload(file, onProgress);

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { INITIAL_INVOICES, type InvoiceRecord } from '@vexa/mock-data';
+  import { INITIAL_INVOICES, type InvoiceRecord } from '#lib/data';
   import {
     VBadge,
     VButton,

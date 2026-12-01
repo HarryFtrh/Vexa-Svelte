@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { PRIMITIVE_PALETTE, THEME_PRESETS, tokens } from '@vexa/tokens';
+  import { PRIMITIVE_PALETTE, THEME_PRESETS, tokens } from '#lib/utils/theme';
   import { VBadge, VCard, VCopyButton, VPageHeader } from '#lib/components/ui';
   import { themeStore } from '#lib/stores/theme.svelte';
   import { toast } from '#lib/stores/toast.svelte';

@@ -1,6 +1,6 @@
 import { goto } from '$app/navigation';
-import { createVexaClient, loadLocale } from '@vexa/sdk';
-import { tenantStore } from './stores/tenant.svelte';
+import { createVexaClient, loadLocale } from './index';
+import { tenantStore } from '../stores/tenant.svelte';
 
 export const vexaClient = createVexaClient({
   baseUrl: import.meta.env.VITE_API_URL || '',

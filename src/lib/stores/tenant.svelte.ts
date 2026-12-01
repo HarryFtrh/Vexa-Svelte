@@ -1,4 +1,4 @@
-import { DEFAULT_TENANTS, loadTenantContext, saveTenantContext, type TenantContext } from '@vexa/sdk';
+import { DEFAULT_TENANTS, loadTenantContext, saveTenantContext, type TenantContext } from '#lib/sdk';
 
 class TenantStore {
   context = $state<TenantContext>(loadTenantContext());

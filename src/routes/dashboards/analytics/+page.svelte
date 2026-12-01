@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { EChartsCoreOption } from 'echarts/core';
-  import { ANALYTICS_DATA } from '@vexa/mock-data';
-  import { exportToCsv } from '@vexa/sdk';
-  import { getChartPalette } from '@vexa/tokens';
+  import { ANALYTICS_DATA } from '#lib/data';
+  import { exportToCsv } from '#lib/sdk';
+  import { getChartPalette } from '#lib/utils/theme';
   import { themeStore } from '#lib/stores/theme.svelte';
   import { toast } from '#lib/stores/toast.svelte';
   import VBadge from '#lib/components/ui/primitives/VBadge.svelte';

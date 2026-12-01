@@ -2,9 +2,9 @@
   import type { Snippet } from 'svelte';
   import { afterNavigate, goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { NAVIGATION_GROUPS } from '@vexa/mock-data';
-  import { setAutoTranslateLocale } from '@vexa/tokens';
-  import { loadLocale, saveLocale } from '@vexa/sdk';
+  import { NAVIGATION_GROUPS } from '#lib/data';
+  import { setAutoTranslateLocale } from '#lib/utils/theme';
+  import { loadLocale, saveLocale } from '#lib/sdk';
   import { themeStore } from '#lib/stores/theme.svelte';
   import { abilityStore } from '#lib/stores/ability.svelte';
   import VBreadcrumb from '../ui/navigation/VBreadcrumb.svelte';

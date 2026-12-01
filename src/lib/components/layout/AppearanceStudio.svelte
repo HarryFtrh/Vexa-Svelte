@@ -5,7 +5,7 @@
     type ThemeMode,
     type ThemePreset,
     type ThemeRadius
-  } from '@vexa/tokens';
+  } from '#lib/utils/theme';
   import { themeStore } from '#lib/stores/theme.svelte';
   import { VBadge, VButton, VCard, VProgress } from '../ui';
   import { Check, Palette, RotateCcw, Sparkles } from '@lucide/svelte';

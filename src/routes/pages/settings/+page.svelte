@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import type { ApiTokenItem, WebhookEndpointItem } from '@vexa/mock-data';
-  import { VexaValidationError } from '@vexa/sdk';
-  import { vexaClient } from '#lib/sdk';
+  import type { ApiTokenItem, WebhookEndpointItem } from '#lib/data';
+  import { VexaValidationError } from '#lib/sdk';
+  import { vexaClient } from '#lib/sdk/instance';
   import { toast } from '#lib/stores/toast.svelte';
   import AppearanceStudio from '#lib/components/layout/AppearanceStudio.svelte';
   import {

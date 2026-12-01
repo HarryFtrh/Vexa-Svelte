@@ -3,8 +3,6 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
-const resolvePath = (rel: string) => decodeURIComponent(new URL(rel, import.meta.url).pathname);
-
 export default defineConfig({
   plugins: [
     tailwindcss(),
@@ -16,13 +14,6 @@ export default defineConfig({
       })
     })
   ],
-  resolve: {
-    alias: {
-      '@vexa/tokens': resolvePath('./src/lib/core/tokens/index.ts'),
-      '@vexa/mock-data': resolvePath('./src/lib/core/mock-data/index.ts'),
-      '@vexa/sdk': resolvePath('./src/lib/core/sdk/index.ts')
-    }
-  },
   optimizeDeps: {
     include: ['@lucide/svelte', 'leaflet', 'echarts/core']
   },

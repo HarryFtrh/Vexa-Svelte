@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { PermissionSet, RoleDefinition } from '@vexa/mock-data';
-  import { vexaClient } from '#lib/sdk';
+  import type { PermissionSet, RoleDefinition } from '#lib/data';
+  import { vexaClient } from '#lib/sdk/instance';
   import { tenantStore } from '#lib/stores/tenant.svelte';
   import { abilityStore } from '#lib/stores/ability.svelte';
   import { toast } from '#lib/stores/toast.svelte';

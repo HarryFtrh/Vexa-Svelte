@@ -7,7 +7,7 @@
     WEBHOOK_EVENT_OPTIONS,
     type ApiKeyRow,
     type WebhookEndpoint
-  } from '@vexa/mock-data';
+  } from '#lib/data';
   import {
     VAlert,
     VBadge,
@@ -26,8 +26,8 @@
     VTabs,
     VTimeline
   } from '#lib/components/ui';
-  import { VexaValidationError } from '@vexa/sdk';
-  import { vexaClient } from '#lib/sdk';
+  import { VexaValidationError } from '#lib/sdk';
+  import { vexaClient } from '#lib/sdk/instance';
   import { dialog } from '#lib/stores/dialog.svelte';
   import { toast } from '#lib/stores/toast.svelte';
   import { KeyRound, Plus, Send, Trash2, Webhook } from '@lucide/svelte';

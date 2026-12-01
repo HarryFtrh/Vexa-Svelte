@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { THEME_FONTS, THEME_PRESETS, type ThemeMode, type ThemePreset } from '@vexa/tokens';
+  import { THEME_FONTS, THEME_PRESETS, type ThemeMode, type ThemePreset } from '#lib/utils/theme';
   import { themeStore } from '#lib/stores/theme.svelte';
   import { Check, Moon, RotateCcw, SlidersHorizontal, Sun, SunMoon } from '@lucide/svelte';
 

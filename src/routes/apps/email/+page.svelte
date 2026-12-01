@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { INITIAL_EMAILS, type EmailItem } from '@vexa/mock-data';
+  import { INITIAL_EMAILS, type EmailItem } from '#lib/data';
   import {
     VAvatar,
     VButton,

@@ -1,4 +1,4 @@
-import { DEFAULT_THEME_CONFIG, applyThemeConfig, loadThemeConfig, type ThemeConfig } from '@vexa/tokens';
+import { DEFAULT_THEME_CONFIG, applyThemeConfig, loadThemeConfig, type ThemeConfig } from '#lib/utils/theme';
 
 class ThemeStore {
   config = $state<ThemeConfig>(loadThemeConfig());

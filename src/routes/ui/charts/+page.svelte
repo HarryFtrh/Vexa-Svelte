@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { EChartsCoreOption } from 'echarts/core';
-  import { getChartPalette } from '@vexa/tokens';
+  import { getChartPalette } from '#lib/utils/theme';
   import { themeStore } from '#lib/stores/theme.svelte';
   import VEChart from '#lib/components/ui/widgets/VEChart.svelte';
   import VBadge from '#lib/components/ui/primitives/VBadge.svelte';

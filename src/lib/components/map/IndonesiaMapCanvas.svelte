@@ -2,7 +2,7 @@
   import { onMount, onDestroy } from 'svelte';
   import 'leaflet/dist/leaflet.css';
   import type LType from 'leaflet';
-  import { PROVINCE_COORDS } from '@vexa/mock-data';
+  import { PROVINCE_COORDS } from '#lib/data';
   import { themeStore } from '#lib/stores/theme.svelte';
   import VSegmented from '#lib/components/ui/navigation/VSegmented.svelte';
 
