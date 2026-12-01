@@ -16,9 +16,13 @@ A modern, standalone **SvelteKit + Svelte 5 (Runes) + Tailwind CSS v4** enterpri
 
 ## Preview
 
-| Dark Mode — Analytics Dashboard | Light Mode — Data Tables (TanStack v9) |
-| --- | --- |
-| ![Vexa Svelte Dark Mode Analytics](docs/preview-dark.png) | ![Vexa Svelte Light Mode Data Tables](docs/preview-light.png) |
+### Dark Mode — Analytics Dashboard
+
+![Vexa Svelte Dark Mode Analytics](docs/preview-dark.png)
+
+### Light Mode — Data Tables (TanStack Table v9)
+
+![Vexa Svelte Light Mode Data Tables](docs/preview-light.png)
 
 ---
 
