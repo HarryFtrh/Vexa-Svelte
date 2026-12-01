@@ -45,11 +45,8 @@
   let theme = $derived(themeStore.config);
 
   const SECTION_ROOT: Record<string, string> = {
-    dashboards: '/dashboards/analytics',
-    apps: '/apps/users',
-    system: '/system/audit-logs',
-    ui: '/ui/components',
-    pages: '/pages/profile'
+    dashboard: '/dashboard',
+    settings: '/settings'
   };
 
   let breadcrumbItems = $derived.by(() => {
@@ -197,7 +194,7 @@
           </button>
 
           {#if theme.layout === 'horizontal'}
-            <a href="/dashboards/analytics" class="mr-2 flex items-center gap-2 text-sm font-bold">
+            <a href="/dashboard" class="mr-2 flex items-center gap-2 text-sm font-bold">
               <span
                 class="flex h-7 w-7 items-center justify-center rounded-md"
                 style="background: var(--primary-gradient); color: var(--primary-foreground)"
@@ -288,7 +285,7 @@
     {locale}
     onNavigate={navigateTo}
     onToggleLocale={toggleLocale}
-    onOpenCustomizer={() => navigateTo('/pages/settings?tab=appearance')}
+    onOpenCustomizer={() => navigateTo('/settings')}
   />
   <VShortcutsModal bind:open={shortcutsOpen} />
 </div>

@@ -1,7 +1,7 @@
 {
   "name": "Vexa Dashboard — SvelteKit Enterprise Suite",
   "short_name": "Vexa Svelte",
-  "start_url": "/dashboards/analytics",
+  "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#25293c",
   "theme_color": "#7367f0",

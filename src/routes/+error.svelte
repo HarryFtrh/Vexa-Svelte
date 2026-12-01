@@ -26,7 +26,7 @@
       We couldn't find the route you requested. It may have been moved or does not exist in this workspace.
     </p>
     <a
-      href="/dashboards/analytics"
+      href="/dashboard"
       class="vexa-btn-primary mt-6 inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-semibold"
     >
       <ArrowLeft size={14} /> Back to Dashboard

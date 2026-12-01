@@ -9,7 +9,7 @@
     description,
     tone = 'primary',
     actionLabel = 'Back to Dashboard',
-    actionTo = '/dashboards/analytics',
+    actionTo = '/dashboard',
     icon,
     children,
     actions

@@ -3,7 +3,7 @@
   import { vexaClient } from '#lib/sdk/instance';
   import { tenantStore } from '#lib/stores/tenant.svelte';
   import { toast } from '#lib/stores/toast.svelte';
-  import { Bell, CreditCard, LogOut, Palette, Settings, User } from '@lucide/svelte';
+  import { Bell, LayoutDashboard, LogOut, Palette, Settings } from '@lucide/svelte';
 
   let { onNavigate }: { onNavigate: (to: string) => void } = $props();
 
@@ -120,7 +120,7 @@
         <button
           class="cursor-pointer text-xs font-medium hover:underline"
           style="color: var(--primary)"
-          onclick={() => go('/pages/notifications')}
+          onclick={() => go('/dashboard')}
         >
           View all notifications →
         </button>
@@ -159,27 +159,21 @@
       </div>
       <button
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
-        onclick={() => go('/pages/profile')}
+        onclick={() => go('/dashboard')}
       >
-        <User size={14} /> Profile
+        <LayoutDashboard size={14} /> Dashboard
       </button>
       <button
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
-        onclick={() => go('/pages/settings')}
+        onclick={() => go('/settings')}
       >
         <Settings size={14} /> Settings
       </button>
       <button
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
-        onclick={() => go('/pages/settings?tab=appearance')}
+        onclick={() => go('/settings')}
       >
         <Palette size={14} /> Appearance &amp; Theme
-      </button>
-      <button
-        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
-        onclick={() => go('/pages/billing')}
-      >
-        <CreditCard size={14} /> Billing &amp; Usage
       </button>
       <div class="my-1 border-t" style="border-color: var(--border-color)"></div>
       <button

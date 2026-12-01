@@ -43,7 +43,7 @@
     class="flex h-14 shrink-0 items-center justify-between border-b px-3.5"
     style="border-color: var(--sidebar-border)"
   >
-    <a href="/dashboards/analytics" class="flex items-center gap-2.5 overflow-hidden">
+    <a href="/dashboard" class="flex items-center gap-2.5 overflow-hidden">
       <div
         class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold"
         style="background: var(--primary-gradient); color: var(--primary-foreground); box-shadow: var(--shadow-primary)"

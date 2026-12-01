@@ -15,7 +15,7 @@ export default defineConfig({
     })
   ],
   optimizeDeps: {
-    include: ['@lucide/svelte', 'leaflet', 'echarts/core']
+    include: ['@lucide/svelte', 'echarts/core']
   },
   build: {
     rolldownOptions: {
@@ -24,8 +24,7 @@ export default defineConfig({
           groups: [
             { name: 'zrender', test: /node_modules[\\/]zrender/ },
             { name: 'echarts-charts', test: /node_modules[\\/]echarts[\\/]lib[\\/](chart|component)/ },
-            { name: 'echarts-core', test: /node_modules[\\/]echarts/ },
-            { name: 'leaflet', test: /node_modules[\\/]leaflet/ }
+            { name: 'echarts-core', test: /node_modules[\\/]echarts/ }
           ]
         }
       }
