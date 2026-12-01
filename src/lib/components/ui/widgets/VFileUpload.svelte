@@ -2,6 +2,8 @@
   import { onDestroy } from 'svelte';
   import { UploadCloud, FileText, CheckCircle2, AlertCircle, X, RotateCcw, Loader2 } from '@lucide/svelte';
   import { toast } from '#lib/stores/toast.svelte';
+  import { compressImageFile } from '#lib/utils/image';
+  import { validateUploadFile } from '#lib/utils/uploadValidation';
 
   export interface UploadEntry {
     id: string;
@@ -18,14 +20,22 @@
     accept = '*/*',
     multiple = true,
     maxSizeMb = 10,
+    maxFiles,
+    allowDuplicates = false,
+    autoCompressImages = false,
     onUpload,
-    onUploaded
+    onUploaded,
+    onRejected
   }: {
     accept?: string;
     multiple?: boolean;
     maxSizeMb?: number;
+    maxFiles?: number;
+    allowDuplicates?: boolean;
+    autoCompressImages?: boolean;
     onUpload?: (file: File, onProgress: (pct: number) => void) => Promise<void>;
     onUploaded?: (file: File) => void;
+    onRejected?: (payload: { file: File; reason: string }) => void;
   } = $props();
 
   let inputEl: HTMLInputElement | undefined = $state();
@@ -83,31 +93,64 @@
     timers[id] = timer;
   };
 
-  const addFiles = (fileList: FileList | null) => {
+  const addFiles = async (fileList: FileList | null) => {
     if (!fileList) return;
-    const maxBytes = maxSizeMb * 1024 * 1024;
-    for (const file of Array.from(fileList)) {
+    for (const rawFile of Array.from(fileList)) {
       const id = `up-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-      const preview = file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined;
-      if (file.size > maxBytes) {
+      const activeCount = entries.filter((e) => e.status !== 'error').length;
+      if (maxFiles !== undefined && activeCount >= maxFiles) {
+        const reason = `Maximum ${maxFiles} file${maxFiles > 1 ? 's' : ''} allowed`;
+        onRejected?.({ file: rawFile, reason });
+        toast.error('File limit reached', { description: `${rawFile.name}: ${reason}.` });
+        continue;
+      }
+
+      const validation = validateUploadFile(rawFile, {
+        accept,
+        maxSizeMb,
+        allowDuplicates,
+        existingFiles: entries.map((e) => e.file)
+      });
+
+      if (!validation.valid) {
+        const reason = validation.reason ?? 'Invalid file';
         entries = [
           {
             id,
-            file,
-            name: file.name,
-            size: file.size,
-            preview,
+            file: rawFile,
+            name: rawFile.name,
+            size: rawFile.size,
+            preview: rawFile.type.startsWith('image/') ? URL.createObjectURL(rawFile) : undefined,
             progress: 0,
             status: 'error',
-            error: `Exceeds ${maxSizeMb} MB limit`
+            error: reason
           },
           ...entries
         ];
-        toast.error('File too large', { description: `${file.name} exceeds ${maxSizeMb} MB.` });
+        onRejected?.({ file: rawFile, reason });
+        toast.error('File rejected', { description: `${rawFile.name} — ${reason}.` });
         continue;
       }
+
+      const processedFile =
+        autoCompressImages && rawFile.type.startsWith('image/')
+          ? await compressImageFile(rawFile).catch(() => rawFile)
+          : rawFile;
+
+      const preview = processedFile.type.startsWith('image/')
+        ? URL.createObjectURL(processedFile)
+        : undefined;
+
       entries = [
-        { id, file, name: file.name, size: file.size, preview, progress: 0, status: 'uploading' },
+        {
+          id,
+          file: processedFile,
+          name: processedFile.name,
+          size: processedFile.size,
+          preview,
+          progress: 0,
+          status: 'uploading'
+        },
         ...entries
       ];
       startUpload(id);
