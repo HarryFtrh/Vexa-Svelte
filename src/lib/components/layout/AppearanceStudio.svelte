@@ -1,5 +1,6 @@
 <script lang="ts">
   import {
+    DEFAULT_PRIMARY_COLOR,
     THEME_FONTS,
     THEME_MODE_PREVIEWS,
     THEME_PRESETS,
@@ -147,7 +148,7 @@
           >
             <input
               type="color"
-              value={theme.customColor || '#7367f0'}
+              value={theme.customColor || DEFAULT_PRIMARY_COLOR}
               class="h-5 w-6 cursor-pointer border-0 bg-transparent p-0"
               oninput={onCustomColor}
             />

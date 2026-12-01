@@ -13,6 +13,7 @@
   import { onDestroy, onMount } from 'svelte';
   import type { ECharts, EChartsCoreOption } from 'echarts/core';
   import { Download } from '@lucide/svelte';
+  import { getChartPalette } from '#lib/utils/theme';
 
   let {
     option,
@@ -35,10 +36,16 @@
 
   const getThemeAwareOption = (optInput: EChartsCoreOption): EChartsCoreOption => {
     const styles = typeof window !== 'undefined' ? getComputedStyle(document.documentElement) : null;
-    const textColor = styles?.getPropertyValue('--text-secondary').trim() || '#52525b';
-    const cardBg = styles?.getPropertyValue('--bg-card').trim() || '#ffffff';
-    const borderColor = styles?.getPropertyValue('--border-color').trim() || '#e4e4e7';
-    const primaryText = styles?.getPropertyValue('--text-primary').trim() || '#09090b';
+    const fallback = getChartPalette(
+      typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+        ? 'dark'
+        : 'light',
+      'indigo'
+    );
+    const textColor = styles?.getPropertyValue('--text-secondary').trim() || fallback.muted;
+    const cardBg = styles?.getPropertyValue('--bg-card').trim() || fallback.card;
+    const borderColor = styles?.getPropertyValue('--border-color').trim() || fallback.grid;
+    const primaryText = styles?.getPropertyValue('--text-primary').trim() || fallback.text;
 
     const opt = optInput as Record<string, unknown>;
     return {
@@ -63,7 +70,12 @@
 
   const exportPng = () => {
     if (!chart) return;
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-card').trim() || '#ffffff';
+    const fallback = getChartPalette(
+      document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+      'indigo'
+    );
+    const bg =
+      getComputedStyle(document.documentElement).getPropertyValue('--bg-card').trim() || fallback.card;
     const url = chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: bg });
     const a = document.createElement('a');
     a.href = url;

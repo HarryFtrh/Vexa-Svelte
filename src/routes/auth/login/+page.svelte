@@ -33,7 +33,7 @@
       if (res.data.user.permissions) {
         abilityStore.setPermissions(res.data.user.permissions, res.data.user.role);
       }
-      goto('/dashboard');
+      goto('/dashboards/analytics');
     } catch (err) {
       if (err instanceof VexaValidationError) {
         errorMsg = err.message;
@@ -55,7 +55,7 @@
     toast.success(`Signed in with ${provider === 'google' ? 'Google' : 'GitHub'}`, {
       description: 'OAuth2 PKCE authentication flow simulated.'
     });
-    goto('/dashboard');
+    goto('/dashboards/analytics');
   };
 
   const loginPasskey = () => {
@@ -63,7 +63,7 @@
     toast.success('Passkey assertion verified', {
       description: 'Authenticated passwordlessly via WebAuthn Passkey.'
     });
-    goto('/dashboard');
+    goto('/dashboards/analytics');
   };
 </script>
 
@@ -116,8 +116,8 @@
           Unified workspace for modern SaaS operations.
         </h1>
         <p class="text-sm leading-relaxed" style="color: var(--text-secondary)">
-          Powered by shared <code>@vexa/tokens</code> and dual-mode <code>@vexa/sdk</code> built for enterprise
-          Multi-Tenant RLS, Passkeys, OAuth2, and TOTP 2FA.
+          Powered by semantic design tokens and a dual-mode REST/Mock SDK built for enterprise Multi-Tenant
+          RLS, Passkeys, OAuth2, and TOTP 2FA.
         </p>
       </div>
 
@@ -268,7 +268,7 @@
         <div class="space-y-1.5">
           <div class="flex items-center justify-between">
             <label for="login-password" class="text-xs font-semibold">Password</label>
-            <a href="/auth/login" class="text-xs font-medium" style="color: var(--primary)">
+            <a href="/auth/forgot-password" class="text-xs font-medium" style="color: var(--primary)">
               Forgot password?
             </a>
           </div>
@@ -284,7 +284,7 @@
         <div class="flex items-center justify-between text-xs">
           <VCheckbox bind:checked={rememberMe} label="Remember session" />
           <a
-            href="/auth/login"
+            href="/auth/two-factor"
             class="inline-flex items-center gap-1 font-medium"
             style="color: var(--text-secondary)"
           >
@@ -299,7 +299,7 @@
 
       <p class="text-center text-xs" style="color: var(--text-secondary)">
         New here?
-        <a href="/auth/login" class="font-semibold" style="color: var(--primary)">Create an account</a>
+        <a href="/auth/register" class="font-semibold" style="color: var(--primary)">Create an account</a>
       </p>
     </div>
   </div>

@@ -1,6 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { THEME_FONTS, THEME_PRESETS, type ThemeMode, type ThemePreset } from '#lib/utils/theme';
+  import {
+    DEFAULT_PRIMARY_COLOR,
+    THEME_FONTS,
+    THEME_PRESETS,
+    type ThemeMode,
+    type ThemePreset
+  } from '#lib/utils/theme';
   import { themeStore } from '#lib/stores/theme.svelte';
   import { Check, Moon, RotateCcw, SlidersHorizontal, Sun, SunMoon } from '@lucide/svelte';
 
@@ -27,7 +33,7 @@
 
   const openFullSettings = () => {
     open = false;
-    onNavigate('/settings');
+    onNavigate('/pages/settings?tab=appearance');
   };
 
   onMount(() => {
@@ -145,7 +151,7 @@
           <label class="flex cursor-pointer items-center gap-1.5">
             <input
               type="color"
-              value={theme.customColor || '#7367f0'}
+              value={theme.customColor || DEFAULT_PRIMARY_COLOR}
               class="h-4 w-5 cursor-pointer border-0 bg-transparent p-0"
               oninput={onCustomColor}
             />
