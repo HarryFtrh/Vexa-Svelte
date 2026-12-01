@@ -8,7 +8,7 @@
   import { VAlert, VAuthShell, VButton, VInput } from '#lib/components/ui';
 
   let email = $state(page.url.searchParams.get('email') || 'harry@vexa.dev');
-  let token = $state(page.url.searchParams.get('token') || 'rst_syathir_demo_token');
+  let token = $state(page.url.searchParams.get('token') || 'rst_vexa_demo_token');
   let password = $state('');
   let passwordConfirmation = $state('');
   let loading = $state(false);
@@ -44,7 +44,7 @@
 
 <VAuthShell
   title="Set new password"
-  subtitle="Enforced by syathir::validation::Password"
+  subtitle="Minimum 8 characters with uppercase, number, and symbol"
   brandLabel="Vexa Auth"
 >
   {#snippet logoIcon()}

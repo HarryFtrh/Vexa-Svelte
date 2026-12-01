@@ -40,14 +40,14 @@ A modern, standalone **SvelteKit + Svelte 5 (Runes) + Tailwind CSS v4** enterpri
 
 ## Tech Stack
 
-| Layer | Technology |
-| --- | --- |
-| Framework | SvelteKit 3 + Svelte 5 Runes (`@sveltejs/adapter-static`) |
-| Build & Styling | Vite 8, Tailwind CSS v4, Self-hosted `@fontsource-variable/public-sans` |
-| Data & Tables | `@tanstack/svelte-table` v9, `zod` v4, `dayjs` |
+| Layer             | Technology                                                               |
+| ----------------- | ------------------------------------------------------------------------ |
+| Framework         | SvelteKit 3 + Svelte 5 Runes (`@sveltejs/adapter-static`)                |
+| Build & Styling   | Vite 8, Tailwind CSS v4, Self-hosted `@fontsource-variable/public-sans`  |
+| Data & Tables     | `@tanstack/svelte-table` v9, `zod` v4, `dayjs`                           |
 | Overlays & Motion | `@floating-ui/dom`, `@formkit/auto-animate`, Native View Transitions API |
-| Visualization | Apache ECharts 6 (tree-shaken lazy chunks), Leaflet |
-| Icons & Quality | `@lucide/svelte`, TypeScript (`svelte-check`), ESLint, Prettier, Vitest |
+| Visualization     | Apache ECharts 6 (tree-shaken lazy chunks), Leaflet                      |
+| Icons & Quality   | `@lucide/svelte`, TypeScript (`svelte-check`), ESLint, Prettier, Vitest  |
 
 ---
 
@@ -79,27 +79,27 @@ Open `http://localhost:5174` in your browser.
 
 ## Available Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start Vite dev server on `http://localhost:5174` |
-| `npm run build` | Static SPA production build to `build/` |
+| Command           | Description                                         |
+| ----------------- | --------------------------------------------------- |
+| `npm run dev`     | Start Vite dev server on `http://localhost:5174`    |
+| `npm run build`   | Static SPA production build to `build/`             |
 | `npm run preview` | Preview production build on `http://localhost:4174` |
-| `npm run check` | Run `svelte-kit sync && svelte-check` |
-| `npm run lint` | Run ESLint across `.ts` and `.svelte` files |
-| `npm run format` | Format files with Prettier |
-| `npm run test` | Run unit tests with Vitest |
+| `npm run check`   | Run `svelte-kit sync && svelte-check`               |
+| `npm run lint`    | Run ESLint across `.ts` and `.svelte` files         |
+| `npm run format`  | Format files with Prettier                          |
+| `npm run test`    | Run unit tests with Vitest                          |
 
 ---
 
 ## Keyboard Shortcuts
 
-| Shortcut | Action |
-| --- | --- |
-| `⌘K` / `Ctrl+K` | Open Command Palette |
-| `B` | Toggle Sidebar Collapse |
-| `T` | Cycle Theme (`Light` / `Dark` / `Semi-Dark`) |
-| `?` | Open Keyboard Shortcuts Cheatsheet |
-| `Esc` | Close active modal, drawer, or popover |
+| Shortcut        | Action                                       |
+| --------------- | -------------------------------------------- |
+| `⌘K` / `Ctrl+K` | Open Command Palette                         |
+| `B`             | Toggle Sidebar Collapse                      |
+| `T`             | Cycle Theme (`Light` / `Dark` / `Semi-Dark`) |
+| `?`             | Open Keyboard Shortcuts Cheatsheet           |
+| `Esc`           | Close active modal, drawer, or popover       |
 
 ---
 

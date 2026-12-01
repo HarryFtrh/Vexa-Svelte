@@ -69,7 +69,7 @@
   {#if open}
     <div
       class="vexa-dropdown-in absolute -right-16 z-50 mt-2 w-72 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border sm:right-0"
-      style="background-color: var(--bg-card); border-color: var(--border-color); box-shadow: var(--shadow-dropdown); backdrop-filter: blur(16px)"
+      style="background-color: var(--bg-card); border-color: var(--border-color); box-shadow: var(--shadow-dropdown)"
     >
       <div
         class="flex items-center justify-between border-b px-3.5 py-2.5"

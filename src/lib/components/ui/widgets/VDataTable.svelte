@@ -333,7 +333,7 @@
                 </span>
               </button>
             {/snippet}
-            <div class="space-y-2">
+            <div class="flex flex-col gap-2">
               {#each columns as col (col.key)}
                 <VCheckbox
                   checked={isColumnVisible(col.key)}

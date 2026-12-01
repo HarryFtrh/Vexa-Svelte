@@ -71,7 +71,7 @@
 <div class="vexa-page-enter space-y-6">
   <VPageHeader
     title="Feature Flags (Pennant)"
-    subtitle="Runtime feature gates backed by syathir-features — Global, Tenant-scoped, and Percentage rollouts"
+    subtitle="Runtime feature gates for Global, Tenant-scoped, and Percentage rollouts"
   >
     {#snippet actions()}
       <div class="w-56">

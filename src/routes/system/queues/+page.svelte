@@ -61,7 +61,7 @@
       toast.success(idOrAll === 'all' ? 'All DLQ jobs re-queued' : 'Job re-queued', {
         description:
           idOrAll === 'all'
-            ? 'Dispatched back to syathir-queue worker pool.'
+            ? 'Dispatched back to background worker pool.'
             : `Job ${idOrAll} moved from failed_jobs to pending.`
       });
     } catch {
@@ -75,7 +75,7 @@
       await vexaClient.system.flushFailedJobs();
       await refreshAll();
       toast.success('Dead-letter queue flushed', {
-        description: 'All failed job payloads cleared (`syathir queue:flush`).'
+        description: 'All failed job payloads cleared from worker queue.'
       });
     } catch {
       toast.error('Failed to flush dead-letter queue');
@@ -86,7 +86,7 @@
 <div class="vexa-page-enter space-y-6">
   <VPageHeader
     title="System Health & Queue Monitor"
-    subtitle="Live /readyz dependency probes & syathir-queue worker pool telemetry"
+    subtitle="Live /readyz health probes & background worker pool telemetry"
     badge={`/readyz: ${overallStatus.toUpperCase()}`}
     live={overallStatus === 'pass'}
   >
@@ -258,7 +258,7 @@
   <VConfirmDialog
     bind:open={confirmFlushOpen}
     title="Flush Dead-Letter Queue?"
-    description="This permanently clears all failed job payloads via syathir queue:flush and cannot be undone."
+    description="This permanently clears all failed job payloads from the failed job queue and cannot be undone."
     confirmText="Flush DLQ"
     variant="danger"
     onConfirm={handleFlush}

@@ -1,9 +1,28 @@
 {
   "name": "vexa-svelte",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "Standalone SvelteKit + Svelte 5 + Tailwind CSS v4 Admin Dashboard Template",
+  "description": "Standalone SvelteKit + Svelte 5 + Tailwind CSS v4 Enterprise SaaS Admin Dashboard Template",
+  "author": "Harry <harryftrh@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HarryFtrh/Vexa-Svelte.git"
+  },
+  "homepage": "https://github.com/HarryFtrh/Vexa-Svelte#readme",
+  "bugs": {
+    "url": "https://github.com/HarryFtrh/Vexa-Svelte/issues"
+  },
+  "keywords": [
+    "svelte5",
+    "sveltekit",
+    "vite",
+    "tailwindcss",
+    "admin-dashboard",
+    "typescript",
+    "tanstack-table"
+  ],
   "imports": {
     "#lib/*": "./src/lib/*"
   },
@@ -14,7 +33,9 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "vitest run src/lib"
+    "format:check": "prettier --check .",
+    "test": "vitest run src/lib",
+    "check:all": "npm run format:check && npm run lint && npm run check && npm run test"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",

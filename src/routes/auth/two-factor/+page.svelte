@@ -20,7 +20,7 @@
       await vexaClient.auth.verifyTwoFactor(
         useRecovery ? { recovery_code: recoveryCode } : { code: otpCode }
       );
-      toast.success('2FA verified', { description: 'TOTP challenge passed (`syathir-auth::totp`).' });
+      toast.success('2FA verified', { description: 'TOTP challenge verified successfully.' });
       goto('/dashboards/analytics');
     } catch (err) {
       errorMsg = err instanceof VexaValidationError ? err.message : 'Verification failed.';
@@ -35,7 +35,7 @@
   subtitle={useRecovery
     ? 'Enter one of your emergency 10-character recovery codes to regain access.'
     : 'Open your authenticator app and enter the 6-digit RFC 6238 TOTP code.'}
-  brandLabel="syathir-auth"
+  brandLabel="Vexa Auth"
 >
   {#snippet logoIcon()}
     <ShieldCheck size={19} />
