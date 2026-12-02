@@ -32,10 +32,9 @@
     role="checkbox"
     aria-checked={checked}
     {disabled}
-    class="vexa-btn-press vexa-focus-ring mt-0.5 flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border disabled:cursor-not-allowed"
-    style={checked
-      ? 'background-color: var(--primary); border-color: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow-xs);'
-      : 'background-color: var(--bg-input); border-color: var(--border-strong); box-shadow: var(--shadow-xs);'}
+    class="vexa-btn-press vexa-focus-ring shadow-subtle mt-0.5 flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border disabled:cursor-not-allowed {checked
+      ? 'border-primary bg-primary text-primary-foreground'
+      : 'border-border-strong bg-input'}"
     onclick={toggle}
   >
     {#if checked}

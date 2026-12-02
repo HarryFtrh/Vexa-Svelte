@@ -58,10 +58,10 @@
         {:else}
           <button
             type="button"
-            class="vexa-btn-press vexa-focus-ring font-mono-num h-6 min-w-6 cursor-pointer rounded-md px-2 text-[11px] font-semibold transition-all"
-            style={page === item
-              ? 'background: var(--primary-gradient); color: var(--primary-foreground); box-shadow: var(--shadow-primary);'
-              : 'color: var(--text-secondary);'}
+            class="vexa-btn-press vexa-focus-ring font-mono-num h-6 min-w-6 cursor-pointer rounded-md px-2 text-[11px] font-semibold transition-all {page ===
+            item
+              ? 'bg-primary-gradient text-primary-foreground shadow-brand'
+              : 'text-secondary'}"
             onclick={() => (page = item)}
           >
             {item}

@@ -16,14 +16,20 @@
     children?: Snippet;
   } = $props();
 
+  const VARIANT_CLASSES: Record<'info' | 'success' | 'warning' | 'danger', string> = {
+    info: 'border-info/28 bg-info-soft text-info',
+    success: 'border-success/28 bg-success-soft text-success',
+    warning: 'border-warning/28 bg-warning-soft text-warning',
+    danger: 'border-danger/28 bg-danger-soft text-danger'
+  };
+
   let dismissed = $state(false);
 </script>
 
 {#if !dismissed}
   <div
     role="alert"
-    class="flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-xs"
-    style="background-color: var(--{variant}-soft); border-color: color-mix(in srgb, var(--{variant}) 28%, transparent); color: var(--{variant})"
+    class="flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-xs {VARIANT_CLASSES[variant]}"
   >
     <span class="mt-0.5 shrink-0">
       {#if variant === 'success'}

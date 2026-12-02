@@ -47,8 +47,10 @@
           onclick={() => (value = opt.value)}
         >
           <span
-            class="flex h-4 w-4 items-center justify-center rounded-full border transition"
-            style="border-color: {value === opt.value ? 'var(--primary)' : 'var(--border-strong)'}"
+            class="flex h-4 w-4 items-center justify-center rounded-full border transition {value ===
+            opt.value
+              ? 'border-primary'
+              : 'border-border-strong'}"
           >
             {#if value === opt.value}
               <span class="bg-primary h-2 w-2 rounded-full"></span>
@@ -65,15 +67,17 @@
           type="button"
           role="radio"
           aria-checked={value === opt.value}
-          class="flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-left transition"
-          style={value === opt.value
-            ? 'border-color: var(--primary); background-color: var(--primary-soft)'
-            : 'border-color: var(--border-color); background-color: var(--bg-card)'}
+          class="flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-left transition {value ===
+          opt.value
+            ? 'border-primary bg-primary-soft'
+            : 'border-border bg-card'}"
           onclick={() => (value = opt.value)}
         >
           <span
-            class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition"
-            style="border-color: {value === opt.value ? 'var(--primary)' : 'var(--border-strong)'}"
+            class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition {value ===
+            opt.value
+              ? 'border-primary'
+              : 'border-border-strong'}"
           >
             {#if value === opt.value}
               <span class="bg-primary h-2 w-2 rounded-full"></span>

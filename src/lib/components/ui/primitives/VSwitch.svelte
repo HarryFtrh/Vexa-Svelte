@@ -27,10 +27,9 @@
   }}
 >
   <span
-    class="relative inline-flex h-5 w-9 shrink-0 rounded-full p-0.5 transition-all duration-200"
-    style={checked
-      ? 'background: var(--primary-gradient); box-shadow: var(--shadow-primary);'
-      : 'background-color: var(--border-strong); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);'}
+    class="relative inline-flex h-5 w-9 shrink-0 rounded-full p-0.5 transition-all duration-200 {checked
+      ? 'bg-primary-gradient shadow-brand'
+      : 'bg-border-strong shadow-[inset_0_1px_2px_rgba(0,0,0,0.14)]'}"
   >
     <span
       class="h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-200 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] {checked

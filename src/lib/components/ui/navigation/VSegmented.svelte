@@ -30,12 +30,11 @@
       type="button"
       class="vexa-btn-press vexa-focus-ring cursor-pointer rounded-md font-medium {size === 'xs'
         ? 'px-2.5 py-1'
-        : 'px-3 py-1.5'}"
-      style={value === opt.value
+        : 'px-3 py-1.5'} {value === opt.value
         ? accent
-          ? 'background: var(--primary-gradient); color: var(--primary-foreground); box-shadow: var(--shadow-primary);'
-          : 'background-color: var(--bg-card); color: var(--text-primary); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14), 0 0 0 1px var(--border-strong), var(--card-specular);'
-        : 'color: var(--text-muted);'}
+          ? 'bg-primary-gradient text-primary-foreground shadow-brand'
+          : 'bg-card text-foreground shadow-subtle ring-border-strong ring-1'
+        : 'text-muted'}"
       onclick={() => {
         value = opt.value;
         onchange?.(opt.value);

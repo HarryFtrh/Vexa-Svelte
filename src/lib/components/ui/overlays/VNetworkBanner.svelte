@@ -36,10 +36,9 @@
 {#if isOffline || reconnected}
   <div
     role="status"
-    class="vexa-no-print fixed bottom-4 left-1/2 z-[65] flex -translate-x-1/2 items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium shadow-lg"
-    style={isOffline
-      ? 'background-color: var(--bg-card); border-color: var(--warning); color: var(--warning)'
-      : 'background-color: var(--bg-card); border-color: var(--success); color: var(--success)'}
+    class="vexa-no-print bg-card fixed bottom-4 left-1/2 z-[65] flex -translate-x-1/2 items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium shadow-lg {isOffline
+      ? 'border-warning text-warning'
+      : 'border-success text-success'}"
   >
     {#if isOffline}
       <WifiOff size={14} />
