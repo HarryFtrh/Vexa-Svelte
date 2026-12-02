@@ -18,6 +18,7 @@ export default defineConfig({
     include: ['@lucide/svelte', 'leaflet', 'echarts/core']
   },
   build: {
+    chunkSizeWarningLimit: 1000,
     rolldownOptions: {
       output: {
         codeSplitting: {
