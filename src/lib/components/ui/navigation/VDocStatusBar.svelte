@@ -47,14 +47,18 @@
     {/if}
     {#if lockedPeriod}
       <span
-        class="inline-flex items-center gap-1 rounded bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-500"
+        class="inline-flex items-center gap-1 rounded bg-[var(--warning-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--warning)]"
       >
         <Lock class="h-3 w-3" />
         Period Locked
       </span>
     {/if}
     {#if voided}
-      <span class="rounded bg-rose-500/15 px-2 py-0.5 text-[11px] font-semibold text-rose-500"> VOID </span>
+      <span
+        class="rounded bg-[var(--danger-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--danger)]"
+      >
+        VOID
+      </span>
     {/if}
 
     <ol class="flex flex-wrap items-center gap-1.5">
@@ -64,9 +68,9 @@
           <span
             class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium transition-colors {st ===
             'done'
-              ? 'bg-emerald-500/15 text-emerald-500'
+              ? 'bg-[var(--success-soft)] text-[var(--success)]'
               : st === 'current' && !voided
-                ? 'bg-[var(--primary)] text-white'
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
                 : 'bg-[var(--bg-subtle)] text-[var(--text-muted)]'}"
           >
             {#if st === 'done'}

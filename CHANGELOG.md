@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.8.0] - 2026-12-02
+
+### Changed
+
+- **Tailwind v4 CSS Layer Hygiene**: Wrapped base typography/element rules in `@layer base` and `.vexa-*` component primitives in `@layer components` inside `src/styles/components.css` so Tailwind utility classes (`p-*`, `px-*`, `bg-*`, `hidden`) always override component defaults cleanly.
+- **Scoped Print Header Hiding**: Scoped `src/styles/print.css` from global `header` hiding to `[data-vexa-topbar]` (applied to `DashboardShell.svelte`) so printable document headers remain visible.
+- **Semantic Token Standardization**: Replaced hardcoded Tailwind color classes (`emerald-*`, `rose-*`, `amber-*`, `text-white`) across `VDocStatusBar`, `VStickyActionBar`, `VErrorBoundary`, `VAuditDiffViewer`, `VLineItemsGrid`, `VDataMatrix`, `VBarcodeScanner`, and `VPdfViewer` with Vexa semantic tokens (`--success`, `--warning`, `--danger`, `--*-soft`, `--primary-foreground`).
+
+### Added
+
+- **Core Barrel Exports & Parity Alias**: Added `src/lib/stores/index.ts`, `src/lib/utils/index.ts`, `useSessionGuard` alias in `sessionGuard.svelte.ts`, re-exported `httpError` from `src/lib/sdk/index.ts`, and re-exported public component types (`AsyncSelectOption`, `TreeNode`, `DateRangeValue`, `DocWorkflowStep`, `ErpLineItem`) from `src/lib/components/ui/index.ts`.
+
+### Fixed
+
+- **Zero Svelte A11y Warnings**: Updated `VLineItemsGrid.svelte` container to `role="grid"` with `tabindex="-1"` to eliminate the `a11y_no_noninteractive_element_interactions` compiler warning.
+
 ## [2.7.3] - 2026-12-02
 
 ### Changed
