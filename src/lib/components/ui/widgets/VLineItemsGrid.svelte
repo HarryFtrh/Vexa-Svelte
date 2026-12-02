@@ -56,20 +56,37 @@
     commit(items.filter((_, idx) => idx !== index));
   }
 
+  function safeNum(raw: string): string {
+    const cleaned = raw.trim();
+    return cleaned && !Number.isNaN(Number(cleaned)) ? cleaned : '0';
+  }
+
+  function onGridKeydown(e: KeyboardEvent) {
+    if (!readonly && (e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      addRow();
+    }
+  }
+
   let lineTotals = $derived(
-    items.map((row) => calcLineTotal(row.qty || '0', row.unitPrice || '0', row.discountPct || '0'))
+    items.map((row) => calcLineTotal(safeNum(row.qty), safeNum(row.unitPrice), safeNum(row.discountPct)))
   );
   let subtotal = $derived(sumDecimals(lineTotals));
   let taxAmount = $derived(calcTax(subtotal, taxRatePct));
   let grandTotal = $derived(subtotal.plus(taxAmount));
 </script>
 
-<div class="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)]">
+<div
+  class="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)]"
+  role="region"
+  aria-label="Editable line items grid"
+  onkeydown={onGridKeydown}
+>
   <div class="overflow-x-auto">
     <table class="w-full border-collapse text-xs">
       <thead>
         <tr
-          class="border-b border-[var(--border)] bg-[var(--muted)]/60 text-left text-[11px] font-semibold tracking-wide text-[var(--muted-foreground)] uppercase"
+          class="border-b border-[var(--border-color)] bg-[var(--bg-subtle)]/60 text-left text-[11px] font-semibold tracking-wide text-[var(--text-muted)] uppercase"
         >
           <th class="w-32 px-3 py-2.5">SKU / Code</th>
           <th class="px-3 py-2.5">Description</th>
@@ -83,15 +100,15 @@
           {/if}
         </tr>
       </thead>
-      <tbody class="divide-y divide-[var(--border)]">
+      <tbody class="divide-y divide-[var(--border-color)]">
         {#each items as row, idx (row.id)}
-          <tr class="hover:bg-[var(--muted)]/30">
+          <tr class="hover:bg-[var(--bg-subtle)]/30">
             <td class="px-2 py-1.5">
               <input
                 value={row.sku}
                 disabled={readonly}
                 placeholder="SKU-001"
-                class="w-full rounded border border-transparent bg-transparent px-2 py-1 font-mono text-xs text-[var(--foreground)] outline-none focus:border-[var(--primary)] focus:bg-[var(--background)]"
+                class="w-full rounded border border-transparent bg-transparent px-2 py-1 font-mono text-xs text-[var(--text-primary)] outline-none focus:border-[var(--primary)] focus:bg-[var(--bg-input)]"
                 oninput={(e) => updateField(idx, 'sku', e.currentTarget.value)}
               />
             </td>
@@ -100,7 +117,7 @@
                 value={row.description}
                 disabled={readonly}
                 placeholder="Item description…"
-                class="w-full rounded border border-transparent bg-transparent px-2 py-1 text-xs text-[var(--foreground)] outline-none focus:border-[var(--primary)] focus:bg-[var(--background)]"
+                class="w-full rounded border border-transparent bg-transparent px-2 py-1 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--primary)] focus:bg-[var(--bg-input)]"
                 oninput={(e) => updateField(idx, 'description', e.currentTarget.value)}
               />
             </td>
@@ -109,7 +126,7 @@
                 value={row.qty}
                 disabled={readonly}
                 inputmode="decimal"
-                class="w-full rounded border border-transparent bg-transparent px-2 py-1 text-right font-mono text-xs text-[var(--foreground)] outline-none focus:border-[var(--primary)] focus:bg-[var(--background)]"
+                class="w-full rounded border border-transparent bg-transparent px-2 py-1 text-right font-mono text-xs text-[var(--text-primary)] outline-none focus:border-[var(--primary)] focus:bg-[var(--bg-input)]"
                 oninput={(e) => updateField(idx, 'qty', e.currentTarget.value)}
               />
             </td>
@@ -117,7 +134,7 @@
               <input
                 value={row.unit}
                 disabled={readonly}
-                class="w-full rounded border border-transparent bg-transparent px-2 py-1 text-xs text-[var(--foreground)] outline-none focus:border-[var(--primary)] focus:bg-[var(--background)]"
+                class="w-full rounded border border-transparent bg-transparent px-2 py-1 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--primary)] focus:bg-[var(--bg-input)]"
                 oninput={(e) => updateField(idx, 'unit', e.currentTarget.value)}
               />
             </td>
@@ -126,7 +143,7 @@
                 value={row.unitPrice}
                 disabled={readonly}
                 inputmode="decimal"
-                class="w-full rounded border border-transparent bg-transparent px-2 py-1 text-right font-mono text-xs text-[var(--foreground)] outline-none focus:border-[var(--primary)] focus:bg-[var(--background)]"
+                class="w-full rounded border border-transparent bg-transparent px-2 py-1 text-right font-mono text-xs text-[var(--text-primary)] outline-none focus:border-[var(--primary)] focus:bg-[var(--bg-input)]"
                 oninput={(e) => updateField(idx, 'unitPrice', e.currentTarget.value)}
               />
             </td>
@@ -135,11 +152,11 @@
                 value={row.discountPct}
                 disabled={readonly}
                 inputmode="decimal"
-                class="w-full rounded border border-transparent bg-transparent px-2 py-1 text-right font-mono text-xs text-[var(--foreground)] outline-none focus:border-[var(--primary)] focus:bg-[var(--background)]"
+                class="w-full rounded border border-transparent bg-transparent px-2 py-1 text-right font-mono text-xs text-[var(--text-primary)] outline-none focus:border-[var(--primary)] focus:bg-[var(--bg-input)]"
                 oninput={(e) => updateField(idx, 'discountPct', e.currentTarget.value)}
               />
             </td>
-            <td class="px-3 py-1.5 text-right font-mono font-semibold text-[var(--foreground)]">
+            <td class="px-3 py-1.5 text-right font-mono font-semibold text-[var(--text-primary)]">
               {formatCurrency(lineTotals[idx] ?? 0, 'id-ID', currency)}
             </td>
             {#if !readonly}
@@ -147,7 +164,7 @@
                 <button
                   type="button"
                   aria-label="Remove row"
-                  class="rounded p-1 text-[var(--muted-foreground)] hover:bg-rose-500/10 hover:text-rose-500"
+                  class="rounded p-1 text-[var(--text-muted)] hover:bg-rose-500/10 hover:text-rose-500"
                   onclick={() => removeRow(idx)}
                 >
                   <Trash2 class="h-3.5 w-3.5" />
@@ -161,12 +178,12 @@
   </div>
 
   <div
-    class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] bg-[var(--muted)]/30 px-4 py-3"
+    class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-color)] bg-[var(--bg-subtle)]/30 px-4 py-3"
   >
     {#if !readonly}
       <button
         type="button"
-        class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-medium text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)]"
+        class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--primary)] hover:text-[var(--primary)]"
         onclick={addRow}
       >
         <Plus class="h-3.5 w-3.5" />
@@ -178,19 +195,19 @@
 
     <div class="flex flex-wrap items-center gap-5 text-xs">
       <div>
-        <span class="text-[var(--muted-foreground)]">Subtotal: </span>
-        <span class="font-mono font-semibold text-[var(--foreground)]">
+        <span class="text-[var(--text-muted)]">Subtotal: </span>
+        <span class="font-mono font-semibold text-[var(--text-primary)]">
           {formatCurrency(subtotal, 'id-ID', currency)}
         </span>
       </div>
       <div>
-        <span class="text-[var(--muted-foreground)]">PPN {taxRatePct}%: </span>
-        <span class="font-mono font-semibold text-[var(--foreground)]">
+        <span class="text-[var(--text-muted)]">PPN {taxRatePct}%: </span>
+        <span class="font-mono font-semibold text-[var(--text-primary)]">
           {formatCurrency(taxAmount, 'id-ID', currency)}
         </span>
       </div>
       <div class="text-sm">
-        <span class="font-medium text-[var(--muted-foreground)]">Grand Total: </span>
+        <span class="font-medium text-[var(--text-muted)]">Grand Total: </span>
         <span class="font-mono font-bold text-[var(--primary)]">
           {formatCurrency(grandTotal, 'id-ID', currency)}
         </span>

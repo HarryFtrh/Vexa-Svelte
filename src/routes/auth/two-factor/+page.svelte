@@ -5,7 +5,7 @@
   import { validateTwoFactor } from '#lib/utils/validation';
   import { toast } from '#lib/stores/toast.svelte';
   import { ShieldCheck } from '@lucide/svelte';
-  import { VAlert, VAuthShell, VButton, VInput, VQrCode } from '#lib/components/ui';
+  import { VAlert, VAuthShell, VButton, VInput, VOtpInput, VQrCode } from '#lib/components/ui';
 
   let useRecovery = $state(false);
   let otpCode = $state('');
@@ -73,13 +73,12 @@
 
   <form class="space-y-4" novalidate onsubmit={verify}>
     {#if !useRecovery}
-      <VInput
-        bind:value={otpCode}
-        label="6-Digit Authenticator Code"
-        floating
-        required
-        error={fieldErrors.code}
-      />
+      <div class="flex flex-col items-center gap-2">
+        <span class="text-xs font-medium" style="color: var(--text-secondary)">
+          6-Digit Authenticator Code
+        </span>
+        <VOtpInput bind:value={otpCode} error={fieldErrors.code?.[0] ?? ''} />
+      </div>
     {:else}
       <VInput
         bind:value={recoveryCode}

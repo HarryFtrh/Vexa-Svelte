@@ -8,7 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-A modern, standalone **SvelteKit + Svelte 5 (Runes) + Tailwind CSS v4** enterprise SaaS admin dashboard template with **51 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and static SPA deployment out of the box.
+A modern, standalone **SvelteKit + Svelte 5 (Runes) + Tailwind CSS v4** enterprise SaaS & ERP admin dashboard template with **64 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and static SPA deployment out of the box.
 
 > Looking for the Vue 3 version? Check out **[vexa-vue](https://github.com/HarryFtrh/vexa-vue)**.
 
@@ -28,7 +28,7 @@ A modern, standalone **SvelteKit + Svelte 5 (Runes) + Tailwind CSS v4** enterpri
 
 ## Highlights
 
-- **48 Reusable UI Components (5-Layer Architecture)** — built natively with Svelte 5 Runes (`$state`, `$derived`, `$effect`, `$props`, Snippets) and organized into `primitives`, `navigation`, `overlays`, `widgets`, and `shells`.
+- **64 Reusable UI Components (5-Layer Architecture)** — built natively with Svelte 5 Runes (`$state`, `$derived`, `$effect`, `$props`, Snippets) and organized into `primitives`, `navigation`, `overlays`, `widgets`, and `shells`, including ERP & PBF components (`VCurrencyInput`, `VOtpInput`, `VAsyncSelect`, `VTreeView`, `VDateRangePicker`, `VDocStatusBar`, `VStickyActionBar`, `VLineItemsGrid`, `VAuditDiffViewer`, `VPdfViewer`, `VBarcode`, `VBarcodeScanner`, `VDataMatrix`, `VSignaturePad`, `VQrCode`).
 - **Ergonomic Theme Studio** — Light, Vuexy-inspired Dark, and Semi-Dark modes with **Native View Transitions**, 12 accent presets + custom color picker, radius & skin controls, RTL support, and a **Dynamic Font Switcher** (self-hosted `Public Sans Variable` default + on-demand `Inter`, `Geist`, `Plus Jakarta Sans`, `IBM Plex Sans`).
 - **TanStack Table v9 (`VDataTable`)** — sorting, global search, column visibility, density switcher, row selection + bulk actions, CSV/Excel export, and smart ellipsis pagination.
 - **Viewport-Aware Overlays (`@floating-ui/dom`)** — `VPopover`, `VDropdown`, `VTooltip`, `VSelect`, `VMultiSelect`, and `VDatePicker` automatically flip and shift so they never clip at viewport edges.
@@ -64,7 +64,7 @@ npm run dev
 
 ### Starter Kit (`starter` — Clean, No Demo Routes)
 
-Includes all 48 Svelte 5 UI components, Theme Studio, TanStack Table v9, Floating UI, AutoAnimate, and Zod Login with all demo routes stripped out:
+Includes all 64 Svelte 5 UI components, ERP/PBF utilities, Theme Studio, TanStack Table v9, Floating UI, AutoAnimate, and Zod Login with all demo routes stripped out:
 
 ```bash
 git clone -b starter https://github.com/HarryFtrh/Vexa-Svelte.git my-app
@@ -129,7 +129,7 @@ src/
 │   │   ├── layout/      # DashboardShell, SidebarNav, CommandPalette, ThemePopover, TopbarMenus
 │   │   ├── map/         # IndonesiaMapCanvas (Leaflet)
 │   │   ├── tables/      # MemberInspectDrawer
-│   │   └── ui/          # 48 reusable Svelte 5 UI components
+│   │   └── ui/          # 64 reusable Svelte 5 UI components
 │   │       ├── primitives/  # VButton, VInput, VBadge, VCard, VProgress, VSwitch, ...
 │   │       ├── navigation/  # VBreadcrumb, VPageHeader, VPagination, VSegmented, VStepper, VTabs
 │   │       ├── overlays/    # VModal, VDrawer, VPopover, VDropdown, VTooltip, VToaster, ...

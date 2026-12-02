@@ -69,15 +69,15 @@
         autocomplete="one-time-code"
         {disabled}
         aria-label={`Digit ${idx + 1}`}
-        class="h-11 w-10 rounded-[var(--radius-sm)] border bg-[var(--background)] text-center font-mono text-base font-semibold text-[var(--foreground)] transition-colors outline-none disabled:opacity-50 {error
-          ? 'border-[var(--destructive)]'
-          : 'border-[var(--border)] focus:border-[var(--primary)]'}"
+        class="h-11 w-10 rounded-[var(--radius-sm)] border bg-[var(--bg-input)] text-center font-mono text-base font-semibold text-[var(--text-primary)] transition-colors outline-none disabled:opacity-50 {error
+          ? 'border-[var(--danger)]'
+          : 'border-[var(--border-color)] focus:border-[var(--primary)]'}"
         oninput={(e) => updateAt(idx, e.currentTarget.value)}
         onkeydown={(e) => onKeydown(idx, e)}
       />
     {/each}
   </div>
   {#if error}
-    <p class="text-xs text-[var(--destructive)]">{error}</p>
+    <p class="text-xs text-[var(--danger)]">{error}</p>
   {/if}
 </div>

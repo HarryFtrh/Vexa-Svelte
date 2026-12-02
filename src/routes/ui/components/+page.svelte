@@ -6,6 +6,7 @@
     UI_SHOWCASE_TABLE_ROWS,
     UI_SHOWCASE_TIMELINE
   } from '#lib/data';
+  import ErpToolkitShowcase from './ErpToolkitShowcase.svelte';
   import { toast } from '#lib/stores/toast.svelte';
   import { dialog } from '#lib/stores/dialog.svelte';
   import {
@@ -383,6 +384,8 @@
       </VButton>
     {/snippet}
   </VDrawer>
+
+  <ErpToolkitShowcase />
 
   <VConfirmDialog
     bind:open={confirmOpen}

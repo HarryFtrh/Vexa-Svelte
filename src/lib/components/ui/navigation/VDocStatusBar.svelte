@@ -35,12 +35,12 @@
 </script>
 
 <div
-  class="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] px-4 py-3"
+  class="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)] px-4 py-3"
 >
   <div class="flex flex-wrap items-center gap-2">
     {#if docNumber}
       <span
-        class="mr-1 rounded bg-[var(--muted)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--foreground)]"
+        class="mr-1 rounded bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--text-primary)]"
       >
         {docNumber}
       </span>
@@ -67,7 +67,7 @@
               ? 'bg-emerald-500/15 text-emerald-500'
               : st === 'current' && !voided
                 ? 'bg-[var(--primary)] text-white'
-                : 'bg-[var(--muted)] text-[var(--muted-foreground)]'}"
+                : 'bg-[var(--bg-subtle)] text-[var(--text-muted)]'}"
           >
             {#if st === 'done'}
               <Check class="h-3 w-3" />
@@ -75,7 +75,7 @@
             {step.label}
           </span>
           {#if idx < steps.length - 1}
-            <span class="text-[var(--muted-foreground)]">/</span>
+            <span class="text-[var(--text-muted)]">/</span>
           {/if}
         </li>
       {/each}

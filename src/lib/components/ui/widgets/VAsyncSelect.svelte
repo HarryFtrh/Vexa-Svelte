@@ -7,7 +7,7 @@
 </script>
 
 <script lang="ts">
-  import { onDestroy } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
   import { ChevronDown, Loader2, Search, X } from '@lucide/svelte';
 
   let {
@@ -32,15 +32,17 @@
     onselect?: (option: AsyncSelectOption | null) => void;
   } = $props();
 
+  let rootEl = $state<HTMLDivElement | null>(null);
   let open = $state(false);
   let query = $state('');
   let selectedLabel = $state('');
+  let cleared = $state(false);
   let options = $state<AsyncSelectOption[]>([]);
   let loading = $state(false);
   let activeIndex = $state(0);
   let timer: ReturnType<typeof setTimeout> | null = null;
 
-  let shownLabel = $derived(selectedLabel || initialLabel);
+  let shownLabel = $derived(cleared ? selectedLabel : selectedLabel || initialLabel);
 
   async function runSearch(term: string) {
     loading = true;
@@ -66,6 +68,7 @@
   }
 
   function selectOption(opt: AsyncSelectOption) {
+    cleared = false;
     selectedLabel = opt.label;
     query = '';
     open = false;
@@ -74,6 +77,7 @@
   }
 
   function clearSelection() {
+    cleared = true;
     selectedLabel = '';
     query = '';
     value = null;
@@ -96,12 +100,29 @@
     }
   }
 
+  function onDocumentPointerDown(e: PointerEvent) {
+    if (!open || !rootEl) return;
+    if (!rootEl.contains(e.target as Node)) {
+      open = false;
+    }
+  }
+
+  onMount(() => {
+    if (typeof document !== 'undefined') {
+      document.addEventListener('pointerdown', onDocumentPointerDown);
+    }
+  });
+
   onDestroy(() => {
     if (timer) clearTimeout(timer);
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('pointerdown', onDocumentPointerDown);
+    }
   });
 </script>
 
 <div
+  bind:this={rootEl}
   class="relative flex flex-col gap-1.5"
   role="combobox"
   aria-expanded={open}
@@ -110,12 +131,12 @@
   onkeydown={onKeydown}
 >
   {#if label}
-    <span class="text-xs font-medium text-[var(--foreground)]">{label}</span>
+    <span class="text-xs font-medium text-[var(--text-primary)]">{label}</span>
   {/if}
   <div
-    class="flex items-center justify-between gap-2 rounded-[var(--radius-sm)] border bg-[var(--background)] px-3 py-2 text-sm transition-colors {error
-      ? 'border-[var(--destructive)]'
-      : 'border-[var(--border)] focus-within:border-[var(--primary)]'}"
+    class="flex items-center justify-between gap-2 rounded-[var(--radius-sm)] border bg-[var(--bg-input)] px-3 py-2 text-sm transition-colors {error
+      ? 'border-[var(--danger)]'
+      : 'border-[var(--border-color)] focus-within:border-[var(--primary)]'}"
   >
     <button
       type="button"
@@ -123,7 +144,7 @@
       class="flex flex-1 items-center justify-between text-left outline-none disabled:opacity-50"
       onclick={() => (open ? (open = false) : openMenu())}
     >
-      <span class={shownLabel ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}>
+      <span class={shownLabel ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)]'}>
         {shownLabel || placeholder}
       </span>
     </button>
@@ -131,7 +152,7 @@
       <button
         type="button"
         aria-label="Clear selection"
-        class="text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+        class="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
         onclick={(e) => {
           e.stopPropagation();
           clearSelection();
@@ -140,23 +161,23 @@
         <X class="h-3.5 w-3.5" />
       </button>
     {/if}
-    <ChevronDown class="h-4 w-4 text-[var(--muted-foreground)]" />
+    <ChevronDown class="h-4 w-4 text-[var(--text-muted)]" />
   </div>
 
   {#if open}
     <div
       id="async-select-list"
-      class="absolute top-full z-40 mt-1 w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-2 shadow-lg"
+      class="absolute top-full z-40 mt-1 w-full rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)] p-2 shadow-lg"
     >
       <div
-        class="mb-2 flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5"
+        class="mb-2 flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-input)] px-2.5 py-1.5"
       >
-        <Search class="h-3.5 w-3.5 text-[var(--muted-foreground)]" />
+        <Search class="h-3.5 w-3.5 text-[var(--text-muted)]" />
         <input
           bind:value={query}
           type="text"
           {placeholder}
-          class="w-full bg-transparent text-xs text-[var(--foreground)] outline-none"
+          class="w-full bg-transparent text-xs text-[var(--text-primary)] outline-none"
           oninput={() => scheduleSearch(query)}
         />
         {#if loading}
@@ -166,9 +187,7 @@
 
       <div class="max-h-56 overflow-y-auto">
         {#if !loading && options.length === 0}
-          <div class="px-2.5 py-4 text-center text-xs text-[var(--muted-foreground)]">
-            No matching records
-          </div>
+          <div class="px-2.5 py-4 text-center text-xs text-[var(--text-muted)]">No matching records</div>
         {/if}
         {#each options as opt, idx (opt.value)}
           <button
@@ -176,12 +195,12 @@
             class="flex w-full flex-col rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-xs transition-colors {idx ===
             activeIndex
               ? 'bg-[var(--primary)]/12 text-[var(--primary)]'
-              : 'text-[var(--foreground)] hover:bg-[var(--muted)]'}"
+              : 'text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'}"
             onclick={() => selectOption(opt)}
           >
             <span class="font-medium">{opt.label}</span>
             {#if opt.subtitle}
-              <span class="text-[11px] text-[var(--muted-foreground)]">{opt.subtitle}</span>
+              <span class="text-[11px] text-[var(--text-muted)]">{opt.subtitle}</span>
             {/if}
           </button>
         {/each}
@@ -190,6 +209,6 @@
   {/if}
 
   {#if error}
-    <p class="text-xs text-[var(--destructive)]">{error}</p>
+    <p class="text-xs text-[var(--danger)]">{error}</p>
   {/if}
 </div>

@@ -3,9 +3,9 @@
   import { vexaClient } from '#lib/sdk/instance';
   import { tenantStore } from '#lib/stores/tenant.svelte';
   import {
+    VAuditDiffViewer,
     VBadge,
     VButton,
-    VCodeBlock,
     VEmptyState,
     VModal,
     VPageHeader,
@@ -58,9 +58,6 @@
     selectedLog = entry;
     diffOpen = true;
   };
-
-  const formatJson = (obj: Record<string, unknown> | null, emptyText: string) =>
-    obj ? JSON.stringify(obj, null, 2) : emptyText;
 </script>
 
 <div class="vexa-page-enter space-y-6">
@@ -169,16 +166,11 @@
     maxWidth="44rem"
   >
     {#if selectedLog}
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <VCodeBlock
-          label="Before State"
-          code={formatJson(selectedLog.before, '// null (new record created)')}
-        />
-        <VCodeBlock
-          label="After State"
-          code={formatJson(selectedLog.after, '// null (record permanently deleted)')}
-        />
-      </div>
+      <VAuditDiffViewer
+        before={selectedLog.before ?? {}}
+        after={selectedLog.after ?? {}}
+        title={`${selectedLog.model} (${selectedLog.recordId}) — ${selectedLog.action.toUpperCase()}`}
+      />
     {/if}
   </VModal>
 </div>

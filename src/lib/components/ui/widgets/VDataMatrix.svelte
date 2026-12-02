@@ -48,9 +48,9 @@
 </script>
 
 <div
-  class="inline-flex flex-col items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-white p-3 text-slate-900"
+  class="inline-flex max-w-full flex-col items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-white p-3 text-slate-900"
 >
-  <canvas bind:this={canvasEl} aria-label={label || value}></canvas>
+  <canvas bind:this={canvasEl} class="max-w-full" aria-label={label || value}></canvas>
   {#if label}
     <span class="font-mono text-[11px] font-medium text-slate-700">{label}</span>
   {/if}

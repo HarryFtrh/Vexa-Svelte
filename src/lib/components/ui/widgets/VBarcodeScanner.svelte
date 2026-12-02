@@ -80,19 +80,19 @@
   });
 </script>
 
-<div class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-4">
+<div class="rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)] p-4">
   <div class="mb-3 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2">
       <ScanLine class="h-4 w-4 text-[var(--primary)]" />
-      <span class="text-sm font-semibold text-[var(--foreground)]">{label}</span>
+      <span class="text-sm font-semibold text-[var(--text-primary)]">{label}</span>
     </div>
     <button
       type="button"
-      class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--muted)] px-3 py-1.5 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--primary)]"
+      class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--primary)]"
       onclick={() => (scanning ? stopScanner() : startScanner())}
     >
       {#if scanning}
-        <CameraOff class="h-3.5 w-3.5 text-[var(--destructive)]" />
+        <CameraOff class="h-3.5 w-3.5 text-[var(--danger)]" />
         <span>Stop Camera</span>
       {:else}
         <Camera class="h-3.5 w-3.5 text-[var(--primary)]" />
@@ -102,13 +102,13 @@
   </div>
 
   <div
-    class="relative mb-3 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--background)]"
+    class="relative mb-3 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-input)]"
   >
     <video bind:this={videoEl} class="h-48 w-full object-cover" class:opacity-30={!scanning} muted playsinline
     ></video>
     {#if !scanning}
       <div
-        class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 text-xs text-[var(--muted-foreground)]"
+        class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 text-xs text-[var(--text-muted)]"
       >
         <Camera class="h-6 w-6 opacity-60" />
         <span>Camera idle — click Start Camera or use USB scanner below</span>
@@ -121,7 +121,7 @@
       bind:value={manualInput}
       type="text"
       {placeholder}
-      class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs text-[var(--foreground)] transition-colors outline-none focus:border-[var(--primary)]"
+      class="w-full rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-input)] px-3 py-2 text-xs text-[var(--text-primary)] transition-colors outline-none focus:border-[var(--primary)]"
     />
     <button
       type="submit"
@@ -132,11 +132,11 @@
   </form>
 
   {#if lastCode}
-    <p class="mt-2 text-xs text-[var(--muted-foreground)]">
-      Last scanned: <span class="font-mono font-semibold text-[var(--foreground)]">{lastCode}</span>
+    <p class="mt-2 text-xs text-[var(--text-muted)]">
+      Last scanned: <span class="font-mono font-semibold text-[var(--text-primary)]">{lastCode}</span>
     </p>
   {/if}
   {#if errorMessage}
-    <p class="mt-2 text-xs text-[var(--destructive)]">{errorMessage}</p>
+    <p class="mt-2 text-xs text-[var(--danger)]">{errorMessage}</p>
   {/if}
 </div>
