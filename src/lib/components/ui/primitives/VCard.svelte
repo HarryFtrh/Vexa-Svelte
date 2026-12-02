@@ -27,10 +27,7 @@
 
 <div class="{surfaceClass} {padClass} {className}">
   {#if title || actions}
-    <div
-      class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3.5"
-      style="border-color: color-mix(in srgb, var(--border-color) 85%, transparent)"
-    >
+    <div class="border-border/85 mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3.5">
       <div>
         {#if title}
           <h2 class="text-sm font-semibold tracking-tight">{title}</h2>

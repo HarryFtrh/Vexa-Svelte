@@ -83,7 +83,7 @@
     <span class="text-foreground text-xs font-medium">{label}</span>
   {/if}
   <div
-    class="bg-input flex items-center overflow-hidden rounded-[var(--radius-sm)] border transition-colors {error
+    class="bg-input rounded-control flex items-center overflow-hidden border transition-colors {error
       ? 'border-danger'
       : 'border-border focus-within:border-primary'}"
   >

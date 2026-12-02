@@ -134,7 +134,7 @@
     <span class="text-foreground text-xs font-medium">{label}</span>
   {/if}
   <div
-    class="bg-input flex items-center justify-between gap-2 rounded-[var(--radius-sm)] border px-3 py-2 text-sm transition-colors {error
+    class="bg-input rounded-control flex items-center justify-between gap-2 border px-3 py-2 text-sm transition-colors {error
       ? 'border-danger'
       : 'border-border focus-within:border-primary'}"
   >
@@ -167,11 +167,9 @@
   {#if open}
     <div
       id="async-select-list"
-      class="border-border bg-card absolute top-full z-40 mt-1 w-full rounded-[var(--radius-md)] border p-2 shadow-lg"
+      class="border-border bg-card rounded-panel absolute top-full z-40 mt-1 w-full border p-2 shadow-lg"
     >
-      <div
-        class="border-border bg-input mb-2 flex items-center gap-2 rounded-[var(--radius-sm)] border px-2.5 py-1.5"
-      >
+      <div class="border-border bg-input rounded-control mb-2 flex items-center gap-2 border px-2.5 py-1.5">
         <Search class="text-muted h-3.5 w-3.5" />
         <input
           bind:value={query}
@@ -192,7 +190,7 @@
         {#each options as opt, idx (opt.value)}
           <button
             type="button"
-            class="flex w-full flex-col rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-xs transition-colors {idx ===
+            class="rounded-control flex w-full flex-col px-2.5 py-2 text-left text-xs transition-colors {idx ===
             activeIndex
               ? 'bg-primary/12 text-primary'
               : 'text-foreground hover:bg-subtle'}"

@@ -68,12 +68,12 @@
         class="-rotate-90 {indeterminate ? 'animate-spin' : ''}"
       >
         <circle
+          class="stroke-subtle"
           cx={ringSize / 2}
           cy={ringSize / 2}
           r={radius}
           fill="none"
           stroke-width={strokeWidth}
-          style="stroke: var(--bg-subtle)"
         />
         <circle
           cx={ringSize / 2}

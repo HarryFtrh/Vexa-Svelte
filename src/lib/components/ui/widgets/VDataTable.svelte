@@ -329,8 +329,7 @@
 <div class="vexa-table-wrap">
   {#if title || subtitle || searchable || densityToggle || columnToggle || toolbar}
     <div
-      class="vexa-no-print border-border flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3"
-      style="background: color-mix(in srgb, var(--bg-subtle) 45%, transparent)"
+      class="vexa-no-print border-border bg-subtle/45 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3"
     >
       <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
         {#if title || subtitle}
@@ -391,8 +390,7 @@
             {#snippet trigger()}
               <button
                 type="button"
-                class="vexa-btn-press bg-card border-border text-secondary inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
-                style="box-shadow: var(--shadow-xs)"
+                class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
               >
                 <Columns3 class="text-primary" size={12} />
                 <span>Columns</span>
@@ -433,8 +431,7 @@
     >
       <div class="flex items-center gap-2">
         <span
-          class="font-mono-num text-primary-foreground inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold"
-          style="background: var(--primary-gradient)"
+          class="font-mono-num text-primary-foreground bg-primary-gradient inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold"
         >
           {selectedKeys.length}
         </span>
@@ -602,17 +599,11 @@
   </div>
 
   {#if pageSize > 0 && sortedRows.length > 0}
-    <div
-      class="border-border border-t px-4 py-3"
-      style="background: color-mix(in srgb, var(--bg-subtle) 35%, transparent)"
-    >
+    <div class="border-border bg-subtle/35 border-t px-4 py-3">
       <VPagination bind:page {totalPages} showing={displayedRows.length} totalItems={sortedRows.length} />
     </div>
   {:else if footer}
-    <div
-      class="border-border border-t px-4 py-3"
-      style="background: color-mix(in srgb, var(--bg-subtle) 35%, transparent)"
-    >
+    <div class="border-border bg-subtle/35 border-t px-4 py-3">
       {@render footer()}
     </div>
   {/if}
