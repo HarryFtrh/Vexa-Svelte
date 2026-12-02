@@ -21,7 +21,7 @@
 </script>
 
 <div
-  class="inline-flex rounded-lg border p-0.5 {size === 'xs' ? 'text-[11px]' : 'text-xs'}"
+  class="inline-flex max-w-full flex-wrap rounded-lg border p-0.5 {size === 'xs' ? 'text-[11px]' : 'text-xs'}"
   style="border-color: var(--border-color); background-color: var(--bg-subtle)"
 >
   {#each normalized as opt (opt.value)}

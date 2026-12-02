@@ -114,7 +114,7 @@
         <p class="text-[11px] font-semibold uppercase" style="color: var(--text-muted)">
           Quick Status Override
         </p>
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {#each statusOptions as st (st)}
             <button
               type="button"

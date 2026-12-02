@@ -161,6 +161,7 @@
                 <VBadge variant={task.tagColor}>{task.tag}</VBadge>
                 <div class="flex items-center gap-1">
                   <button
+                    type="button"
                     class="cursor-pointer rounded p-1 hover:opacity-80"
                     style="color: var(--primary)"
                     title="Move next"
@@ -172,6 +173,7 @@
                     <ArrowRight size={14} />
                   </button>
                   <button
+                    type="button"
                     class="cursor-pointer rounded p-1 hover:opacity-80"
                     style="color: var(--danger)"
                     title="Delete"

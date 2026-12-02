@@ -22,11 +22,8 @@
 </script>
 
 <div
-  class="grid gap-4 border-b pb-5"
-  style="border-color: var(--border-color); grid-template-columns: repeat({Math.max(
-    1,
-    steps.length
-  )}, minmax(0, 1fr))"
+  class="grid grid-cols-1 gap-4 border-b pb-5 sm:grid-cols-2 md:grid-cols-[repeat(var(--stepper-cols),minmax(0,1fr))]"
+  style="border-color: var(--border-color); --stepper-cols: {Math.max(1, steps.length)}"
 >
   {#each steps as s, idx (s.title)}
     {@const active = current >= idx + 1 || completed}

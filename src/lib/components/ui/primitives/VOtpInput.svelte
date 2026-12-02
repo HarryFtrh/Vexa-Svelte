@@ -58,7 +58,7 @@
 </script>
 
 <div class="flex flex-col gap-1.5">
-  <div class="flex items-center gap-2" onpaste={onPaste}>
+  <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" onpaste={onPaste}>
     {#each digits as digit, idx (idx)}
       <input
         bind:this={inputs[idx]}
@@ -69,7 +69,7 @@
         autocomplete="one-time-code"
         {disabled}
         aria-label={`Digit ${idx + 1}`}
-        class="h-11 w-10 rounded-[var(--radius-sm)] border bg-[var(--bg-input)] text-center font-mono text-base font-semibold text-[var(--text-primary)] transition-colors outline-none disabled:opacity-50 {error
+        class="h-10 w-9 rounded-[var(--radius-sm)] border bg-[var(--bg-input)] text-center font-mono text-base font-semibold text-[var(--text-primary)] transition-colors outline-none disabled:opacity-50 sm:h-11 sm:w-10 {error
           ? 'border-[var(--danger)]'
           : 'border-[var(--border-color)] focus:border-[var(--primary)]'}"
         oninput={(e) => updateAt(idx, e.currentTarget.value)}

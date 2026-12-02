@@ -206,7 +206,7 @@
       </div>
 
       <div class="flex justify-end border-t pt-4" style="border-color: var(--border-color)">
-        <div class="w-64 space-y-2 text-xs">
+        <div class="w-full space-y-2 text-xs sm:w-64">
           <div class="flex justify-between">
             <span style="color: var(--text-secondary)">Total (incl. tax)</span>
             <span class="font-mono-num font-bold">${selected.total.toLocaleString()}</span>
@@ -273,7 +273,7 @@
         style="border-color: var(--border-color)"
       >
         <div class="flex flex-wrap items-center gap-2.5">
-          <div class="w-64">
+          <div class="w-full sm:w-64">
             <VSearchInput bind:value={search} placeholder="Search invoice #, client, company..." />
           </div>
           <div class="w-40">
@@ -388,19 +388,19 @@
         </div>
         {#each draftItems as item, idx (idx)}
           <div
-            class="grid grid-cols-12 items-end gap-2 rounded-lg border p-2.5"
+            class="grid grid-cols-1 items-end gap-2 rounded-lg border p-2.5 sm:grid-cols-12"
             style="border-color: var(--border-color); background: var(--bg-subtle)"
           >
-            <div class="col-span-5">
+            <div class="sm:col-span-5">
               <VInput bind:value={item.name} label="Item" placeholder="Service or SKU" />
             </div>
-            <div class="col-span-2">
+            <div class="sm:col-span-2">
               <VInput bind:value={item.qty} label="Qty" type="number" />
             </div>
-            <div class="col-span-4">
+            <div class="sm:col-span-4">
               <VInput bind:value={item.price} label="Unit Price ($)" type="number" />
             </div>
-            <div class="col-span-1 flex justify-end pb-1">
+            <div class="flex justify-end pb-1 sm:col-span-1">
               <VButton
                 variant="ghost"
                 size="xs"
@@ -423,7 +423,7 @@
           <span class="font-mono-num font-semibold">${draftSubtotal.toLocaleString()}</span>
         </div>
         <div class="flex justify-between">
-          <span style="color: var(--text-secondary)">Tax (PPN 11%)</span>
+          <span style="color: var(--text-secondary)">Tax (11%)</span>
           <span class="font-mono-num font-semibold">${draftTax.toLocaleString()}</span>
         </div>
         <div

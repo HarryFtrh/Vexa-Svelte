@@ -437,6 +437,7 @@
         <div class="flex-1 divide-y overflow-y-auto pr-1" style="border-color: var(--border-color)">
           {#each activeList as item (item.id)}
             <button
+              type="button"
               class="vexa-table-row flex w-full cursor-pointer items-center justify-between rounded px-2 py-2 text-left text-xs"
               style={selectedVill?.id === item.id
                 ? 'background-color: var(--primary-soft); color: var(--primary); font-weight: 600;'
