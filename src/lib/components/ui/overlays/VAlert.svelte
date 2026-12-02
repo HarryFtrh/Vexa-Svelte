@@ -1,18 +1,21 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { CheckCircle2, Info, AlertTriangle, XCircle, X } from '@lucide/svelte';
+  import { cn } from '#lib/utils/cn';
 
   let {
     variant = 'info',
     title = '',
     description = '',
     dismissible = false,
+    class: className = '',
     children
   }: {
     variant?: 'info' | 'success' | 'warning' | 'danger';
     title?: string;
     description?: string;
     dismissible?: boolean;
+    class?: string;
     children?: Snippet;
   } = $props();
 
@@ -29,7 +32,11 @@
 {#if !dismissed}
   <div
     role="alert"
-    class="flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-xs {VARIANT_CLASSES[variant]}"
+    class={cn(
+      'flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-xs',
+      VARIANT_CLASSES[variant],
+      className
+    )}
   >
     <span class="mt-0.5 shrink-0">
       {#if variant === 'success'}

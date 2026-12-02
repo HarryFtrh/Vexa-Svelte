@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import { cn } from '#lib/utils/cn';
 
   let {
     title = '',
@@ -25,7 +26,7 @@
   let padClass = $derived(padding === 'none' ? 'overflow-hidden' : padding === 'sm' ? 'p-4' : 'p-5');
 </script>
 
-<div class="{surfaceClass} {padClass} {className}">
+<div class={cn(surfaceClass, padClass, className)}>
   {#if title || actions}
     <div class="border-border/85 mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3.5">
       <div>

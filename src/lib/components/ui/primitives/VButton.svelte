@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { Loader2 } from '@lucide/svelte';
+  import { cn } from '#lib/utils/cn';
 
   let {
     variant = 'primary',
@@ -26,7 +27,7 @@
 
   let sizeClass = $derived(
     size === 'xs'
-      ? 'px-2.5 py-1 text-[11px] gap-1'
+      ? 'px-2.5 py-1 text-2xs gap-1'
       : size === 'md'
         ? 'px-4 py-2 text-xs gap-1.5'
         : size === 'lg'
@@ -48,9 +49,13 @@
 <button
   {type}
   disabled={disabled || loading}
-  class="vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center rounded-md font-semibold disabled:cursor-not-allowed disabled:opacity-50 {sizeClass} {variantClass} {block
-    ? 'w-full'
-    : ''} {className}"
+  class={cn(
+    'vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center rounded-md font-semibold disabled:cursor-not-allowed disabled:opacity-50',
+    sizeClass,
+    variantClass,
+    block && 'w-full',
+    className
+  )}
   {onclick}
 >
   {#if loading}

@@ -64,14 +64,14 @@
 
       <div class="grid grid-cols-2 gap-3 text-xs">
         <div class="border-border bg-card rounded-xl border p-3">
-          <p class="text-muted text-[10.5px] uppercase">Role</p>
+          <p class="text-muted text-2xs uppercase">Role</p>
           <p class="mt-1 flex items-center gap-1.5 font-semibold">
             <RoleIcon size={13} class={roleAccentClass(user.role)} />
             {user.role}
           </p>
         </div>
         <div class="border-border bg-card rounded-xl border p-3">
-          <p class="text-muted text-[10.5px] uppercase">Subscription</p>
+          <p class="text-muted text-2xs uppercase">Subscription</p>
           <p class="mt-1 flex items-center gap-1.5 font-semibold">
             {#if user.plan === 'Enterprise'}
               <Crown class="text-warning" size={13} />
@@ -80,14 +80,14 @@
           </p>
         </div>
         <div class="border-border bg-card rounded-xl border p-3">
-          <p class="text-muted text-[10.5px] uppercase">Region</p>
+          <p class="text-muted text-2xs uppercase">Region</p>
           <p class="mt-1 flex items-center gap-1.5 font-medium">
             <Globe class="text-muted" size={13} />
             {user.country}
           </p>
         </div>
         <div class="border-border bg-card rounded-xl border p-3">
-          <p class="text-muted text-[10.5px] uppercase">Joined Date</p>
+          <p class="text-muted text-2xs uppercase">Joined Date</p>
           <p class="font-mono-num mt-1 flex items-center gap-1.5 font-medium">
             <Calendar class="text-muted" size={13} />
             {user.joinedAt}

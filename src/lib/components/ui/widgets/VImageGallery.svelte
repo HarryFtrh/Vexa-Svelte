@@ -117,7 +117,7 @@
                 <p class="truncate text-xs font-semibold">{item.title}</p>
               {/if}
               {#if item.category}
-                <p class="truncate text-[10.5px] text-white/75">{item.category}</p>
+                <p class="text-2xs truncate text-white/75">{item.category}</p>
               {/if}
             </div>
             <span

@@ -181,7 +181,7 @@
       <div>
         <p class="text-muted text-[11px] font-medium">Directory Total</p>
         <p class="font-mono-num mt-1 text-xl font-bold tracking-tight">{users.length}</p>
-        <p class="text-muted mt-0.5 text-[10.5px]">
+        <p class="text-muted text-2xs mt-0.5">
           {filtered.length} matching filters
         </p>
       </div>
@@ -194,7 +194,7 @@
       <div>
         <p class="text-muted text-[11px] font-medium">Active Rate</p>
         <p class="font-mono-num mt-1 text-xl font-bold tracking-tight">{activePct}%</p>
-        <p class="text-muted mt-0.5 text-[10.5px]">{activeCount} active accounts</p>
+        <p class="text-muted text-2xs mt-0.5">{activeCount} active accounts</p>
       </div>
       <div class="bg-success-soft text-success flex h-10 w-10 items-center justify-center rounded-xl">
         <CheckCircle2 size={18} />
@@ -205,7 +205,7 @@
       <div>
         <p class="text-muted text-[11px] font-medium">Enterprise Tier</p>
         <p class="font-mono-num mt-1 text-xl font-bold tracking-tight">{enterpriseCount}</p>
-        <p class="text-muted mt-0.5 text-[10.5px]">Priority SLA seats</p>
+        <p class="text-muted text-2xs mt-0.5">Priority SLA seats</p>
       </div>
       <div class="bg-warning-soft text-warning flex h-10 w-10 items-center justify-center rounded-xl">
         <Crown size={18} />
@@ -216,7 +216,7 @@
       <div>
         <p class="text-muted text-[11px] font-medium">Bulk Selection</p>
         <p class="font-mono-num mt-1 text-xl font-bold tracking-tight">{selectedIds.length}</p>
-        <p class="text-muted mt-0.5 text-[10.5px]">
+        <p class="text-muted text-2xs mt-0.5">
           {selectedIds.length > 0 ? 'Ready for bulk action' : 'Select rows to act'}
         </p>
       </div>
