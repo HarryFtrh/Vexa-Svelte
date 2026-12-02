@@ -1,15 +1,18 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import { cn } from '#lib/utils/cn';
 
   let {
     variant = 'primary',
     solid = false,
     dot = false,
+    class: className = '',
     children
   }: {
     variant?: 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
     solid?: boolean;
     dot?: boolean;
+    class?: string;
     children: Snippet;
   } = $props();
 
@@ -39,7 +42,11 @@
 </script>
 
 <span
-  class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap {variantClass}"
+  class={cn(
+    'text-2xs inline-flex items-center gap-1 rounded-full px-2 py-0.5 leading-4 font-medium whitespace-nowrap',
+    variantClass,
+    className
+  )}
 >
   {#if dot}
     <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-85"></span>

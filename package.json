@@ -1,6 +1,6 @@
 {
   "name": "vexa-svelte",
-  "version": "2.14.0",
+  "version": "2.15.0",
   "private": true,
   "type": "module",
   "description": "Standalone SvelteKit + Svelte 5 + Tailwind CSS v4 Enterprise SaaS Admin Dashboard Template",
@@ -56,6 +56,7 @@
     "@zxing/browser": "^0.2.1",
     "browser-image-compression": "^2.0.2",
     "bwip-js": "^4.11.4",
+    "clsx": "^2.1.1",
     "dayjs": "^1.11.23",
     "decimal.js": "^10.6.0",
     "dexie": "^4.4.7",
@@ -75,6 +76,7 @@
     "read-excel-file": "^9.3.20",
     "signature_pad": "^5.1.8",
     "swiper": "^14.5.0",
+    "tailwind-merge": "^3.7.3",
     "write-excel-file": "^4.1.1",
     "zod": "^4.6.7"
   },
