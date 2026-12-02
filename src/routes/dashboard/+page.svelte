@@ -4,7 +4,7 @@
   import { Layers, Palette, ShieldCheck, Sparkles } from '@lucide/svelte';
 
   const stats = [
-    { label: 'UI Components', value: '48', delta: '5 Layers', trend: 'up' as const, icon: Layers },
+    { label: 'UI Components', value: '64', delta: '5 Layers', trend: 'up' as const, icon: Layers },
     { label: 'Theme Modes', value: '3', delta: 'Light · Dark · Semi', trend: 'up' as const, icon: Palette },
     { label: 'Auth & RBAC', value: 'Ready', delta: 'Zod v4 + SDK', trend: 'up' as const, icon: ShieldCheck }
   ];
@@ -20,7 +20,7 @@
 <div class="space-y-6">
   <VPageHeader
     title="Dashboard"
-    subtitle="Clean Svelte 5 starter workspace with 48 UI components, themes, and routing ready to build on."
+    subtitle="Clean Svelte 5 starter workspace with 64 UI components, themes, and routing ready to build on."
   >
     {#snippet actions()}
       <VButton variant="primary" size="sm" onclick={showHello}>
@@ -43,7 +43,7 @@
   <VCard title="Start Building" subtitle="Your application canvas starts here.">
     <div class="space-y-3 text-xs" style="color: var(--text-secondary)">
       <p>
-        All <strong>48 UI components</strong> are available via <code>#lib/components/ui</code> (including
+        All <strong>64 UI components</strong> are available via <code>#lib/components/ui</code> (including
         <code>VDataTable</code> powered by TanStack Table v9, Floating UI overlays, and AutoAnimate).
       </p>
       <div class="flex flex-wrap items-center gap-2 pt-1">

@@ -15,16 +15,18 @@ export default defineConfig({
     })
   ],
   optimizeDeps: {
-    include: ['@lucide/svelte', 'echarts/core']
+    include: ['@lucide/svelte', 'leaflet', 'echarts/core']
   },
   build: {
+    chunkSizeWarningLimit: 1000,
     rolldownOptions: {
       output: {
         codeSplitting: {
           groups: [
             { name: 'zrender', test: /node_modules[\\/]zrender/ },
             { name: 'echarts-charts', test: /node_modules[\\/]echarts[\\/]lib[\\/](chart|component)/ },
-            { name: 'echarts-core', test: /node_modules[\\/]echarts/ }
+            { name: 'echarts-core', test: /node_modules[\\/]echarts/ },
+            { name: 'leaflet', test: /node_modules[\\/]leaflet/ }
           ]
         }
       }

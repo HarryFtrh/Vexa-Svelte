@@ -33,7 +33,7 @@
       if (res.data.user.permissions) {
         abilityStore.setPermissions(res.data.user.permissions, res.data.user.role);
       }
-      goto('/dashboards/analytics');
+      goto('/dashboard');
     } catch (err) {
       if (err instanceof VexaValidationError) {
         errorMsg = err.message;
@@ -55,7 +55,7 @@
     toast.success(`Signed in with ${provider === 'google' ? 'Google' : 'GitHub'}`, {
       description: 'OAuth2 PKCE authentication flow simulated.'
     });
-    goto('/dashboards/analytics');
+    goto('/dashboard');
   };
 
   const loginPasskey = () => {
@@ -63,7 +63,7 @@
     toast.success('Passkey assertion verified', {
       description: 'Authenticated passwordlessly via WebAuthn Passkey.'
     });
-    goto('/dashboards/analytics');
+    goto('/dashboard');
   };
 </script>
 
