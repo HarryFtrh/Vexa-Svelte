@@ -55,10 +55,9 @@
 <div bind:this={rootEl} class="relative">
   <button
     type="button"
-    class="flex cursor-pointer items-center gap-1.5 rounded-md border p-1.5 transition hover:opacity-85"
-    style="border-color: {open ? 'var(--primary)' : 'var(--border-color)'}; color: {open
-      ? 'var(--primary)'
-      : 'var(--text-secondary)'}; background-color: {open ? 'var(--primary-soft)' : 'transparent'}"
+    class="flex cursor-pointer items-center gap-1.5 rounded-md border p-1.5 transition hover:opacity-85 {open
+      ? 'border-primary text-primary bg-primary-soft'
+      : 'border-border text-secondary bg-transparent'}"
     aria-label="Theme & Palette"
     aria-expanded={open}
     onclick={() => (open = !open)}
@@ -96,10 +95,10 @@
             {@const ModeIcon = m.icon}
             <button
               type="button"
-              class="flex cursor-pointer items-center justify-center gap-1.5 rounded-md py-1.5 text-[11px] font-semibold transition"
-              style={theme.mode === m.id
-                ? 'background: var(--primary-gradient); color: var(--primary-foreground); box-shadow: var(--shadow-primary)'
-                : 'color: var(--text-secondary)'}
+              class="flex cursor-pointer items-center justify-center gap-1.5 rounded-md py-1.5 text-[11px] font-semibold transition {theme.mode ===
+              m.id
+                ? 'bg-primary-gradient text-primary-foreground shadow-brand'
+                : 'text-secondary'}"
               onclick={() => themeStore.set('mode', m.id)}
             >
               <ModeIcon size={12} />
@@ -119,10 +118,11 @@
             {#each THEME_PRESETS as p (p.id)}
               <button
                 type="button"
-                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-white transition-transform hover:scale-110"
-                style="background: {p.gradient}; box-shadow: {!theme.customColor && theme.preset === p.id
-                  ? '0 0 0 2px var(--bg-card), 0 0 0 4px var(--primary)'
-                  : 'none'}"
+                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-white transition-transform hover:scale-110 {!theme.customColor &&
+                theme.preset === p.id
+                  ? 'ring-primary ring-offset-card ring-2 ring-offset-2'
+                  : ''}"
+                style="background: {p.gradient}"
                 title="{p.label} — {p.tagline}"
                 onclick={() => pickPreset(p.id)}
               >
@@ -163,10 +163,11 @@
             {#each THEME_FONTS as f (f.id)}
               <button
                 type="button"
-                class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition"
-                style={(theme.font ?? 'public-sans') === f.id
-                  ? `border-color: var(--primary); background-color: var(--primary-soft); color: var(--primary); font-family: ${f.family}`
-                  : `border-color: var(--border-color); background-color: var(--bg-subtle); color: var(--text-secondary); font-family: ${f.family}`}
+                class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition {(theme.font ??
+                  'public-sans') === f.id
+                  ? 'border-primary bg-primary-soft text-primary'
+                  : 'border-border bg-subtle text-secondary'}"
+                style="font-family: {f.family}"
                 onclick={() => themeStore.set('font', f.id)}
               >
                 {#if (theme.font ?? 'public-sans') === f.id}

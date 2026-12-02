@@ -30,6 +30,6 @@
     </div>
   {/if}
   <pre
-    class="overflow-auto p-3 font-mono text-[11px] leading-relaxed"
-    style="max-height: {maxHeight}; color: var(--text-primary)"><code>{code}</code></pre>
+    class="text-foreground overflow-auto p-3 font-mono text-[11px] leading-relaxed"
+    style="max-height: {maxHeight}"><code>{code}</code></pre>
 </div>

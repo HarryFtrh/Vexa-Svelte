@@ -3,12 +3,12 @@
   import { toastStore, type ToastVariant } from '#lib/stores/toast.svelte';
   import { CheckCircle2, Info, AlertTriangle, XCircle, Bell, X } from '@lucide/svelte';
 
-  const colorOf = (v: ToastVariant) => {
-    if (v === 'success') return 'var(--success)';
-    if (v === 'info') return 'var(--info)';
-    if (v === 'warning') return 'var(--warning)';
-    if (v === 'error') return 'var(--danger)';
-    return 'var(--text-primary)';
+  const variantClass: Record<ToastVariant, string> = {
+    success: 'text-success',
+    info: 'text-info',
+    warning: 'text-warning',
+    error: 'text-danger',
+    default: 'text-foreground'
   };
 </script>
 
@@ -20,10 +20,9 @@
     <div
       role="status"
       aria-live="polite"
-      class="vexa-toast-in bg-card text-foreground border-border pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-xs"
-      style="box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.22)"
+      class="vexa-toast-in bg-card text-foreground border-border shadow-popover pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-xs"
     >
-      <span class="mt-0.5 shrink-0" style="color: {colorOf(item.variant)}">
+      <span class="mt-0.5 shrink-0 {variantClass[item.variant]}">
         {#if item.variant === 'success'}
           <CheckCircle2 size={16} strokeWidth={2} />
         {:else if item.variant === 'info'}

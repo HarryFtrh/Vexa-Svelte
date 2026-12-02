@@ -33,10 +33,7 @@
   {/if}
   <div class="relative flex items-center py-1">
     <div class="bg-subtle h-1.5 w-full overflow-hidden rounded-full">
-      <div
-        class="h-full rounded-full transition-all"
-        style="width: {pct}%; background-color: var(--primary)"
-      ></div>
+      <div class="bg-primary h-full rounded-full transition-all" style="width: {pct}%"></div>
     </div>
     <input
       type="range"
@@ -48,8 +45,8 @@
       class="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
     />
     <span
-      class="pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 shadow-sm transition-all"
-      style="left: {pct}%; background-color: var(--bg-card); border-color: var(--primary)"
+      class="bg-card border-primary pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 shadow-sm transition-all"
+      style="left: {pct}%"
     ></span>
   </div>
 </div>

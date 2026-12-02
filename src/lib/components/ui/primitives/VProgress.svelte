@@ -46,6 +46,30 @@
     }));
   });
 
+  const strokeToneClass: Record<ProgressTone, string> = {
+    primary: 'stroke-primary',
+    success: 'stroke-success',
+    warning: 'stroke-warning',
+    danger: 'stroke-danger',
+    info: 'stroke-info'
+  };
+
+  const textToneClass: Record<ProgressTone, string> = {
+    primary: 'text-primary',
+    success: 'text-success',
+    warning: 'text-warning',
+    danger: 'text-danger',
+    info: 'text-info'
+  };
+
+  const bgToneClass: Record<ProgressTone, string> = {
+    primary: 'bg-primary',
+    success: 'bg-success',
+    warning: 'bg-warning',
+    danger: 'bg-danger',
+    info: 'bg-info'
+  };
+
   let radius = $derived((ringSize - strokeWidth) / 2);
   let circumference = $derived(2 * Math.PI * radius);
   let dashOffset = $derived(circumference * (1 - pct / 100));
@@ -84,8 +108,7 @@
           stroke-width={strokeWidth}
           stroke-dasharray={circumference}
           stroke-dashoffset={indeterminate ? circumference * 0.72 : dashOffset}
-          class="transition-[stroke-dashoffset] duration-300"
-          style="stroke: var(--{tone})"
+          class="transition-[stroke-dashoffset] duration-300 {strokeToneClass[tone]}"
         />
       </svg>
       {#if showValue && !indeterminate}
@@ -106,7 +129,7 @@
           <span class="text-secondary font-medium">{label}</span>
         {/if}
         {#if showValue && !indeterminate && !normalizedSegments.length}
-          <span class="font-mono-num text-[11px] font-semibold" style="color: var(--{tone})">{pct}%</span>
+          <span class="font-mono-num text-[11px] font-semibold {textToneClass[tone]}">{pct}%</span>
         {/if}
       </div>
     {/if}
@@ -122,23 +145,22 @@
         <div class="flex h-full w-full gap-[2px]">
           {#each normalizedSegments as seg, idx (`${seg.label ?? seg.tone}-${idx}`)}
             <div
-              class="h-full transition-all duration-300 first:rounded-l-full last:rounded-r-full"
-              style="width: {seg.widthPct}%; background-color: var(--{seg.tone})"
+              class="h-full transition-all duration-300 first:rounded-l-full last:rounded-r-full {bgToneClass[
+                seg.tone
+              ]}"
+              style="width: {seg.widthPct}%"
               title={seg.label ? `${seg.label}: ${seg.value}%` : undefined}
             ></div>
           {/each}
         </div>
       {:else if indeterminate}
-        <div
-          class="vexa-progress-indeterminate h-full rounded-full"
-          style="background-color: var(--{tone})"
-        ></div>
+        <div class="vexa-progress-indeterminate h-full rounded-full {bgToneClass[tone]}"></div>
       {:else}
         <div
           class="h-full rounded-full transition-all duration-300 {tone === 'primary'
             ? 'vexa-progress-fill'
-            : ''}"
-          style="width: {pct}%; {tone !== 'primary' ? `background-color: var(--${tone});` : ''}"
+            : bgToneClass[tone]}"
+          style="width: {pct}%"
         ></div>
       {/if}
     </div>
@@ -147,7 +169,7 @@
       <div class="text-muted mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
         {#each normalizedSegments as seg, idx (`leg-${idx}`)}
           <span class="inline-flex items-center gap-1.5">
-            <span class="h-2 w-2 rounded-full" style="background-color: var(--{seg.tone})"></span>
+            <span class="h-2 w-2 rounded-full {bgToneClass[seg.tone]}"></span>
             <span>{seg.label}</span>
             <span class="font-mono-num text-secondary font-medium">{seg.value}%</span>
           </span>

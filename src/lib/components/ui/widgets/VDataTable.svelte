@@ -373,10 +373,10 @@
               <button
                 type="button"
                 title="{mode.label} density"
-                class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md transition-all"
-                style={density === mode.id
-                  ? 'background-color: var(--primary-soft); color: var(--primary);'
-                  : 'color: var(--text-muted);'}
+                class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md transition-all {density ===
+                mode.id
+                  ? 'bg-primary-soft text-primary'
+                  : 'text-muted'}"
                 onclick={() => (density = mode.id)}
               >
                 <Icon size={12} />
@@ -463,10 +463,10 @@
                 role="checkbox"
                 aria-checked={someVisibleSelected ? 'mixed' : allVisibleSelected}
                 aria-label="Select all visible rows"
-                class="vexa-btn-press vexa-focus-ring flex h-4 w-4 cursor-pointer items-center justify-center rounded-[5px] border"
-                style={allVisibleSelected || someVisibleSelected
-                  ? 'background: var(--primary-gradient); border-color: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow-primary);'
-                  : 'background-color: var(--bg-input); border-color: var(--border-strong);'}
+                class="vexa-btn-press vexa-focus-ring flex h-4 w-4 cursor-pointer items-center justify-center rounded-[5px] border {allVisibleSelected ||
+                someVisibleSelected
+                  ? 'bg-primary-gradient border-primary text-primary-foreground shadow-brand'
+                  : 'bg-input border-border-strong'}"
                 onclick={toggleSelectAll}
               >
                 {#if allVisibleSelected}
@@ -491,10 +491,9 @@
                 <span>{col.label}</span>
                 {#if col.sortable}
                   <span
-                    class="inline-flex h-4 w-4 items-center justify-center rounded"
-                    style={sortKey === col.key
-                      ? 'background-color: var(--primary-soft); color: var(--primary);'
-                      : ''}
+                    class="inline-flex h-4 w-4 items-center justify-center rounded {sortKey === col.key
+                      ? 'bg-primary-soft text-primary'
+                      : ''}"
                   >
                     {#if sortKey === col.key && sortDir === 'asc'}
                       <ArrowUp size={11} />
@@ -570,10 +569,9 @@
                     role="checkbox"
                     aria-checked={isSel}
                     aria-label="Select row"
-                    class="vexa-btn-press vexa-focus-ring flex h-4 w-4 cursor-pointer items-center justify-center rounded-[5px] border"
-                    style={isSel
-                      ? 'background: var(--primary-gradient); border-color: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow-xs);'
-                      : 'background-color: var(--bg-input); border-color: var(--border-strong);'}
+                    class="vexa-btn-press vexa-focus-ring flex h-4 w-4 cursor-pointer items-center justify-center rounded-[5px] border {isSel
+                      ? 'bg-primary-gradient border-primary text-primary-foreground shadow-subtle'
+                      : 'bg-input border-border-strong'}"
                     onclick={() => toggleSelectRow(rId)}
                   >
                     {#if isSel}

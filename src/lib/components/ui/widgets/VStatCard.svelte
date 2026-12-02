@@ -23,10 +23,16 @@
     icon?: Snippet;
   } = $props();
 
-  let iconStyle = $derived(
-    hero
-      ? 'background: var(--primary-gradient); color: var(--primary-foreground); box-shadow: var(--shadow-primary);'
-      : `background-color: var(--${tone}-soft); color: var(--${tone}); border: 1px solid color-mix(in srgb, var(--${tone}) 26%, transparent);`
+  const toneIconClass: Record<'primary' | 'success' | 'warning' | 'danger' | 'info', string> = {
+    primary: 'bg-primary-soft text-primary border border-primary/25',
+    success: 'bg-success-soft text-success border border-success/25',
+    warning: 'bg-warning-soft text-warning border border-warning/25',
+    danger: 'bg-danger-soft text-danger border border-danger/25',
+    info: 'bg-info-soft text-info border border-info/25'
+  };
+
+  let iconClass = $derived(
+    hero ? 'bg-primary-gradient text-primary-foreground shadow-brand' : toneIconClass[tone]
   );
 
   const onMove = (e: MouseEvent) => {
@@ -45,7 +51,7 @@
   <div class="flex items-center justify-between gap-2">
     <div class="flex min-w-0 items-center gap-2">
       {#if icon}
-        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md" style={iconStyle}>
+        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md {iconClass}">
           {@render icon()}
         </span>
       {/if}

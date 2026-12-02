@@ -50,8 +50,8 @@
   >
     <div
       bind:this={panelEl}
-      class="vexa-modal-in w-[92vw] overflow-hidden rounded-xl focus:outline-none"
-      style="max-width: {resolvedWidth}; background-color: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); box-shadow: var(--shadow-dropdown);"
+      class="vexa-modal-in bg-card text-foreground border-border shadow-popover w-[92vw] overflow-hidden rounded-xl border focus:outline-none"
+      style="max-width: {resolvedWidth}"
     >
       <div class="border-border flex items-start justify-between gap-4 border-b px-5 py-4">
         <div>

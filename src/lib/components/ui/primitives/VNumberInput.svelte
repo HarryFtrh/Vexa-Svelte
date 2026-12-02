@@ -68,8 +68,7 @@
     <button
       type="button"
       disabled={disabled || value >= max}
-      class="flex h-9 w-8 shrink-0 cursor-pointer items-center justify-center border-l transition hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-35"
-      style="border-color: var(--border-color); color: var(--text-secondary)"
+      class="border-border text-secondary flex h-9 w-8 shrink-0 cursor-pointer items-center justify-center border-l transition hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-35"
       aria-label="Increase"
       onclick={inc}
     >

@@ -152,34 +152,32 @@
 
   const getDayClass = (iso: string) => {
     if (!iso) return 'invisible';
-    if (mode !== 'range') return 'rounded-md';
+    if (mode !== 'range') {
+      return value === iso
+        ? 'rounded-md bg-primary text-primary-foreground font-bold'
+        : 'rounded-md text-foreground hover:bg-subtle';
+    }
     const s = isRangeStart(iso);
     const e = isRangeEnd(iso);
     const mid = isInRange(iso);
-    if (s && e) return 'rounded-md';
-    if (s && visualRange.end) return 'rounded-l-md rounded-r-none';
-    if (e && visualRange.start) return 'rounded-r-md rounded-l-none';
-    if (mid) return 'rounded-none';
-    return 'rounded-md';
-  };
-
-  const getDayStyle = (iso: string) => {
-    if (!iso) return '';
-    if (mode !== 'range') {
-      return value === iso
-        ? 'background-color: var(--primary); color: var(--primary-foreground); font-weight: 700;'
-        : 'color: var(--text-primary);';
-    }
-    const s = isRangeStart(iso);
-    const e = isRangeEnd(iso);
+    const radiusClass =
+      s && e
+        ? 'rounded-md'
+        : s && visualRange.end
+          ? 'rounded-l-md rounded-r-none'
+          : e && visualRange.start
+            ? 'rounded-r-md rounded-l-none'
+            : mid
+              ? 'rounded-none'
+              : 'rounded-md';
     if (s || e) {
-      const op = visualRange.isPreview && hoverIso === iso ? 'opacity: 0.85;' : '';
-      return `background-color: var(--primary); color: var(--primary-foreground); font-weight: 700; ${op}`;
+      const op = visualRange.isPreview && hoverIso === iso ? 'opacity-85' : '';
+      return `${radiusClass} bg-primary text-primary-foreground font-bold ${op}`;
     }
-    if (isInRange(iso)) {
-      return 'background-color: var(--primary-soft); color: var(--primary); font-weight: 600;';
+    if (mid) {
+      return `${radiusClass} bg-primary-soft text-primary font-semibold`;
     }
-    return 'color: var(--text-primary);';
+    return `${radiusClass} text-foreground hover:bg-subtle`;
   };
 
   const pickDay = (iso: string) => {
@@ -371,10 +369,11 @@
           {#each yearGrid as yr (yr)}
             <button
               type="button"
-              class="cursor-pointer rounded-md py-2 font-mono text-xs font-medium transition"
-              style={(mode === 'year' && value === String(yr)) || viewYear === yr
-                ? 'background-color: var(--primary); color: var(--primary-foreground); font-weight: 700;'
-                : 'background-color: var(--bg-subtle); color: var(--text-primary);'}
+              class="cursor-pointer rounded-md py-2 font-mono text-xs transition {(mode === 'year' &&
+                value === String(yr)) ||
+              viewYear === yr
+                ? 'bg-primary text-primary-foreground font-bold'
+                : 'bg-subtle text-foreground font-medium'}"
               onclick={() => pickYear(yr)}
             >
               {yr}
@@ -386,11 +385,11 @@
           {#each monthNames as mName, mIdx (mName)}
             <button
               type="button"
-              class="cursor-pointer rounded-md py-2 text-xs font-medium transition"
-              style={(mode === 'month' && value === `${viewYear}-${String(mIdx + 1).padStart(2, '0')}`) ||
+              class="cursor-pointer rounded-md py-2 text-xs transition {(mode === 'month' &&
+                value === `${viewYear}-${String(mIdx + 1).padStart(2, '0')}`) ||
               (mode !== 'month' && viewMonth === mIdx)
-                ? 'background-color: var(--primary); color: var(--primary-foreground); font-weight: 700;'
-                : 'background-color: var(--bg-subtle); color: var(--text-primary);'}
+                ? 'bg-primary text-primary-foreground font-bold'
+                : 'bg-subtle text-foreground font-medium'}"
               onclick={() => pickMonth(mIdx)}
             >
               {mName.slice(0, 3)}
@@ -413,10 +412,9 @@
             <button
               type="button"
               disabled={!cell.day}
-              class="hover:bg-subtle relative flex h-8 w-full cursor-pointer items-center justify-center font-mono text-xs transition-colors duration-100 disabled:cursor-default {getDayClass(
+              class="relative flex h-8 w-full cursor-pointer items-center justify-center font-mono text-xs transition-colors duration-100 disabled:cursor-default {getDayClass(
                 cell.iso
               )}"
-              style={getDayStyle(cell.iso)}
               onmouseenter={() => mode === 'range' && cell.iso && (hoverIso = cell.iso)}
               onclick={() => pickDay(cell.iso)}
             >

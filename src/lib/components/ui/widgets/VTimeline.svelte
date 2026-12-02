@@ -13,9 +13,13 @@
 
   let { items }: { items: TimelineEntry[] } = $props();
 
-  const dotColor = (tone?: TimelineEntry['tone']) => {
-    if (!tone || tone === 'neutral') return 'var(--border-strong)';
-    return `var(--${tone})`;
+  const dotClass: Record<NonNullable<TimelineEntry['tone']>, string> = {
+    primary: 'bg-primary',
+    success: 'bg-success',
+    warning: 'bg-warning',
+    danger: 'bg-danger',
+    info: 'bg-info',
+    neutral: 'bg-border-strong'
   };
 </script>
 
@@ -24,8 +28,7 @@
     <li class="relative flex gap-3.5">
       <div class="relative flex flex-col items-center">
         <span
-          class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ring-4"
-          style="background-color: {dotColor(item.tone)}; --tw-ring-color: var(--bg-card)"
+          class="ring-card mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ring-4 {dotClass[item.tone ?? 'neutral']}"
         ></span>
         {#if idx < items.length - 1}
           <span class="bg-border mt-1 w-px flex-1"></span>

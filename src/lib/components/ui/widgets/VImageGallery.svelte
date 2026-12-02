@@ -236,10 +236,10 @@
             {#each items as thumb, idx (`thumb-${thumb.id}`)}
               <button
                 type="button"
-                class="h-11 w-16 shrink-0 cursor-pointer overflow-hidden rounded-md border-2 transition"
-                style="border-color: {idx === activeIndex
-                  ? 'var(--primary)'
-                  : 'transparent'}; opacity: {idx === activeIndex ? 1 : 0.55}"
+                class="h-11 w-16 shrink-0 cursor-pointer overflow-hidden rounded-md border-2 transition {idx ===
+                activeIndex
+                  ? 'border-primary opacity-100'
+                  : 'border-transparent opacity-55'}"
                 onclick={() => openAt(idx)}
               >
                 <img src={thumb.src} alt={thumb.alt} class="h-full w-full object-cover" />

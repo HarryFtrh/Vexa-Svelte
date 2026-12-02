@@ -22,10 +22,9 @@
       <h1 class="text-xl font-bold tracking-tight">{title}</h1>
       {#if badge}
         <span
-          class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium"
-          style={live
-            ? 'background-color: var(--success-soft); color: var(--success);'
-            : 'background-color: var(--primary-soft); color: var(--primary);'}
+          class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium {live
+            ? 'bg-success-soft text-success'
+            : 'bg-primary-soft text-primary'}"
         >
           {#if live}
             <span class="vexa-pulse-dot h-1.5 w-1.5"></span>

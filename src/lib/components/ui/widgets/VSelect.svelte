@@ -103,15 +103,14 @@
     aria-expanded={open}
     aria-haspopup="listbox"
     {disabled}
-    class="vexa-input vexa-focus-ring flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-xs disabled:cursor-not-allowed disabled:opacity-50"
-    style={errorMessage
-      ? 'border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft);'
+    class="vexa-input vexa-focus-ring flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-xs disabled:cursor-not-allowed disabled:opacity-50 {errorMessage
+      ? 'border-danger ring-danger-soft ring-3'
       : open
-        ? 'border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-ring);'
-        : ''}
+        ? 'border-primary ring-primary/30 ring-3'
+        : ''}"
     onclick={toggle}
   >
-    <span class="truncate" style="color: {selectedOption ? 'var(--text-primary)' : 'var(--text-muted)'}">
+    <span class="truncate {selectedOption ? 'text-foreground' : 'text-muted'}">
       {selectedOption ? selectedOption.label : placeholder}
     </span>
     <ChevronDown
@@ -146,10 +145,9 @@
             type="button"
             role="option"
             aria-selected={selected}
-            class="vexa-table-row flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition"
-            style={selected
-              ? 'background-color: var(--primary-soft); color: var(--primary); font-weight: 600;'
-              : 'color: var(--text-primary);'}
+            class="vexa-table-row flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition {selected
+              ? 'bg-primary-soft text-primary font-semibold'
+              : 'text-foreground'}"
             onclick={() => selectOpt(opt.value)}
           >
             <span class="truncate">{opt.label}</span>

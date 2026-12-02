@@ -56,10 +56,10 @@
       {#each modes as m (m.id)}
         <button
           type="button"
-          class="group cursor-pointer overflow-hidden rounded-xl border p-3 text-left transition-all"
-          style={theme.mode === m.id
-            ? 'border-color: var(--primary); background-color: var(--primary-soft); box-shadow: 0 0 0 1px var(--primary-ring)'
-            : 'border-color: var(--border-color); background-color: var(--bg-subtle)'}
+          class="group cursor-pointer overflow-hidden rounded-xl border p-3 text-left transition-all {theme.mode ===
+          m.id
+            ? 'border-primary bg-primary-soft ring-primary/30 ring-1'
+            : 'border-border bg-subtle'}"
           onclick={() => themeStore.set('mode', m.id)}
         >
           <div
@@ -100,10 +100,10 @@
         {#each THEME_PRESETS as p (p.id)}
           <button
             type="button"
-            class="flex cursor-pointer items-center gap-3 rounded-xl border p-2.5 text-left transition-all hover:-translate-y-0.5"
-            style={!theme.customColor && theme.preset === p.id
-              ? 'border-color: var(--primary); background-color: var(--primary-soft); box-shadow: 0 0 0 1px var(--primary-ring)'
-              : 'border-color: var(--border-color); background-color: var(--bg-subtle)'}
+            class="flex cursor-pointer items-center gap-3 rounded-xl border p-2.5 text-left transition-all hover:-translate-y-0.5 {!theme.customColor &&
+            theme.preset === p.id
+              ? 'border-primary bg-primary-soft ring-primary/30 ring-1'
+              : 'border-border bg-subtle'}"
             onclick={() => selectPreset(p.id)}
           >
             <span
@@ -169,10 +169,10 @@
       {#each THEME_FONTS as f (f.id)}
         <button
           type="button"
-          class="flex cursor-pointer flex-col items-start rounded-xl border p-3 text-left transition"
-          style={(theme.font ?? 'public-sans') === f.id
-            ? 'border-color: var(--primary); background-color: var(--primary-soft)'
-            : 'border-color: var(--border-color); background-color: var(--bg-card)'}
+          class="flex cursor-pointer flex-col items-start rounded-xl border p-3 text-left transition {(theme.font ??
+            'public-sans') === f.id
+            ? 'border-primary bg-primary-soft'
+            : 'border-border bg-card'}"
           onclick={() => themeStore.set('font', f.id)}
         >
           <div class="flex w-full items-center justify-between">
@@ -201,14 +201,13 @@
             {#each radii as r (r.id)}
               <button
                 type="button"
-                class="flex cursor-pointer flex-col items-center gap-1.5 rounded-lg border p-2.5 transition"
-                style={theme.radius === r.id
-                  ? 'border-color: var(--primary); background-color: var(--primary-soft); color: var(--primary)'
-                  : 'border-color: var(--border-color); color: var(--text-secondary)'}
+                class="flex cursor-pointer flex-col items-center gap-1.5 rounded-lg border p-2.5 transition {theme.radius ===
+                r.id
+                  ? 'border-primary bg-primary-soft text-primary'
+                  : 'border-border text-secondary'}"
                 onclick={() => themeStore.set('radius', r.id)}
               >
-                <span class="h-5 w-8 border-2" style="border-radius: {r.px}; border-color: currentColor"
-                ></span>
+                <span class="h-5 w-8 border-2 border-current" style="border-radius: {r.px}"></span>
                 <span class="font-semibold">{r.label}</span>
               </button>
             {/each}
@@ -222,10 +221,10 @@
               {#each ['crisp', 'elevated'] as const as s (s)}
                 <button
                   type="button"
-                  class="cursor-pointer rounded-lg border px-3 py-2 font-medium capitalize transition"
-                  style={theme.skin === s
-                    ? 'border-color: var(--primary); background-color: var(--primary-soft); color: var(--primary)'
-                    : 'border-color: var(--border-color); color: var(--text-secondary)'}
+                  class="cursor-pointer rounded-lg border px-3 py-2 font-medium capitalize transition {theme.skin ===
+                  s
+                    ? 'border-primary bg-primary-soft text-primary'
+                    : 'border-border text-secondary'}"
                   onclick={() => themeStore.set('skin', s)}
                 >
                   {s}
@@ -240,10 +239,10 @@
               {#each ['vertical', 'horizontal'] as const as l (l)}
                 <button
                   type="button"
-                  class="cursor-pointer rounded-lg border px-3 py-2 font-medium capitalize transition"
-                  style={theme.layout === l
-                    ? 'border-color: var(--primary); background-color: var(--primary-soft); color: var(--primary)'
-                    : 'border-color: var(--border-color); color: var(--text-secondary)'}
+                  class="cursor-pointer rounded-lg border px-3 py-2 font-medium capitalize transition {theme.layout ===
+                  l
+                    ? 'border-primary bg-primary-soft text-primary'
+                    : 'border-border text-secondary'}"
                   onclick={() => themeStore.set('layout', l)}
                 >
                   {l}
@@ -258,10 +257,10 @@
               {#each ['fluid', 'boxed'] as const as w (w)}
                 <button
                   type="button"
-                  class="cursor-pointer rounded-lg border px-3 py-2 font-medium capitalize transition"
-                  style={theme.contentWidth === w
-                    ? 'border-color: var(--primary); background-color: var(--primary-soft); color: var(--primary)'
-                    : 'border-color: var(--border-color); color: var(--text-secondary)'}
+                  class="cursor-pointer rounded-lg border px-3 py-2 font-medium capitalize transition {theme.contentWidth ===
+                  w
+                    ? 'border-primary bg-primary-soft text-primary'
+                    : 'border-border text-secondary'}"
                   onclick={() => themeStore.set('contentWidth', w)}
                 >
                   {w}
@@ -276,10 +275,10 @@
               {#each ['ltr', 'rtl'] as const as d (d)}
                 <button
                   type="button"
-                  class="cursor-pointer rounded-lg border px-3 py-2 font-medium uppercase transition"
-                  style={theme.direction === d
-                    ? 'border-color: var(--primary); background-color: var(--primary-soft); color: var(--primary)'
-                    : 'border-color: var(--border-color); color: var(--text-secondary)'}
+                  class="cursor-pointer rounded-lg border px-3 py-2 font-medium uppercase transition {theme.direction ===
+                  d
+                    ? 'border-primary bg-primary-soft text-primary'
+                    : 'border-border text-secondary'}"
                   onclick={() => themeStore.set('direction', d)}
                 >
                   {d}

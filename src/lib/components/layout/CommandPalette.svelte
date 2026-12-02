@@ -154,10 +154,10 @@
             {#each quickActions as act, idx (act.id)}
               <button
                 type="button"
-                class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition"
-                style={paletteIndex === idx
-                  ? 'background-color: var(--primary-soft); color: var(--primary); font-weight: 600;'
-                  : ''}
+                class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition {paletteIndex ===
+                idx
+                  ? 'bg-primary-soft text-primary font-semibold'
+                  : ''}"
                 onmouseenter={() => (paletteIndex = idx)}
                 onclick={() => act.run()}
               >
@@ -178,10 +178,10 @@
             {#each searchHits as hit, idx (`${hit.type}-${hit.id}`)}
               <button
                 type="button"
-                class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition"
-                style={paletteIndex === quickActions.length + idx
-                  ? 'background-color: var(--primary-soft); color: var(--primary); font-weight: 600;'
-                  : ''}
+                class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition {paletteIndex ===
+                quickActions.length + idx
+                  ? 'bg-primary-soft text-primary font-semibold'
+                  : ''}"
                 onmouseenter={() => (paletteIndex = quickActions.length + idx)}
                 onclick={() => {
                   onNavigate(hit.to);
@@ -204,10 +204,10 @@
             {#each filteredRoutes as item, idx}
               <button
                 type="button"
-                class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition"
-                style={paletteIndex === quickActions.length + searchHits.length + idx
-                  ? 'background-color: var(--primary-soft); color: var(--primary); font-weight: 600;'
-                  : ''}
+                class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition {paletteIndex ===
+                quickActions.length + searchHits.length + idx
+                  ? 'bg-primary-soft text-primary font-semibold'
+                  : ''}"
                 onmouseenter={() => (paletteIndex = quickActions.length + searchHits.length + idx)}
                 onclick={() => {
                   onNavigate(item.to);
