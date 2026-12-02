@@ -178,7 +178,10 @@
   </VPageHeader>
 
   <div class="vexa-card grid grid-cols-1 overflow-hidden lg:grid-cols-12">
-    <div class="space-y-6 border-r p-5 lg:col-span-3" style="border-color: var(--border-color)">
+    <div
+      class="space-y-6 border-b p-5 lg:col-span-3 lg:border-r lg:border-b-0"
+      style="border-color: var(--border-color)"
+    >
       <div>
         <p class="mb-3 text-[11px] font-semibold tracking-wider uppercase" style="color: var(--text-muted)">
           Event Calendars
@@ -242,52 +245,56 @@
       </div>
 
       {#if viewMode === 'Month'}
-        <div
-          class="grid grid-cols-7 border-b text-center text-[11px] font-semibold tracking-wider uppercase"
-          style="border-color: var(--border-color); background: var(--bg-subtle); color: var(--text-muted)"
-        >
-          {#each weekdays as wd (wd)}
-            <div class="py-2">{wd}</div>
-          {/each}
-        </div>
-
-        <div class="grid flex-1 grid-cols-7">
-          {#each calendarCells as cell (cell.key)}
+        <div class="overflow-x-auto">
+          <div class="min-w-[560px]">
             <div
-              role="button"
-              tabindex="0"
-              class="min-h-[92px] cursor-pointer border-r border-b p-1.5 transition hover:bg-[var(--bg-hover)]"
-              style="border-color: var(--border-color); opacity: {cell.inMonth ? 1 : 0.45}"
-              onclick={() => openCreateForDate(cell.key)}
-              onkeydown={(e) => e.key === 'Enter' && openCreateForDate(cell.key)}
+              class="grid grid-cols-7 border-b text-center text-[11px] font-semibold tracking-wider uppercase"
+              style="border-color: var(--border-color); background: var(--bg-subtle); color: var(--text-muted)"
             >
-              <div class="mb-1 flex items-center justify-between">
-                <span
-                  class="font-mono-num flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold"
-                  style={cell.key === todayKey
-                    ? 'background-color: var(--primary); color: var(--primary-foreground);'
-                    : 'color: var(--text-secondary);'}
-                >
-                  {cell.day}
-                </span>
-              </div>
-              <div class="space-y-1">
-                {#each eventsOnKey(cell.key) as ev (ev.id)}
-                  <button
-                    type="button"
-                    class="block w-full cursor-pointer truncate rounded px-1.5 py-0.5 text-left text-[10px] font-semibold text-white transition hover:opacity-90"
-                    style="background-color: {catColor(ev.category)}"
-                    onclick={(e) => {
-                      e.stopPropagation();
-                      openEventDetail(ev);
-                    }}
-                  >
-                    {ev.title}
-                  </button>
-                {/each}
-              </div>
+              {#each weekdays as wd (wd)}
+                <div class="py-2">{wd}</div>
+              {/each}
             </div>
-          {/each}
+
+            <div class="grid flex-1 grid-cols-7">
+              {#each calendarCells as cell (cell.key)}
+                <div
+                  role="button"
+                  tabindex="0"
+                  class="min-h-[92px] cursor-pointer border-r border-b p-1.5 transition hover:bg-[var(--bg-hover)]"
+                  style="border-color: var(--border-color); opacity: {cell.inMonth ? 1 : 0.45}"
+                  onclick={() => openCreateForDate(cell.key)}
+                  onkeydown={(e) => e.key === 'Enter' && openCreateForDate(cell.key)}
+                >
+                  <div class="mb-1 flex items-center justify-between">
+                    <span
+                      class="font-mono-num flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold"
+                      style={cell.key === todayKey
+                        ? 'background-color: var(--primary); color: var(--primary-foreground);'
+                        : 'color: var(--text-secondary);'}
+                    >
+                      {cell.day}
+                    </span>
+                  </div>
+                  <div class="space-y-1">
+                    {#each eventsOnKey(cell.key) as ev (ev.id)}
+                      <button
+                        type="button"
+                        class="block w-full cursor-pointer truncate rounded px-1.5 py-0.5 text-left text-[10px] font-semibold text-white transition hover:opacity-90"
+                        style="background-color: {catColor(ev.category)}"
+                        onclick={(e) => {
+                          e.stopPropagation();
+                          openEventDetail(ev);
+                        }}
+                      >
+                        {ev.title}
+                      </button>
+                    {/each}
+                  </div>
+                </div>
+              {/each}
+            </div>
+          </div>
         </div>
       {:else}
         <div class="divide-y p-4" style="border-color: var(--border-color)">

@@ -277,7 +277,7 @@
         {/if}
 
         <form class="flex flex-wrap items-end gap-3" onsubmit={createToken}>
-          <div class="min-w-[220px] flex-1">
+          <div class="w-full flex-1 sm:w-auto sm:min-w-[220px]">
             <VInput
               id="tok-name"
               bind:value={newTokenName}
@@ -347,7 +347,7 @@
         </div>
 
         <form class="flex flex-wrap items-end gap-3" onsubmit={addWebhook}>
-          <div class="min-w-[240px] flex-1">
+          <div class="w-full flex-1 sm:w-auto sm:min-w-[240px]">
             <VInput
               id="wh-url"
               bind:value={newWebhookUrl}

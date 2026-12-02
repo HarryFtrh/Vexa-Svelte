@@ -172,7 +172,7 @@
         </div>
       {/if}
 
-      <div class="flex items-center justify-between pt-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
         <VButton variant="secondary" size="md" disabled={step === 1} onclick={() => step--}>Previous</VButton>
         {#if step < 3}
           <VButton variant="primary" size="md" onclick={nextStep}>Next Step</VButton>
@@ -197,7 +197,7 @@
         <VInput
           id="mask-npwp"
           bind:value={taxIdMasked}
-          label="Tax ID / NPWP"
+          label="Tax ID / VAT Number"
           mask="##.###.###.#-###.###"
           floating
         />

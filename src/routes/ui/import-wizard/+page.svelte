@@ -166,7 +166,7 @@ Rina Kusuma,rina@jakarta.id,Viewer`);
             <VSelect bind:value={mapEmail} label="Email Field" options={parsedRaw.headers} />
             <VSelect bind:value={mapRole} label="Role Field" options={parsedRaw.headers} />
           </div>
-          <div class="mt-5 flex justify-between">
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
             <VButton variant="secondary" size="sm" onclick={() => (step = 1)}>Back</VButton>
             <VButton variant="primary" size="sm" onclick={() => (step = 3)}>Validate Rows</VButton>
           </div>
@@ -213,7 +213,7 @@ Rina Kusuma,rina@jakarta.id,Viewer`);
               />
             {/if}
 
-            <div class="flex justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <VButton variant="secondary" size="sm" onclick={() => (step = 2)}>Back to Mapping</VButton>
               <VButton variant="primary" size="sm" disabled={importing} onclick={runBatchImport}>
                 {#if importDone}

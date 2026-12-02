@@ -46,10 +46,12 @@
 </script>
 
 <div
-  class="vexa-page-enter vexa-card grid grid-cols-1 overflow-hidden lg:grid-cols-12"
-  style="height: calc(100vh - 160px); min-height: 540px"
+  class="vexa-page-enter vexa-card grid grid-cols-1 overflow-hidden lg:h-[calc(100vh-160px)] lg:min-h-[540px] lg:grid-cols-12"
 >
-  <div class="flex flex-col border-r lg:col-span-3" style="border-color: var(--border-color)">
+  <div
+    class="flex max-h-[240px] flex-col border-b lg:col-span-3 lg:max-h-none lg:border-r lg:border-b-0"
+    style="border-color: var(--border-color)"
+  >
     <div class="border-b p-3.5" style="border-color: var(--border-color)">
       <VSearchInput bind:value={search} placeholder="Search conversations..." />
     </div>
@@ -89,7 +91,7 @@
     </div>
   </div>
 
-  <div class="flex min-h-0 flex-col {showInfo ? 'lg:col-span-6' : 'lg:col-span-9'}">
+  <div class="flex min-h-[420px] flex-col lg:min-h-0 {showInfo ? 'lg:col-span-6' : 'lg:col-span-9'}">
     <div
       class="flex items-center justify-between border-b px-5 py-3"
       style="border-color: var(--border-color)"

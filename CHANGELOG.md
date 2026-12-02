@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.0] - 2026-12-02
+
+### Fixed
+
+- **Mobile Split-Pane App Layouts (`375px–768px`)**:
+  - **`apps/chat`**: Moved fixed viewport height to `lg:h-[calc(100vh-160px)]`, capped mobile contacts list (`max-h-[240px] border-b lg:max-h-none lg:border-r lg:border-b-0`), and gave the chat thread `min-h-[420px] lg:min-h-0` so messages & composer never clip on mobile.
+  - **`apps/calendar`**: Switched sidebar border to `border-b lg:border-r lg:border-b-0` and wrapped the 7-column month grid in `overflow-x-auto` (`min-w-[560px]`) so day cells stay readable on mobile without page overflow.
+  - **`apps/email`**: Switched folder sidebar to `border-b md:border-r md:border-b-0` and added responsive detail padding (`p-4 sm:p-6`) + wrapping action header.
+- **Settings, Wizards & Invoice Polish**:
+  - Made token/webhook/user search inputs `w-full sm:w-auto sm:min-w-[...]`.
+  - Added `no-print` to `apps/invoice` preview action bar, responsive `p-4 sm:p-8` card padding, `flex-wrap` to wizard footer action bars (`ui/forms`, `ui/import-wizard`), and neutralized remaining tax labels (`Tax ID / VAT`, `Tax (11%)`, `Verified Tax Invoice`) across `apps/invoice`, `pages/billing`, and `ui/forms`.
+
 ## [2.10.0] - 2026-12-02
 
 ### Fixed

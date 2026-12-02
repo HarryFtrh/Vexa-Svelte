@@ -75,7 +75,10 @@
   class="vexa-page-enter vexa-card grid grid-cols-1 overflow-hidden md:grid-cols-12"
   style="min-height: 540px"
 >
-  <div class="space-y-4 border-r p-4 md:col-span-3" style="border-color: var(--border-color)">
+  <div
+    class="space-y-4 border-b p-4 md:col-span-3 md:border-r md:border-b-0"
+    style="border-color: var(--border-color)"
+  >
     <VButton variant="primary" size="md" block onclick={() => (composeOpen = true)}>
       <Plus size={15} /> Compose
     </VButton>
@@ -102,9 +105,9 @@
 
   <div class="flex flex-col md:col-span-9">
     {#if selected}
-      <div class="space-y-5 p-6">
+      <div class="space-y-5 p-4 sm:p-6">
         <div
-          class="flex items-center justify-between border-b pb-4"
+          class="flex flex-wrap items-center justify-between gap-2 border-b pb-4"
           style="border-color: var(--border-color)"
         >
           <VButton variant="ghost" size="sm" onclick={() => (selected = null)}>

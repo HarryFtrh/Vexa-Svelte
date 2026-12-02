@@ -125,14 +125,14 @@
       { name: 'Enterprise SaaS License', description: 'Annual workspace seat pack', qty: 1, price: 1200 }
     ];
     toast.success(`Invoice ${newInv.id} created`, {
-      description: `Total $${newInv.total.toLocaleString()} (incl. 11% PPN).`
+      description: `Total $${newInv.total.toLocaleString()} (incl. 11% tax).`
     });
   };
 </script>
 
 <div class="vexa-page-enter space-y-5">
   {#if selected}
-    <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="no-print flex flex-wrap items-center justify-between gap-2">
       <VButton variant="secondary" size="sm" onclick={() => (selected = null)}>
         <ArrowLeft size={14} /> Back to Invoices
       </VButton>
@@ -148,7 +148,7 @@
       </div>
     </div>
 
-    <div class="vexa-card space-y-6 p-8">
+    <div class="vexa-card space-y-6 p-4 sm:p-8">
       <div
         class="flex flex-wrap justify-between gap-4 border-b pb-6"
         style="border-color: var(--border-color)"
@@ -156,7 +156,7 @@
         <div>
           <h2 class="text-xl font-bold tracking-tight" style="color: var(--primary)">Vexa Studio</h2>
           <p class="mt-1 text-xs" style="color: var(--text-secondary)">
-            Jl. Jend. Sudirman Kav. 52, Jakarta · NPWP 09.421.883.1-012.000
+            548 Market St, San Francisco, CA · Tax ID US-94-2188310
           </p>
           <p class="font-mono text-xs" style="color: var(--text-muted)">billing@vexa.dev</p>
         </div>
@@ -350,7 +350,7 @@
   <VDrawer
     bind:open={builderOpen}
     title="Create New Invoice"
-    description="Add dynamic line items with automatic 11% PPN calculation"
+    description="Add dynamic line items with automatic 11% tax calculation"
     size="lg"
   >
     <div class="space-y-4">
