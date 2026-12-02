@@ -41,7 +41,7 @@
   </div>
 
   <VCard title="Start Building" subtitle="Your application canvas starts here.">
-    <div class="space-y-3 text-xs" style="color: var(--text-secondary)">
+    <div class="text-secondary space-y-3 text-xs">
       <p>
         All <strong>64 UI components</strong> are available via <code>#lib/components/ui</code> (including
         <code>VDataTable</code> powered by TanStack Table v9, Floating UI overlays, and AutoAnimate).

@@ -88,6 +88,6 @@
   </form>
 
   {#snippet footer()}
-    <a href="/auth/login" class="font-semibold" style="color: var(--primary)">Back to sign in</a>
+    <a href="/auth/login" class="text-primary font-semibold">Back to sign in</a>
   {/snippet}
 </VAuthShell>

@@ -34,7 +34,7 @@
         useRecovery ? { recovery_code: recoveryCode } : { code: otpCode }
       );
       toast.success('2FA verified', { description: 'TOTP challenge verified successfully.' });
-      goto('/dashboard');
+      goto('/dashboards/analytics');
     } catch (err) {
       errorMsg = err instanceof VexaValidationError ? err.message : 'Verification failed.';
     } finally {
@@ -59,10 +59,7 @@
   {/if}
 
   {#if !useRecovery}
-    <div
-      class="flex flex-col items-center gap-2 rounded-xl border p-4"
-      style="border-color: var(--border-color); background-color: var(--bg-subtle)"
-    >
+    <div class="border-border bg-subtle flex flex-col items-center gap-2 rounded-xl border p-4">
       <VQrCode
         value="otpauth://totp/Vexa:harry@vexa.dev?secret=JBSWY3DPEHPK3PXP&issuer=Vexa"
         size={124}
@@ -74,9 +71,7 @@
   <form class="space-y-4" novalidate onsubmit={verify}>
     {#if !useRecovery}
       <div class="flex flex-col items-center gap-2">
-        <span class="text-xs font-medium" style="color: var(--text-secondary)">
-          6-Digit Authenticator Code
-        </span>
+        <span class="text-secondary text-xs font-medium"> 6-Digit Authenticator Code </span>
         <VOtpInput bind:value={otpCode} error={fieldErrors.code?.[0] ?? ''} />
       </div>
     {:else}
@@ -97,8 +92,7 @@
     <div class="flex items-center justify-between">
       <button
         type="button"
-        class="cursor-pointer font-semibold"
-        style="color: var(--primary)"
+        class="text-primary cursor-pointer font-semibold"
         onclick={() => {
           useRecovery = !useRecovery;
           errorMsg = '';
@@ -107,7 +101,7 @@
       >
         {useRecovery ? 'Use 6-digit authenticator code' : 'Use a recovery code instead'}
       </button>
-      <a href="/auth/login" style="color: var(--text-muted)">Cancel</a>
+      <a class="text-muted" href="/auth/login">Cancel</a>
     </div>
   {/snippet}
 </VAuthShell>
