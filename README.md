@@ -28,7 +28,7 @@ A modern, standalone **SvelteKit + Svelte 5 (Runes) + Tailwind CSS v4** enterpri
 
 ## Highlights
 
-- **64 Reusable UI Components (5-Layer Architecture)** — built natively with Svelte 5 Runes (`$state`, `$derived`, `$effect`, `$props`, Snippets) and organized into `primitives`, `navigation`, `overlays`, `widgets`, and `shells`, including ERP & PBF components (`VCurrencyInput`, `VOtpInput`, `VAsyncSelect`, `VTreeView`, `VDateRangePicker`, `VDocStatusBar`, `VStickyActionBar`, `VLineItemsGrid`, `VAuditDiffViewer`, `VPdfViewer`, `VBarcode`, `VBarcodeScanner`, `VDataMatrix`, `VSignaturePad`, `VQrCode`).
+- **64 Reusable UI Components (5-Layer Architecture)** — built natively with Svelte 5 Runes (`$state`, `$derived`, `$effect`, `$props`, Snippets) and organized into `primitives`, `navigation`, `overlays`, `widgets`, and `shells`, including enterprise & operations components (`VCurrencyInput`, `VOtpInput`, `VAsyncSelect`, `VTreeView`, `VDateRangePicker`, `VDocStatusBar`, `VStickyActionBar`, `VLineItemsGrid`, `VAuditDiffViewer`, `VPdfViewer`, `VBarcode`, `VBarcodeScanner`, `VDataMatrix`, `VSignaturePad`, `VQrCode`).
 - **Ergonomic Theme Studio** — Light, Vuexy-inspired Dark, and Semi-Dark modes with **Native View Transitions**, 12 accent presets + custom color picker, radius & skin controls, RTL support, and a **Dynamic Font Switcher** (self-hosted `Public Sans Variable` default + on-demand `Inter`, `Geist`, `Plus Jakarta Sans`, `IBM Plex Sans`).
 - **TanStack Table v9 (`VDataTable`)** — sorting, global search, column visibility, density switcher, row selection + bulk actions, CSV/Excel export, and smart ellipsis pagination.
 - **Viewport-Aware Overlays (`@floating-ui/dom`)** — `VPopover`, `VDropdown`, `VTooltip`, `VSelect`, `VMultiSelect`, and `VDatePicker` automatically flip and shift so they never clip at viewport edges.
@@ -64,7 +64,7 @@ npm run dev
 
 ### Starter Kit (`starter` — Clean, No Demo Routes)
 
-Includes all 64 Svelte 5 UI components, ERP/PBF utilities, Theme Studio, TanStack Table v9, Floating UI, AutoAnimate, and Zod Login with all demo routes stripped out:
+Includes all 64 Svelte 5 UI components, enterprise utilities, Theme Studio, TanStack Table v9, Floating UI, AutoAnimate, and Zod Login with all demo routes stripped out:
 
 ```bash
 git clone -b starter https://github.com/HarryFtrh/Vexa-Svelte.git my-app
