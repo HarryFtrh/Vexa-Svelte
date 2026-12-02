@@ -45,7 +45,7 @@
   class="no-print sticky bottom-0 z-30 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)]/95 px-4 py-3 shadow-lg backdrop-blur"
 >
   <div class="flex items-center gap-2 text-xs">
-    <span class="h-2 w-2 rounded-full {dirty ? 'bg-amber-500' : 'bg-emerald-500'}"></span>
+    <span class="h-2 w-2 rounded-full {dirty ? 'bg-[var(--warning)]' : 'bg-[var(--success)]'}"></span>
     <span class="text-[var(--text-muted)]">
       {statusText || (dirty ? 'Unsaved changes — press Ctrl+S to save' : 'All changes saved')}
     </span>

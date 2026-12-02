@@ -90,3 +90,5 @@ export function createSessionGuard(options: SessionGuardOptions = {}) {
     broadcastLogout
   };
 }
+
+export const useSessionGuard = createSessionGuard;

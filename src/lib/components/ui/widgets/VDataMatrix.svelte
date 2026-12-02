@@ -55,6 +55,6 @@
     <span class="font-mono text-[11px] font-medium text-slate-700">{label}</span>
   {/if}
   {#if errorText}
-    <span class="text-[11px] text-rose-600">{errorText}</span>
+    <span class="text-[11px] text-[var(--danger)]">{errorText}</span>
   {/if}
 </div>
