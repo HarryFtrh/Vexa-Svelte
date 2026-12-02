@@ -107,8 +107,7 @@
     <div class="flex items-center gap-1">
       <button
         type="button"
-        class="vexa-table-row inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium disabled:opacity-40"
-        style="border-color: var(--border-color); color: var(--text-secondary)"
+        class="vexa-table-row border-border text-secondary inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium disabled:opacity-40"
         disabled={isEmpty || disabled}
         onclick={undo}
       >
@@ -116,8 +115,7 @@
       </button>
       <button
         type="button"
-        class="vexa-table-row inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium disabled:opacity-40"
-        style="border-color: var(--border-color); color: var(--text-secondary)"
+        class="vexa-table-row border-border text-secondary inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium disabled:opacity-40"
         disabled={isEmpty || disabled}
         onclick={clear}
       >
@@ -125,8 +123,7 @@
       </button>
       <button
         type="button"
-        class="vexa-table-row inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium disabled:opacity-40"
-        style="border-color: var(--border-color); color: var(--text-secondary)"
+        class="vexa-table-row border-border text-secondary inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium disabled:opacity-40"
         disabled={isEmpty || disabled}
         onclick={downloadPng}
       >
@@ -135,16 +132,10 @@
     </div>
   </div>
 
-  <div
-    class="relative overflow-hidden rounded-lg border border-dashed"
-    style="border-color: var(--border-strong); background-color: var(--bg-input)"
-  >
+  <div class="border-border-strong bg-input relative overflow-hidden rounded-lg border border-dashed">
     <canvas bind:this={canvasEl} class="block w-full touch-none" style="height: {height}px"></canvas>
     {#if isEmpty}
-      <span
-        class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs"
-        style="color: var(--text-muted)"
-      >
+      <span class="text-muted pointer-events-none absolute inset-0 flex items-center justify-center text-xs">
         Sign here with mouse or touch
       </span>
     {/if}

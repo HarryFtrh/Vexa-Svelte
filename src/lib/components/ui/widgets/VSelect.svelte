@@ -116,8 +116,7 @@
     </span>
     <ChevronDown
       size={14}
-      class="shrink-0 transition-transform duration-150 {open ? 'rotate-180' : ''}"
-      style="color: var(--text-muted)"
+      class="shrink-0 transition-transform duration-150 {open ? 'rotate-180' : ''} text-muted"
     />
   </button>
 
@@ -126,16 +125,11 @@
       bind:this={listEl}
       id={id ? `${id}-listbox` : undefined}
       role="listbox"
-      class="vexa-dropdown-in fixed z-50 overflow-hidden rounded-lg p-1"
-      style="background-color: var(--bg-card); box-shadow: var(--shadow-dropdown)"
+      class="vexa-dropdown-in bg-card shadow-popover fixed z-50 overflow-hidden rounded-lg p-1"
     >
       {#if searchable}
-        <div class="relative mb-1 border-b p-1 pb-1.5" style="border-color: var(--border-color)">
-          <Search
-            size={12}
-            class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2"
-            style="color: var(--text-muted)"
-          />
+        <div class="border-border relative mb-1 border-b p-1 pb-1.5">
+          <Search size={12} class="text-muted pointer-events-none absolute top-1/2 left-3 -translate-y-1/2" />
           <input
             bind:value={query}
             type="text"
@@ -164,15 +158,13 @@
             {/if}
           </button>
         {:else}
-          <p class="px-2.5 py-3 text-center text-[11px]" style="color: var(--text-muted)">
-            No matching option
-          </p>
+          <p class="text-muted px-2.5 py-3 text-center text-[11px]">No matching option</p>
         {/each}
       </div>
     </div>
   {/if}
 
   {#if errorMessage}
-    <p class="mt-1 text-[11px] font-medium" style="color: var(--danger)">{errorMessage}</p>
+    <p class="text-danger mt-1 text-[11px] font-medium">{errorMessage}</p>
   {/if}
 </div>

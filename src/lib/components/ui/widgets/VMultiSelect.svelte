@@ -90,7 +90,7 @@
 
 <div bind:this={rootEl} class="relative space-y-1.5">
   {#if label}
-    <span class="block text-xs font-medium" style="color: var(--text-secondary)">{label}</span>
+    <span class="text-secondary block text-xs font-medium">{label}</span>
   {/if}
 
   <div
@@ -120,8 +120,7 @@
       {#if selectedOptions.length > 0}
         {#each selectedOptions as item (item.value)}
           <span
-            class="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium"
-            style="background-color: var(--primary-soft); color: var(--primary)"
+            class="bg-primary-soft text-primary inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium"
           >
             {item.label}
             <button
@@ -138,14 +137,10 @@
           </span>
         {/each}
       {:else}
-        <span class="px-0.5" style="color: var(--text-muted)">{placeholder}</span>
+        <span class="text-muted px-0.5">{placeholder}</span>
       {/if}
     </div>
-    <ChevronDown
-      size={14}
-      class="shrink-0 transition-transform {open ? 'rotate-180' : ''}"
-      style="color: var(--text-muted)"
-    />
+    <ChevronDown size={14} class="shrink-0 transition-transform {open ? 'rotate-180' : ''} text-muted" />
   </div>
 
   {#if open}
@@ -153,40 +148,35 @@
       bind:this={listEl}
       id="vexa-multiselect-list"
       role="listbox"
-      class="vexa-dropdown-in fixed z-50 overflow-hidden rounded-lg border"
-      style="background-color: var(--bg-card); border-color: var(--border-color); box-shadow: var(--shadow-dropdown)"
+      class="vexa-dropdown-in bg-card border-border shadow-popover fixed z-50 overflow-hidden rounded-lg border"
     >
       {#if searchable}
-        <div class="flex items-center gap-2 border-b px-2.5 py-2" style="border-color: var(--border-color)">
-          <Search size={13} style="color: var(--text-muted)" />
+        <div class="border-border flex items-center gap-2 border-b px-2.5 py-2">
+          <Search class="text-muted" size={13} />
           <input
             bind:value={query}
             type="text"
             placeholder="Filter options..."
-            class="w-full bg-transparent text-xs outline-none"
-            style="color: var(--text-primary)"
+            class="text-foreground w-full bg-transparent text-xs outline-none"
           />
         </div>
       {/if}
 
       <div
-        class="flex items-center justify-between border-b px-2.5 py-1.5 text-[11px]"
-        style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+        class="border-border bg-subtle flex items-center justify-between border-b px-2.5 py-1.5 text-[11px]"
       >
-        <span style="color: var(--text-muted)">{value.length} selected</span>
+        <span class="text-muted">{value.length} selected</span>
         <div class="flex items-center gap-2">
           <button
             type="button"
-            class="cursor-pointer font-medium hover:underline"
-            style="color: var(--primary)"
+            class="text-primary cursor-pointer font-medium hover:underline"
             onclick={() => (value = normalized.map((o) => o.value))}
           >
             Select all
           </button>
           <button
             type="button"
-            class="cursor-pointer font-medium hover:underline"
-            style="color: var(--text-muted)"
+            class="text-muted cursor-pointer font-medium hover:underline"
             onclick={() => (value = [])}
           >
             Clear
@@ -204,9 +194,9 @@
             onclick={() => toggleOption(opt.value)}
           >
             <div class="min-w-0">
-              <div class="truncate font-medium" style="color: var(--text-primary)">{opt.label}</div>
+              <div class="text-foreground truncate font-medium">{opt.label}</div>
               {#if opt.description}
-                <div class="truncate text-[11px]" style="color: var(--text-muted)">{opt.description}</div>
+                <div class="text-muted truncate text-[11px]">{opt.description}</div>
               {/if}
             </div>
             <span
@@ -222,13 +212,13 @@
           </button>
         {/each}
         {#if filtered.length === 0}
-          <p class="px-3 py-4 text-center text-xs" style="color: var(--text-muted)">No matching options</p>
+          <p class="text-muted px-3 py-4 text-center text-xs">No matching options</p>
         {/if}
       </div>
     </div>
   {/if}
 
   {#if error}
-    <p class="text-[11px]" style="color: var(--danger)">{error}</p>
+    <p class="text-danger text-[11px]">{error}</p>
   {/if}
 </div>

@@ -58,23 +58,18 @@
       bind:this={panelEl}
       class="relative z-10 flex h-full w-full flex-col shadow-2xl {widthClass} {side === 'left'
         ? 'vexa-drawer-in-left border-r'
-        : 'vexa-drawer-in border-l'}"
-      style="background-color: var(--bg-card); border-color: var(--border-color); color: var(--text-primary)"
+        : 'vexa-drawer-in border-l'} bg-card border-border text-foreground"
     >
-      <div
-        class="flex items-start justify-between gap-3 border-b px-5 py-4"
-        style="border-color: var(--border-color)"
-      >
+      <div class="border-border flex items-start justify-between gap-3 border-b px-5 py-4">
         <div class="min-w-0">
           <h3 class="text-sm font-semibold tracking-tight">{title}</h3>
           {#if description}
-            <p class="mt-0.5 text-xs" style="color: var(--text-muted)">{description}</p>
+            <p class="text-muted mt-0.5 text-xs">{description}</p>
           {/if}
         </div>
         <button
           type="button"
-          class="vexa-table-row flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md"
-          style="color: var(--text-muted)"
+          class="vexa-table-row text-muted flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md"
           aria-label="Close drawer"
           onclick={close}
         >
@@ -87,10 +82,7 @@
       </div>
 
       {#if footer}
-        <div
-          class="flex items-center justify-end gap-2 border-t px-5 py-3.5"
-          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
-        >
+        <div class="border-border bg-subtle flex items-center justify-end gap-2 border-t px-5 py-3.5">
           {@render footer()}
         </div>
       {/if}

@@ -61,21 +61,16 @@
 
 <div class="space-y-1.5">
   {#if label}
-    <span class="block text-xs font-medium" style="color: var(--text-secondary)">{label}</span>
+    <span class="text-secondary block text-xs font-medium">{label}</span>
   {/if}
-  <div
-    class="overflow-hidden rounded-lg border"
-    style="border-color: var(--border-color); background-color: var(--bg-card)"
-  >
+  <div class="border-border bg-card overflow-hidden rounded-lg border">
     <div
-      class="flex flex-wrap items-center justify-between gap-2 border-b px-2.5 py-1.5"
-      style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+      class="border-border bg-subtle flex flex-wrap items-center justify-between gap-2 border-b px-2.5 py-1.5"
     >
       <div class="flex items-center gap-0.5">
         <button
           type="button"
-          class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-          style="color: var(--text-secondary)"
+          class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
           title="Bold"
           onclick={() => insertSyntax('**', '**', 'bold text')}
         >
@@ -83,8 +78,7 @@
         </button>
         <button
           type="button"
-          class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-          style="color: var(--text-secondary)"
+          class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
           title="Italic"
           onclick={() => insertSyntax('_', '_', 'italic text')}
         >
@@ -92,8 +86,7 @@
         </button>
         <button
           type="button"
-          class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-          style="color: var(--text-secondary)"
+          class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
           title="Heading"
           onclick={() => insertSyntax('\n## ', '', 'Section Title')}
         >
@@ -101,8 +94,7 @@
         </button>
         <button
           type="button"
-          class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-          style="color: var(--text-secondary)"
+          class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
           title="Bullet List"
           onclick={() => insertSyntax('\n- ', '', 'List item')}
         >
@@ -110,8 +102,7 @@
         </button>
         <button
           type="button"
-          class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-          style="color: var(--text-secondary)"
+          class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
           title="Quote"
           onclick={() => insertSyntax('\n> ', '', 'Quoted note')}
         >
@@ -119,8 +110,7 @@
         </button>
         <button
           type="button"
-          class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-          style="color: var(--text-secondary)"
+          class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
           title="Inline Code"
           onclick={() => insertSyntax('`', '`', 'code')}
         >
@@ -128,8 +118,7 @@
         </button>
         <button
           type="button"
-          class="cursor-pointer rounded p-1.5 transition hover:opacity-75"
-          style="color: var(--text-secondary)"
+          class="text-secondary cursor-pointer rounded p-1.5 transition hover:opacity-75"
           title="Link"
           onclick={() => insertSyntax('[', '](https://vexa.dev)', 'Vexa Docs')}
         >
@@ -137,10 +126,7 @@
         </button>
       </div>
 
-      <div
-        class="inline-flex rounded-md border p-0.5 text-[11px]"
-        style="border-color: var(--border-color); background-color: var(--bg-card)"
-      >
+      <div class="border-border bg-card inline-flex rounded-md border p-0.5 text-[11px]">
         <button
           type="button"
           class="flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 font-medium transition"
@@ -170,8 +156,8 @@
         {rows}
         bind:value
         {placeholder}
-        class="w-full resize-y bg-transparent p-3 font-mono text-xs leading-relaxed outline-none"
-        style="color: var(--text-primary)"></textarea>
+        class="text-foreground w-full resize-y bg-transparent p-3 font-mono text-xs leading-relaxed outline-none"
+      ></textarea>
     {:else}
       <div class="min-h-[140px] space-y-1.5 p-3 text-xs leading-relaxed">
         {#each previewBlocks as block, i (i)}
@@ -181,24 +167,19 @@
                 {#if p.kind === 'bold'}<strong>{p.text}</strong>{:else if p.kind === 'italic'}<em>
                     {p.text}
                   </em>{:else if p.kind === 'code'}<code
-                    class="rounded px-1 py-0.5 font-mono text-[11px]"
-                    style="background-color: var(--bg-subtle)"
+                    class="bg-subtle rounded px-1 py-0.5 font-mono text-[11px]"
                   >
                     {p.text}
                   </code>{:else}{p.text}{/if}
               {/each}
             </h4>
           {:else if block.type === 'quote'}
-            <blockquote
-              class="border-l-2 pl-2.5 italic"
-              style="border-color: var(--primary); color: var(--text-secondary)"
-            >
+            <blockquote class="border-primary text-secondary border-l-2 pl-2.5 italic">
               {#each block.parts as p, pi (pi)}
                 {#if p.kind === 'bold'}<strong>{p.text}</strong>{:else if p.kind === 'italic'}<em>
                     {p.text}
                   </em>{:else if p.kind === 'code'}<code
-                    class="rounded px-1 py-0.5 font-mono text-[11px]"
-                    style="background-color: var(--bg-subtle)"
+                    class="bg-subtle rounded px-1 py-0.5 font-mono text-[11px]"
                   >
                     {p.text}
                   </code>{:else}{p.text}{/if}
@@ -206,14 +187,13 @@
             </blockquote>
           {:else if block.type === 'li'}
             <div class="flex gap-1.5">
-              <span style="color: var(--primary)">•</span>
+              <span class="text-primary">•</span>
               <span>
                 {#each block.parts as p, pi (pi)}
                   {#if p.kind === 'bold'}<strong>{p.text}</strong>{:else if p.kind === 'italic'}<em>
                       {p.text}
                     </em>{:else if p.kind === 'code'}<code
-                      class="rounded px-1 py-0.5 font-mono text-[11px]"
-                      style="background-color: var(--bg-subtle)"
+                      class="bg-subtle rounded px-1 py-0.5 font-mono text-[11px]"
                     >
                       {p.text}
                     </code>{:else}{p.text}{/if}
@@ -221,13 +201,12 @@
               </span>
             </div>
           {:else}
-            <p style="color: var(--text-secondary)">
+            <p class="text-secondary">
               {#each block.parts as p, pi (pi)}
                 {#if p.kind === 'bold'}<strong>{p.text}</strong>{:else if p.kind === 'italic'}<em>
                     {p.text}
                   </em>{:else if p.kind === 'code'}<code
-                    class="rounded px-1 py-0.5 font-mono text-[11px]"
-                    style="background-color: var(--bg-subtle)"
+                    class="bg-subtle rounded px-1 py-0.5 font-mono text-[11px]"
                   >
                     {p.text}
                   </code>{:else}{p.text}{/if}

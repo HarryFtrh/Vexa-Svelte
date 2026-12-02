@@ -78,8 +78,7 @@
     {:else}
       <button
         type="button"
-        class="vexa-table-row inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold"
-        style="border-color: var(--border-color); background-color: var(--bg-card)"
+        class="vexa-table-row border-border bg-card inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold"
         aria-expanded={open}
         aria-haspopup="menu"
         onclick={() => (open = !open)}
@@ -94,12 +93,11 @@
     <div
       bind:this={menuEl}
       role="menu"
-      class="vexa-dropdown-in fixed z-50 min-w-[190px] overflow-hidden rounded-lg p-1"
-      style="background-color: var(--bg-card); box-shadow: var(--shadow-dropdown)"
+      class="vexa-dropdown-in bg-card shadow-popover fixed z-50 min-w-[190px] overflow-hidden rounded-lg p-1"
     >
       {#each items as item, idx (`${item.label}-${idx}`)}
         {#if item.divider}
-          <div class="my-1 border-t" style="border-color: var(--border-color)"></div>
+          <div class="border-border my-1 border-t"></div>
         {/if}
         <button
           type="button"
@@ -111,7 +109,7 @@
         >
           <span class="font-medium">{item.label}</span>
           {#if item.description}
-            <span class="text-[11px]" style="color: var(--text-muted)">{item.description}</span>
+            <span class="text-muted text-[11px]">{item.description}</span>
           {/if}
         </button>
       {/each}

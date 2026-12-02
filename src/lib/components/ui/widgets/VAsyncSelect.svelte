@@ -131,12 +131,12 @@
   onkeydown={onKeydown}
 >
   {#if label}
-    <span class="text-xs font-medium text-[var(--text-primary)]">{label}</span>
+    <span class="text-foreground text-xs font-medium">{label}</span>
   {/if}
   <div
-    class="flex items-center justify-between gap-2 rounded-[var(--radius-sm)] border bg-[var(--bg-input)] px-3 py-2 text-sm transition-colors {error
-      ? 'border-[var(--danger)]'
-      : 'border-[var(--border-color)] focus-within:border-[var(--primary)]'}"
+    class="bg-input flex items-center justify-between gap-2 rounded-[var(--radius-sm)] border px-3 py-2 text-sm transition-colors {error
+      ? 'border-danger'
+      : 'border-border focus-within:border-primary'}"
   >
     <button
       type="button"
@@ -144,7 +144,7 @@
       class="flex flex-1 items-center justify-between text-left outline-none disabled:opacity-50"
       onclick={() => (open ? (open = false) : openMenu())}
     >
-      <span class={shownLabel ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)]'}>
+      <span class={shownLabel ? 'text-foreground' : 'text-muted'}>
         {shownLabel || placeholder}
       </span>
     </button>
@@ -152,7 +152,7 @@
       <button
         type="button"
         aria-label="Clear selection"
-        class="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+        class="text-muted hover:text-foreground"
         onclick={(e) => {
           e.stopPropagation();
           clearSelection();
@@ -161,46 +161,46 @@
         <X class="h-3.5 w-3.5" />
       </button>
     {/if}
-    <ChevronDown class="h-4 w-4 text-[var(--text-muted)]" />
+    <ChevronDown class="text-muted h-4 w-4" />
   </div>
 
   {#if open}
     <div
       id="async-select-list"
-      class="absolute top-full z-40 mt-1 w-full rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)] p-2 shadow-lg"
+      class="border-border bg-card absolute top-full z-40 mt-1 w-full rounded-[var(--radius-md)] border p-2 shadow-lg"
     >
       <div
-        class="mb-2 flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-input)] px-2.5 py-1.5"
+        class="border-border bg-input mb-2 flex items-center gap-2 rounded-[var(--radius-sm)] border px-2.5 py-1.5"
       >
-        <Search class="h-3.5 w-3.5 text-[var(--text-muted)]" />
+        <Search class="text-muted h-3.5 w-3.5" />
         <input
           bind:value={query}
           type="text"
           {placeholder}
-          class="w-full bg-transparent text-xs text-[var(--text-primary)] outline-none"
+          class="text-foreground w-full bg-transparent text-xs outline-none"
           oninput={() => scheduleSearch(query)}
         />
         {#if loading}
-          <Loader2 class="h-3.5 w-3.5 animate-spin text-[var(--primary)]" />
+          <Loader2 class="text-primary h-3.5 w-3.5 animate-spin" />
         {/if}
       </div>
 
       <div class="max-h-56 overflow-y-auto">
         {#if !loading && options.length === 0}
-          <div class="px-2.5 py-4 text-center text-xs text-[var(--text-muted)]">No matching records</div>
+          <div class="text-muted px-2.5 py-4 text-center text-xs">No matching records</div>
         {/if}
         {#each options as opt, idx (opt.value)}
           <button
             type="button"
             class="flex w-full flex-col rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-xs transition-colors {idx ===
             activeIndex
-              ? 'bg-[var(--primary)]/12 text-[var(--primary)]'
-              : 'text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'}"
+              ? 'bg-primary/12 text-primary'
+              : 'text-foreground hover:bg-subtle'}"
             onclick={() => selectOption(opt)}
           >
             <span class="font-medium">{opt.label}</span>
             {#if opt.subtitle}
-              <span class="text-[11px] text-[var(--text-muted)]">{opt.subtitle}</span>
+              <span class="text-muted text-[11px]">{opt.subtitle}</span>
             {/if}
           </button>
         {/each}
@@ -209,6 +209,6 @@
   {/if}
 
   {#if error}
-    <p class="text-xs text-[var(--danger)]">{error}</p>
+    <p class="text-danger text-xs">{error}</p>
   {/if}
 </div>

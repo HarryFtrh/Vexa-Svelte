@@ -33,10 +33,10 @@
 </script>
 
 <div class="inline-flex flex-col items-center gap-1.5">
-  <div class="inline-flex rounded-xl border bg-white p-2.5" style="border-color: var(--border-color)">
+  <div class="border-border inline-flex rounded-xl border bg-white p-2.5">
     <canvas bind:this={canvasEl} width={size} height={size} class="block rounded"></canvas>
   </div>
   {#if caption}
-    <span class="font-mono text-[10px]" style="color: var(--text-muted)">{caption}</span>
+    <span class="text-muted font-mono text-[10px]">{caption}</span>
   {/if}
 </div>

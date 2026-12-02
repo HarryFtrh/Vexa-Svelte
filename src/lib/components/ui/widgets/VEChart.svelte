@@ -119,8 +119,7 @@
   {#if exportable && ready}
     <button
       type="button"
-      class="vexa-no-print absolute top-0 right-0 z-10 inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium transition hover:opacity-80"
-      style="background-color: var(--bg-card); border-color: var(--border-color); color: var(--text-secondary)"
+      class="vexa-no-print bg-card border-border text-secondary absolute top-0 right-0 z-10 inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium transition hover:opacity-80"
       title="Download chart as PNG"
       onclick={exportPng}
     >

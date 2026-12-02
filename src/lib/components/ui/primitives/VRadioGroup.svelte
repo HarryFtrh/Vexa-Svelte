@@ -33,7 +33,7 @@
 
 <div class="space-y-2" role="radiogroup">
   {#if label}
-    <span class="block text-xs font-medium" style="color: var(--text-secondary)">{label}</span>
+    <span class="text-secondary block text-xs font-medium">{label}</span>
   {/if}
 
   {#if variant === 'inline'}
@@ -51,10 +51,10 @@
             style="border-color: {value === opt.value ? 'var(--primary)' : 'var(--border-strong)'}"
           >
             {#if value === opt.value}
-              <span class="h-2 w-2 rounded-full" style="background-color: var(--primary)"></span>
+              <span class="bg-primary h-2 w-2 rounded-full"></span>
             {/if}
           </span>
-          <span class="font-medium" style="color: var(--text-primary)">{opt.label}</span>
+          <span class="text-foreground font-medium">{opt.label}</span>
         </button>
       {/each}
     </div>
@@ -76,18 +76,18 @@
             style="border-color: {value === opt.value ? 'var(--primary)' : 'var(--border-strong)'}"
           >
             {#if value === opt.value}
-              <span class="h-2 w-2 rounded-full" style="background-color: var(--primary)"></span>
+              <span class="bg-primary h-2 w-2 rounded-full"></span>
             {/if}
           </span>
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold" style="color: var(--text-primary)">{opt.label}</span>
+              <span class="text-foreground text-xs font-semibold">{opt.label}</span>
               {#if opt.badge}
                 <VBadge variant="primary">{opt.badge}</VBadge>
               {/if}
             </div>
             {#if opt.description}
-              <p class="mt-0.5 text-[11px] leading-snug" style="color: var(--text-muted)">
+              <p class="text-muted mt-0.5 text-[11px] leading-snug">
                 {opt.description}
               </p>
             {/if}

@@ -36,17 +36,13 @@
 
 <div class="space-y-1.5">
   {#if label}
-    <span class="block text-xs font-medium" style="color: var(--text-secondary)">{label}</span>
+    <span class="text-secondary block text-xs font-medium">{label}</span>
   {/if}
-  <div
-    class="flex items-center overflow-hidden rounded-lg border"
-    style="border-color: var(--border-color); background-color: var(--bg-card)"
-  >
+  <div class="border-border bg-card flex items-center overflow-hidden rounded-lg border">
     <button
       type="button"
       disabled={disabled || value <= min}
-      class="flex h-9 w-8 shrink-0 cursor-pointer items-center justify-center border-r transition hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-35"
-      style="border-color: var(--border-color); color: var(--text-secondary)"
+      class="border-border text-secondary flex h-9 w-8 shrink-0 cursor-pointer items-center justify-center border-r transition hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-35"
       aria-label="Decrease"
       onclick={dec}
     >
@@ -54,7 +50,7 @@
     </button>
     <div class="flex flex-1 items-center gap-1 px-2.5">
       {#if prefix}
-        <span class="font-mono text-xs" style="color: var(--text-muted)">{prefix}</span>
+        <span class="text-muted font-mono text-xs">{prefix}</span>
       {/if}
       <input
         type="number"
@@ -63,11 +59,10 @@
         {max}
         {step}
         {disabled}
-        class="font-mono-num w-full bg-transparent text-center text-xs font-semibold outline-none"
-        style="color: var(--text-primary)"
+        class="font-mono-num text-foreground w-full bg-transparent text-center text-xs font-semibold outline-none"
       />
       {#if suffix}
-        <span class="font-mono text-xs" style="color: var(--text-muted)">{suffix}</span>
+        <span class="text-muted font-mono text-xs">{suffix}</span>
       {/if}
     </div>
     <button

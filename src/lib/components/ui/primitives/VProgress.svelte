@@ -89,13 +89,13 @@
         />
       </svg>
       {#if showValue && !indeterminate}
-        <span class="font-mono-num absolute text-[11px] font-semibold" style="color: var(--text-primary)">
+        <span class="font-mono-num text-foreground absolute text-[11px] font-semibold">
           {pct}%
         </span>
       {/if}
     </div>
     {#if label}
-      <span class="text-[11px] font-medium" style="color: var(--text-secondary)">{label}</span>
+      <span class="text-secondary text-[11px] font-medium">{label}</span>
     {/if}
   </div>
 {:else}
@@ -103,7 +103,7 @@
     {#if label || (showValue && !indeterminate)}
       <div class="mb-1.5 flex items-center justify-between text-xs">
         {#if label}
-          <span class="font-medium" style="color: var(--text-secondary)">{label}</span>
+          <span class="text-secondary font-medium">{label}</span>
         {/if}
         {#if showValue && !indeterminate && !normalizedSegments.length}
           <span class="font-mono-num text-[11px] font-semibold" style="color: var(--{tone})">{pct}%</span>
@@ -112,8 +112,7 @@
     {/if}
 
     <div
-      class="relative w-full overflow-hidden rounded-full {heightClass}"
-      style="background-color: var(--bg-subtle)"
+      class="relative w-full overflow-hidden rounded-full {heightClass} bg-subtle"
       role="progressbar"
       aria-valuenow={indeterminate ? undefined : pct}
       aria-valuemin={0}
@@ -145,15 +144,12 @@
     </div>
 
     {#if normalizedSegments.some((s) => s.label)}
-      <div
-        class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]"
-        style="color: var(--text-muted)"
-      >
+      <div class="text-muted mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
         {#each normalizedSegments as seg, idx (`leg-${idx}`)}
           <span class="inline-flex items-center gap-1.5">
             <span class="h-2 w-2 rounded-full" style="background-color: var(--{seg.tone})"></span>
             <span>{seg.label}</span>
-            <span class="font-mono-num font-medium" style="color: var(--text-secondary)">{seg.value}%</span>
+            <span class="font-mono-num text-secondary font-medium">{seg.value}%</span>
           </span>
         {/each}
       </div>

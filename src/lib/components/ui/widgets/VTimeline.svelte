@@ -34,22 +34,22 @@
       <div class="min-w-0 flex-1 pb-1">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <p class="text-xs font-semibold" style="color: var(--text-primary)">{item.title}</p>
+            <p class="text-foreground text-xs font-semibold">{item.title}</p>
             {#if item.badge}
               <VBadge variant={item.tone ?? 'neutral'}>{item.badge}</VBadge>
             {/if}
           </div>
-          <span class="font-mono-num shrink-0 text-[11px]" style="color: var(--text-muted)">
+          <span class="font-mono-num text-muted shrink-0 text-[11px]">
             {item.time}
           </span>
         </div>
         {#if item.description}
-          <p class="mt-0.5 text-xs leading-relaxed" style="color: var(--text-secondary)">
+          <p class="text-secondary mt-0.5 text-xs leading-relaxed">
             {item.description}
           </p>
         {/if}
         {#if item.meta}
-          <p class="mt-1 font-mono text-[11px]" style="color: var(--text-muted)">{item.meta}</p>
+          <p class="text-muted mt-1 font-mono text-[11px]">{item.meta}</p>
         {/if}
       </div>
     </li>
