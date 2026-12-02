@@ -15,7 +15,7 @@
     nodes,
     selectedId = null,
     searchable = true,
-    searchPlaceholder = 'Filter hierarchy (e.g. COA code, warehouse, BOM)…',
+    searchPlaceholder = 'Filter hierarchy…',
     onselect
   }: {
     nodes: TreeNode[];

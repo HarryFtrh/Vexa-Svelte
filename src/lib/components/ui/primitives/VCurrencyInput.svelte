@@ -1,7 +1,7 @@
 <script lang="ts">
   let {
     value = $bindable(''),
-    currency = 'IDR',
+    currency = 'USD',
     decimals = 2,
     label = '',
     placeholder = '0',
