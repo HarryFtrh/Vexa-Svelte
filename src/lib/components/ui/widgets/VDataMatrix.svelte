@@ -48,11 +48,11 @@
 </script>
 
 <div
-  class="inline-flex max-w-full flex-col items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-white p-3 text-slate-900"
+  class="inline-flex max-w-full flex-col items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--white)] p-3 text-[var(--zinc-900)]"
 >
   <canvas bind:this={canvasEl} class="max-w-full" aria-label={label || value}></canvas>
   {#if label}
-    <span class="font-mono text-[11px] font-medium text-slate-700">{label}</span>
+    <span class="font-mono text-[11px] font-medium text-[var(--zinc-800)]">{label}</span>
   {/if}
   {#if errorText}
     <span class="text-[11px] text-[var(--danger)]">{errorText}</span>

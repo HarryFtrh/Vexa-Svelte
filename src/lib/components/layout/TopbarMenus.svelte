@@ -59,6 +59,7 @@
 
 <div class="relative">
   <button
+    type="button"
     class="relative cursor-pointer rounded-md border p-1.5 transition hover:opacity-80"
     style="border-color: var(--border-color); color: var(--text-secondary)"
     aria-label="Notifications"
@@ -88,6 +89,7 @@
           Notifications
         </span>
         <button
+          type="button"
           class="cursor-pointer text-xs font-medium"
           style="color: var(--primary)"
           onclick={markAllRead}
@@ -98,6 +100,7 @@
       <div class="max-h-72 divide-y overflow-y-auto" style="border-color: var(--border-color)">
         {#each notifications as n (n.id)}
           <button
+            type="button"
             class="flex w-full cursor-pointer items-start gap-3 px-4 py-3 text-left text-xs"
             style="background-color: {n.read ? 'transparent' : 'var(--bg-subtle)'}"
             onclick={() => (n.read = true)}
@@ -118,6 +121,7 @@
       </div>
       <div class="border-t px-4 py-2 text-center" style="border-color: var(--border-color)">
         <button
+          type="button"
           class="cursor-pointer text-xs font-medium hover:underline"
           style="color: var(--primary)"
           onclick={() => go('/pages/notifications')}
@@ -131,6 +135,7 @@
 
 <div class="relative">
   <button
+    type="button"
     class="flex cursor-pointer items-center gap-2 rounded-md border px-2 py-1 text-xs font-medium transition"
     style="border-color: var(--border-color)"
     onclick={() => {
@@ -158,24 +163,28 @@
         <p class="text-[11px]" style="color: var(--text-muted)">harry@vexa.dev</p>
       </div>
       <button
+        type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
         onclick={() => go('/pages/profile')}
       >
         <User size={14} /> Profile
       </button>
       <button
+        type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
         onclick={() => go('/pages/settings')}
       >
         <Settings size={14} /> Settings
       </button>
       <button
+        type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
         onclick={() => go('/pages/settings?tab=appearance')}
       >
         <Palette size={14} /> Appearance &amp; Theme
       </button>
       <button
+        type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
         onclick={() => go('/pages/billing')}
       >
@@ -183,6 +192,7 @@
       </button>
       <div class="my-1 border-t" style="border-color: var(--border-color)"></div>
       <button
+        type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium"
         style="color: var(--danger)"
         onclick={() => go('/auth/login')}

@@ -159,6 +159,7 @@
 <div class="flex min-h-screen" style="color: var(--text-primary)">
   {#if mobileMenuOpen}
     <button
+      type="button"
       aria-label="Close menu"
       class="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] lg:hidden"
       onclick={() => (mobileMenuOpen = false)}

@@ -142,6 +142,7 @@
           onkeydown={onKeydown}
         />
         <button
+          type="button"
           class="cursor-pointer rounded p-1"
           style="color: var(--text-muted)"
           onclick={() => (open = false)}
@@ -161,6 +162,7 @@
             </p>
             {#each quickActions as act, idx (act.id)}
               <button
+                type="button"
                 class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition"
                 style={paletteIndex === idx
                   ? 'background-color: var(--primary-soft); color: var(--primary); font-weight: 600;'
@@ -190,6 +192,7 @@
             </p>
             {#each searchHits as hit, idx (`${hit.type}-${hit.id}`)}
               <button
+                type="button"
                 class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition"
                 style={paletteIndex === quickActions.length + idx
                   ? 'background-color: var(--primary-soft); color: var(--primary); font-weight: 600;'
@@ -220,6 +223,7 @@
             </p>
             {#each filteredRoutes as item, idx}
               <button
+                type="button"
                 class="flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left text-xs transition"
                 style={paletteIndex === quickActions.length + searchHits.length + idx
                   ? 'background-color: var(--primary-soft); color: var(--primary); font-weight: 600;'
