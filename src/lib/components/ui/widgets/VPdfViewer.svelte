@@ -53,9 +53,10 @@
     class="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-color)] px-3.5 py-2"
   >
     <span class="text-xs font-semibold text-[var(--text-primary)]">{title}</span>
-    <div class="flex items-center gap-1.5 text-xs">
+    <div class="flex flex-wrap items-center gap-1.5 text-xs">
       <button
         type="button"
+        aria-label="Previous page"
         disabled={page <= 1 || loading}
         class="rounded border border-[var(--border-color)] p-1 text-[var(--text-primary)] disabled:opacity-40"
         onclick={() => (page = Math.max(1, page - 1))}
@@ -67,6 +68,7 @@
       </span>
       <button
         type="button"
+        aria-label="Next page"
         disabled={page >= totalPages || loading}
         class="rounded border border-[var(--border-color)] p-1 text-[var(--text-primary)] disabled:opacity-40"
         onclick={() => (page = Math.min(totalPages, page + 1))}
@@ -75,6 +77,7 @@
       </button>
       <button
         type="button"
+        aria-label="Zoom out"
         class="ml-1 rounded border border-[var(--border-color)] p-1 text-[var(--text-primary)]"
         onclick={() => (scale = Math.max(0.6, +(scale - 0.2).toFixed(2)))}
       >
@@ -82,6 +85,7 @@
       </button>
       <button
         type="button"
+        aria-label="Zoom in"
         class="rounded border border-[var(--border-color)] p-1 text-[var(--text-primary)]"
         onclick={() => (scale = Math.min(2.4, +(scale + 0.2).toFixed(2)))}
       >

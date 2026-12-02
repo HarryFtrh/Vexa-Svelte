@@ -293,7 +293,7 @@
   {#if open}
     <div
       bind:this={panelEl}
-      class="vexa-modal-in fixed z-50 w-72 space-y-3 rounded-xl p-3"
+      class="vexa-modal-in fixed z-50 w-72 max-w-[calc(100vw-1rem)] space-y-3 rounded-xl p-3"
       style="background-color: var(--bg-card); border: 1px solid var(--border-color); box-shadow: var(--shadow-dropdown)"
     >
       <div class="flex flex-wrap gap-1 border-b pb-2.5" style="border-color: var(--border-color)">

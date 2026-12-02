@@ -65,14 +65,14 @@
   {/if}
   <div class="flex flex-wrap items-center gap-2">
     <div
-      class="flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-input)] px-2.5 py-1.5 text-xs"
+      class="flex max-w-full flex-wrap items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-input)] px-2.5 py-1.5 text-xs"
     >
-      <Calendar class="h-3.5 w-3.5 text-[var(--text-muted)]" />
+      <Calendar class="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
       <input
         value={value.start}
         type="date"
         aria-label="Start date"
-        class="bg-transparent font-mono text-xs text-[var(--text-primary)] outline-none"
+        class="min-w-0 bg-transparent font-mono text-xs text-[var(--text-primary)] outline-none"
         oninput={(e) => updateRange({ ...value, start: e.currentTarget.value })}
       />
       <span class="text-[var(--text-muted)]">–</span>
@@ -80,7 +80,7 @@
         value={value.end}
         type="date"
         aria-label="End date"
-        class="bg-transparent font-mono text-xs text-[var(--text-primary)] outline-none"
+        class="min-w-0 bg-transparent font-mono text-xs text-[var(--text-primary)] outline-none"
         oninput={(e) => updateRange({ ...value, end: e.currentTarget.value })}
       />
     </div>
