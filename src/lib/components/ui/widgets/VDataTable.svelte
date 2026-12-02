@@ -152,15 +152,23 @@
     }
   });
 
+  let queryTimer: ReturnType<typeof setTimeout> | null = null;
   $effect(() => {
     if (!serverSide) return;
-    onquerychange?.({
+    const payload = {
       page,
       pageSize: pageSize || 25,
       sortBy: sorting[0]?.id ?? '',
-      sortDir: sorting[0]?.desc ? 'desc' : 'asc',
+      sortDir: (sorting[0]?.desc ? 'desc' : 'asc') as 'asc' | 'desc',
       query
-    });
+    };
+    if (queryTimer) clearTimeout(queryTimer);
+    queryTimer = setTimeout(() => {
+      onquerychange?.(payload);
+    }, 200);
+    return () => {
+      if (queryTimer) clearTimeout(queryTimer);
+    };
   });
 
   let columnDefs = $derived<ColumnDef<typeof features, T>[]>(
@@ -255,10 +263,18 @@
 
   let sortedRows = $derived<T[]>(table.getSortedRowModel().rows.map((r) => r.original));
 
-  let totalPages = $derived(pageSize > 0 ? Math.max(1, table.getPageCount()) : 1);
+  let totalPages = $derived(
+    pageSize > 0
+      ? serverSide
+        ? Math.max(1, Math.ceil((totalRows || 0) / pageSize))
+        : Math.max(1, table.getPageCount())
+      : 1
+  );
 
   let displayedRows = $derived<T[]>(
-    (pageSize > 0 ? table.getRowModel().rows : table.getSortedRowModel().rows).map((r) => r.original)
+    serverSide
+      ? rows
+      : (pageSize > 0 ? table.getRowModel().rows : table.getSortedRowModel().rows).map((r) => r.original)
   );
 
   const getRowId = (row: T, idx: number) => String(row[rowKey] ?? idx);

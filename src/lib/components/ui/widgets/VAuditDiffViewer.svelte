@@ -14,9 +14,11 @@
   let segments = $derived(computeJsonAuditDiff(before, after));
 </script>
 
-<div class="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)]">
-  <div class="flex items-center justify-between border-b border-[var(--border)] px-3.5 py-2">
-    <span class="text-xs font-semibold text-[var(--foreground)]">{title}</span>
+<div
+  class="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)]"
+>
+  <div class="flex items-center justify-between border-b border-[var(--border-color)] px-3.5 py-2">
+    <span class="text-xs font-semibold text-[var(--text-primary)]">{title}</span>
     <div class="flex items-center gap-3 text-[11px]">
       <span class="text-rose-500">− Removed</span>
       <span class="text-emerald-500">+ Added</span>
@@ -28,6 +30,6 @@
           ? 'block bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
           : seg.removed
             ? 'block bg-rose-500/15 text-rose-600 dark:text-rose-400'
-            : 'text-[var(--muted-foreground)]'}>{seg.value}</span
+            : 'text-[var(--text-muted)]'}>{seg.value}</span
       >{/each}</pre>
 </div>

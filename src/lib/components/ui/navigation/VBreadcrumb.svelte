@@ -8,7 +8,7 @@
 
   let {
     items,
-    homeTo = '/dashboard',
+    homeTo = '/dashboards/analytics',
     showHome = true
   }: {
     items: BreadcrumbItem[];

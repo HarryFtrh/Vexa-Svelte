@@ -1,4 +1,4 @@
-# Vexa Dashboard — Svelte 5 (Starter Kit)
+# Vexa Dashboard — Svelte 5
 
 ![CI](https://github.com/HarryFtrh/Vexa-Svelte/actions/workflows/ci.yml/badge.svg)
 ![Svelte 5](https://img.shields.io/badge/Svelte-5-ff3e00?logo=svelte&logoColor=white)
@@ -8,64 +8,100 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-Clean, lean **Starter Kit** branch of **Vexa Svelte 5** — includes all **51 reusable Svelte 5 Runes UI components**, Theme Studio (Light / Dark / Semi-Dark + View Transitions + Dynamic Font Switcher), TanStack Table v9, Floating UI, AutoAnimate, Focus Trap, Command Palette (`⌘K`), Dual-Mode SDK, and Zod v4 Login validation, with all demo routes and demo datasets stripped out so you can start building immediately.
+A modern, standalone **SvelteKit + Svelte 5 (Runes) + Tailwind CSS v4** enterprise SaaS & ERP admin dashboard template with **64 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and static SPA deployment out of the box.
 
-> Want the full 30+ page showcase? Switch to the [`main`](https://github.com/HarryFtrh/Vexa-Svelte) branch.
-> Looking for Vue 3 Starter Kit? Check out [`vexa-vue` (`starter`)](https://github.com/HarryFtrh/vexa-vue/tree/starter).
+> Looking for the Vue 3 version? Check out **[vexa-vue](https://github.com/HarryFtrh/vexa-vue)**.
+
+---
+
+## Preview
+
+### Dark Mode — Analytics Dashboard
+
+![Vexa Svelte Dark Mode Analytics](docs/preview-dark.png)
+
+### Light Mode — Data Tables (TanStack Table v9)
+
+![Vexa Svelte Light Mode Data Tables](docs/preview-light.png)
+
+---
+
+## Highlights
+
+- **64 Reusable UI Components (5-Layer Architecture)** — built natively with Svelte 5 Runes (`$state`, `$derived`, `$effect`, `$props`, Snippets) and organized into `primitives`, `navigation`, `overlays`, `widgets`, and `shells`, including ERP & PBF components (`VCurrencyInput`, `VOtpInput`, `VAsyncSelect`, `VTreeView`, `VDateRangePicker`, `VDocStatusBar`, `VStickyActionBar`, `VLineItemsGrid`, `VAuditDiffViewer`, `VPdfViewer`, `VBarcode`, `VBarcodeScanner`, `VDataMatrix`, `VSignaturePad`, `VQrCode`).
+- **Ergonomic Theme Studio** — Light, Vuexy-inspired Dark, and Semi-Dark modes with **Native View Transitions**, 12 accent presets + custom color picker, radius & skin controls, RTL support, and a **Dynamic Font Switcher** (self-hosted `Public Sans Variable` default + on-demand `Inter`, `Geist`, `Plus Jakarta Sans`, `IBM Plex Sans`).
+- **TanStack Table v9 (`VDataTable`)** — sorting, global search, column visibility, density switcher, row selection + bulk actions, CSV/Excel export, and smart ellipsis pagination.
+- **Viewport-Aware Overlays (`@floating-ui/dom`)** — `VPopover`, `VDropdown`, `VTooltip`, `VSelect`, `VMultiSelect`, and `VDatePicker` automatically flip and shift so they never clip at viewport edges.
+- **Smooth Micro-Interactions** — `@formkit/auto-animate` for Kanban cards & toast stacks, 60fps GPU-composited route transitions, SvelteKit hover code preloading, and focus-trapped modals/drawers.
+- **Production-Ready Pages (30+)** — Analytics, CRM, eCommerce, Users, Roles & Permissions, Kanban, Calendar, Email, Chat, Invoice, File Manager, Indonesia Map (Leaflet), Billing, Pricing, Settings, Profile, API Keys, Audit Logs, Feature Flags, Queues Health, Auth Suite (Login with Zod v4 validation, Register, Forgot/Reset Password, 2FA), and Error Pages (`403`, `404`, `503`).
+- **Dual-Mode SDK & i18n** — built-in mock/live SDK architecture, RBAC ability guards, multi-tenant switcher, and EN/ID auto-translation.
+
+---
+
+## Tech Stack
+
+| Layer             | Technology                                                               |
+| ----------------- | ------------------------------------------------------------------------ |
+| Framework         | SvelteKit 3 + Svelte 5 Runes (`@sveltejs/adapter-static`)                |
+| Build & Styling   | Vite 8, Tailwind CSS v4, Self-hosted `@fontsource-variable/public-sans`  |
+| Data & Tables     | `@tanstack/svelte-table` v9, `zod` v4, `dayjs`                           |
+| Overlays & Motion | `@floating-ui/dom`, `@formkit/auto-animate`, Native View Transitions API |
+| Visualization     | Apache ECharts 6 (tree-shaken lazy chunks), Leaflet                      |
+| Icons & Quality   | `@lucide/svelte`, TypeScript (`svelte-check`), ESLint, Prettier, Vitest  |
 
 ---
 
 ## Quick Start
 
+### Full Version (`main`)
+
 ```bash
-git clone -b starter https://github.com/HarryFtrh/Vexa-Svelte.git my-app
-cd my-app
-cp .env.example .env
+git clone https://github.com/HarryFtrh/Vexa-Svelte.git
+cd Vexa-Svelte
 npm install
 npm run dev
 ```
 
-Open `http://localhost:5174` in your browser. Leave `VITE_API_BASE_URL` empty in `.env` for mock mode, or point it to your REST API.
+### Starter Kit (`starter` — Clean, No Demo Routes)
 
----
+Includes all 64 Svelte 5 UI components, ERP/PBF utilities, Theme Studio, TanStack Table v9, Floating UI, AutoAnimate, and Zod Login with all demo routes stripped out:
 
-## Included Routes
-
-- `/dashboard` — Clean starter dashboard canvas
-- `/settings` — Theme & Appearance Studio
-- `/auth/login` — Sign-in page with inline Zod v4 validation
-- `+error.svelte` — Error / 404 page
-
----
-
-## Project Structure
-
-```text
-src/
-├── app.css              # Tailwind CSS v4 + modular stylesheet imports
-├── app.html
-├── styles/              # Modular CSS: tokens.css, components.css, motion.css
-├── lib/
-│   ├── components/
-│   │   ├── layout/      # DashboardShell, SidebarNav, CommandPalette, ThemePopover, TopbarMenus
-│   │   └── ui/          # 51 reusable Svelte 5 UI components (primitives, navigation, overlays, widgets, shells)
-│   ├── data/            # navigation.ts, types.ts, starter-seed.ts (minimal seed)
-│   ├── sdk/             # Dual-mode API client (client.ts, enterprise.ts), RBAC ability, export, schemas
-│   ├── stores/          # Svelte 5 rune stores (theme, toast, dialog, tenant, ability)
-│   └── utils/           # theme.ts, i18n.ts (+ i18n/dictionary & lexicon), echarts, floating, focusTrap, validation
-└── routes/              # dashboard, settings, auth/login, +error.svelte
+```bash
+git clone -b starter https://github.com/HarryFtrh/Vexa-Svelte.git my-app
+cd my-app
+npm install
+npm run dev
 ```
+
+Open `http://localhost:5174` in your browser.
 
 ---
 
 ## Available Scripts
 
-| Command             | Description                                                 |
-| ------------------- | ----------------------------------------------------------- |
-| `npm run dev`       | Start Vite dev server on `http://localhost:5174`            |
-| `npm run build`     | Static production build to `build/`                         |
-| `npm run preview`   | Preview production build on `http://localhost:4174`         |
-| `npm run check:all` | Run `format:check`, `lint`, `check`, and `test` in one pass |
+| Command                | Description                                                 |
+| ---------------------- | ----------------------------------------------------------- |
+| `npm run dev`          | Start Vite dev server on `http://localhost:5174`            |
+| `npm run build`        | Static SPA production build to `build/`                     |
+| `npm run preview`      | Preview production build on `http://localhost:4174`         |
+| `npm run check`        | Run `svelte-kit sync && svelte-check`                       |
+| `npm run lint`         | Run ESLint across `.ts` and `.svelte` files                 |
+| `npm run format`       | Format files with Prettier                                  |
+| `npm run format:check` | Verify Prettier formatting without writing                  |
+| `npm run test`         | Run unit tests with Vitest                                  |
+| `npm run check:all`    | Run `format:check`, `lint`, `check`, and `test` in one pass |
+
+---
+
+## Environment & Live API
+
+Copy `.env.example` to `.env` to connect the SDK to your own REST backend:
+
+```bash
+cp .env.example .env
+```
+
+Leave `VITE_API_BASE_URL` empty to run in built-in **mock mode** (zero backend required), or point it to your REST/Laravel/Go/Rust API (`VITE_API_BASE_URL=https://api.example.com`).
 
 ---
 
@@ -81,6 +117,36 @@ src/
 
 ---
 
-## License
+## Project Structure
 
-MIT — see [LICENSE](LICENSE) and [SECURITY.md](SECURITY.md).
+```text
+src/
+├── app.css              # Tailwind CSS v4 + modular stylesheet imports
+├── app.html
+├── styles/              # Modular CSS: tokens.css, components.css, motion.css
+├── lib/
+│   ├── components/
+│   │   ├── layout/      # DashboardShell, SidebarNav, CommandPalette, ThemePopover, TopbarMenus
+│   │   ├── map/         # IndonesiaMapCanvas (Leaflet)
+│   │   ├── tables/      # MemberInspectDrawer
+│   │   └── ui/          # 64 reusable Svelte 5 UI components
+│   │       ├── primitives/  # VButton, VInput, VBadge, VCard, VProgress, VSwitch, ...
+│   │       ├── navigation/  # VBreadcrumb, VPageHeader, VPagination, VSegmented, VStepper, VTabs
+│   │       ├── overlays/    # VModal, VDrawer, VPopover, VDropdown, VTooltip, VToaster, ...
+│   │       ├── widgets/     # VDataTable, VSelect, VMultiSelect, VDatePicker, VEChart, VImageGallery, ...
+│   │       └── shells/      # VAuthShell, VErrorPage
+│   ├── data/            # Navigation, dashboard metrics, SaaS & app datasets
+│   ├── sdk/             # Dual-mode API client (client.ts, enterprise.ts), RBAC ability, export, schemas
+│   ├── stores/          # Svelte 5 rune stores (theme, toast, dialog, tenant, ability)
+│   └── utils/           # theme.ts, i18n.ts (+ i18n/dictionary & lexicon), echarts, floating, focusTrap, validation
+└── routes/              # 30+ SvelteKit file-based routes (dashboards, apps, system, ui, pages, auth, errors)
+```
+
+---
+
+## Documentation & Governance
+
+- [Changelog](CHANGELOG.md) — release history and upgrade notes
+- [Contributing Guide](CONTRIBUTING.md) — development workflow and PR checklist
+- [Security Policy](SECURITY.md) — vulnerability disclosure process
+- [License](LICENSE) — MIT License

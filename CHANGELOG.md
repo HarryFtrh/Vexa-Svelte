@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.1] - 2026-12-02
+
+### Fixed
+
+- **Design Token Parity (P0)**: Replaced undefined CSS variables (`--border`, `--card`, `--background`, `--foreground`, `--muted`, `--muted-foreground`, `--destructive`) with canonical Vexa tokens (`--border-color`, `--bg-card`, `--bg-input`, `--text-primary`, `--bg-subtle`, `--text-muted`, `--danger`) across all 13 new ERP & PBF components.
+- **PDF.js Worker & Component UX (P1)**: Configured Vite-native `pdfjs-dist` worker in `src/lib/utils/pdf.ts`, added click-outside dismissal + clear bug fix in `VAsyncSelect`, fixed reactive `totalRows` / debounced `onquerychange` in `VDataTable` `serverSide` mode, and added `Ctrl+Enter` + safe decimal parsing to `VLineItemsGrid`.
+
+### Changed
+
+- **Live ERP & PBF Showcase**: Wired `VOtpInput` into `two-factor`, `VAuditDiffViewer` into `audit-logs`, and added interactive `ErpToolkitShowcase` to `ui/components`.
+- **Documentation**: Synchronized `README.md` component counts to `64 Reusable UI Components`.
+
 ## [2.7.0] - 2026-12-02
 
 ### Added
