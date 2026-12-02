@@ -35,13 +35,13 @@
       {#if !useFloating && label}
         <label for={id} class="block text-xs font-semibold">
           {label}
-          {#if required}<span style="color: var(--danger)">*</span>{/if}
+          {#if required}<span class="text-danger">*</span>{/if}
         </label>
       {:else}
         <span></span>
       {/if}
       {#if maxlength}
-        <span class="font-mono-num text-[11px]" style="color: var(--text-muted)">
+        <span class="font-mono-num text-muted text-[11px]">
           {value.length}/{maxlength}
         </span>
       {/if}
@@ -65,13 +65,13 @@
     {#if useFloating}
       <label for={id} class="vexa-floating-label vexa-floating-label--textarea">
         {label}
-        {#if required}<span style="color: var(--danger)">*</span>{/if}
+        {#if required}<span class="text-danger">*</span>{/if}
       </label>
     {/if}
   </div>
   {#if errorText}
-    <p class="text-[11px] font-medium" style="color: var(--danger)">{errorText}</p>
+    <p class="text-danger text-[11px] font-medium">{errorText}</p>
   {:else if hint}
-    <p class="text-[11px]" style="color: var(--text-muted)">{hint}</p>
+    <p class="text-muted text-[11px]">{hint}</p>
   {/if}
 </div>

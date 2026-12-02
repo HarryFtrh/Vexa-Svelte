@@ -180,7 +180,7 @@
     <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <div class="vexa-card space-y-4 p-6">
         <div class="flex items-center gap-2">
-          <KeyRound size={17} style="color: var(--primary)" />
+          <KeyRound class="text-primary" size={17} />
           <h2 class="text-sm font-semibold">Password Rotation (Argon2id)</h2>
         </div>
         <form class="space-y-4" onsubmit={save}>
@@ -206,20 +206,17 @@
         <div class="vexa-card space-y-3 p-6">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <ShieldCheck size={17} style="color: var(--success)" />
+              <ShieldCheck class="text-success" size={17} />
               <h2 class="text-sm font-semibold">Two-Factor Authentication (TOTP)</h2>
             </div>
             <VBadge variant={totpEnabled ? 'success' : 'neutral'}>
               {totpEnabled ? 'Enabled' : 'Disabled'}
             </VBadge>
           </div>
-          <p class="text-xs" style="color: var(--text-secondary)">
+          <p class="text-secondary text-xs">
             RFC 6238 Authenticator secret (<code class="font-mono">RFC 6238 TOTP</code>):
           </p>
-          <div
-            class="flex items-center justify-between rounded-lg border px-3 py-2"
-            style="background: var(--bg-subtle); border-color: var(--border-color)"
-          >
+          <div class="bg-subtle border-border flex items-center justify-between rounded-lg border px-3 py-2">
             <code class="font-mono text-xs font-semibold">{totpSecret}</code>
             <VCopyButton
               value={totpSecret}
@@ -233,27 +230,25 @@
             <VButton variant="secondary" size="sm" onclick={toggleTotp}>
               {totpEnabled ? 'Disable 2FA' : 'Enable 2FA'}
             </VButton>
-            <a href="/auth/two-factor" class="text-xs font-medium" style="color: var(--primary)">
-              Test 2FA Challenge →
-            </a>
+            <a href="/auth/two-factor" class="text-primary text-xs font-medium"> Test 2FA Challenge → </a>
           </div>
         </div>
 
         <div class="vexa-card space-y-3 p-6">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <Fingerprint size={17} style="color: var(--primary)" />
+              <Fingerprint class="text-primary" size={17} />
               <h2 class="text-sm font-semibold">Hardware &amp; Biometric Passkeys</h2>
             </div>
             <VButton variant="secondary" size="xs" onclick={registerPasskey}>
               <Plus size={13} /> Add Passkey
             </VButton>
           </div>
-          <div class="divide-y rounded-lg border" style="border-color: var(--border-color)">
+          <div class="border-border divide-y rounded-lg border">
             {#each passkeys as pk (pk.id)}
               <div class="flex items-center justify-between px-3.5 py-2.5 text-xs">
                 <span class="font-medium">{pk.name}</span>
-                <span class="font-mono-num" style="color: var(--text-muted)">Added {pk.addedAt}</span>
+                <span class="font-mono-num text-muted">Added {pk.addedAt}</span>
               </div>
             {/each}
           </div>
@@ -267,7 +262,7 @@
           <h2 class="text-sm font-semibold">
             Personal Bearer API Tokens (<code class="font-mono">Authorization: Bearer sya_live_...</code>)
           </h2>
-          <p class="mt-0.5 text-xs" style="color: var(--text-muted)">
+          <p class="text-muted mt-0.5 text-xs">
             Scoped API tokens for CLI runners, CI/CD pipelines, and Kiri workers.
           </p>
         </div>
@@ -302,16 +297,13 @@
           <VButton type="submit" variant="primary" size="md">Generate Token</VButton>
         </form>
 
-        <div class="divide-y rounded-lg border" style="border-color: var(--border-color)">
+        <div class="border-border divide-y rounded-lg border">
           {#each apiTokens as tok (tok.id)}
             <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs">
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
                   <span class="font-semibold">{tok.name}</span>
-                  <code
-                    class="rounded px-1.5 py-0.5 font-mono text-[11px]"
-                    style="background: var(--bg-subtle); color: var(--text-secondary)"
-                  >
+                  <code class="bg-subtle text-secondary rounded px-1.5 py-0.5 font-mono text-[11px]">
                     {tok.prefix}
                   </code>
                 </div>
@@ -319,7 +311,7 @@
                   {#each tok.scopes as s (s)}
                     <VBadge variant="neutral">{s}</VBadge>
                   {/each}
-                  <span class="text-[11px]" style="color: var(--text-muted)">
+                  <span class="text-muted text-[11px]">
                     · Last used {tok.lastUsedAt}
                   </span>
                 </div>
@@ -334,12 +326,12 @@
 
       <div class="vexa-card space-y-4 p-6">
         <div class="flex items-center gap-2">
-          <Webhook size={17} style="color: var(--primary)" />
+          <Webhook class="text-primary" size={17} />
           <div>
             <h2 class="text-sm font-semibold">
               Outbound Webhook Endpoints (<code class="font-mono">HMAC-SHA256</code>)
             </h2>
-            <p class="text-xs" style="color: var(--text-muted)">
+            <p class="text-muted text-xs">
               Every delivery includes <code class="font-mono">X-Vexa-Signature</code> &amp;
               <code class="font-mono">X-Vexa-Timestamp</code> replay protection.
             </p>
@@ -372,7 +364,7 @@
           <VButton type="submit" variant="primary" size="md">Add Endpoint</VButton>
         </form>
 
-        <div class="divide-y rounded-lg border" style="border-color: var(--border-color)">
+        <div class="border-border divide-y rounded-lg border">
           {#each webhooks as wh (wh.id)}
             <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs">
               <div class="space-y-1">
@@ -389,10 +381,7 @@
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
-                <code
-                  class="rounded px-2 py-1 font-mono text-[11px]"
-                  style="background: var(--bg-subtle); color: var(--text-secondary)"
-                >
+                <code class="bg-subtle text-secondary rounded px-2 py-1 font-mono text-[11px]">
                   {wh.secretPreview}
                 </code>
                 <VCopyButton value={wh.secretPreview} size="xs" variant="ghost" />
@@ -404,24 +393,15 @@
     </div>
   {:else}
     <div class="vexa-card space-y-3 p-6 text-xs">
-      <div
-        class="flex items-center justify-between rounded-lg border p-3.5"
-        style="border-color: var(--border-color)"
-      >
+      <div class="border-border flex items-center justify-between rounded-lg border p-3.5">
         <span class="font-medium">Email notifications for new invoices</span>
         <VSwitch bind:checked={notif.invoices} ariaLabel="Email notifications for new invoices" />
       </div>
-      <div
-        class="flex items-center justify-between rounded-lg border p-3.5"
-        style="border-color: var(--border-color)"
-      >
+      <div class="border-border flex items-center justify-between rounded-lg border p-3.5">
         <span class="font-medium">Weekly analytics digest</span>
         <VSwitch bind:checked={notif.digest} ariaLabel="Weekly analytics digest" />
       </div>
-      <div
-        class="flex items-center justify-between rounded-lg border p-3.5"
-        style="border-color: var(--border-color)"
-      >
+      <div class="border-border flex items-center justify-between rounded-lg border p-3.5">
         <span class="font-medium">Security alerts &amp; Dead-Letter Queue threshold warnings</span>
         <VSwitch bind:checked={notif.alerts} ariaLabel="Security alerts and DLQ warnings" />
       </div>

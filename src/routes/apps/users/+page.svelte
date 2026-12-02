@@ -154,7 +154,7 @@
           options={[{ value: 'All', label: 'All Status' }, 'Active', 'Pending', 'Inactive']}
         />
         {#if loading}
-          <Loader2 size={15} class="animate-spin" style="color: var(--primary)" />
+          <Loader2 size={15} class="text-primary animate-spin" />
         {/if}
       </div>
       <VButton onclick={() => (modalOpen = true)}>
@@ -165,10 +165,7 @@
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs">
         <thead>
-          <tr
-            class="border-b text-[10px] tracking-wider uppercase"
-            style="border-color: var(--border-color); color: var(--text-muted)"
-          >
+          <tr class="border-border text-muted border-b text-[10px] tracking-wider uppercase">
             <th class="pb-2.5 pl-2">User</th>
             <th class="pb-2.5">Role</th>
             <th class="pb-2.5">Plan</th>
@@ -177,7 +174,7 @@
             <th class="pr-2 pb-2.5 text-right">Actions</th>
           </tr>
         </thead>
-        <tbody class="divide-y" style="border-color: var(--border-color)">
+        <tbody class="border-border divide-y">
           {#each users as u (u.id)}
             <tr class="vexa-table-row">
               <td class="py-3 pl-2">
@@ -185,13 +182,13 @@
                   <VAvatar initials={u.initials} color={u.avatarBg} />
                   <div>
                     <p class="font-semibold">{u.name}</p>
-                    <p class="text-[11px]" style="color: var(--text-muted)">{u.email}</p>
+                    <p class="text-muted text-[11px]">{u.email}</p>
                   </div>
                 </div>
               </td>
               <td class="py-3">{u.role}</td>
               <td class="py-3 font-medium">{u.plan}</td>
-              <td class="py-3" style="color: var(--text-secondary)">{u.billing}</td>
+              <td class="text-secondary py-3">{u.billing}</td>
               <td class="py-3">
                 <VBadge
                   variant={u.status === 'Active' ? 'success' : u.status === 'Pending' ? 'warning' : 'neutral'}
@@ -202,8 +199,7 @@
               <td class="py-3 pr-2 text-right">
                 <button
                   type="button"
-                  class="cursor-pointer rounded-md p-1.5 transition hover:opacity-80"
-                  style="color: var(--danger)"
+                  class="text-danger cursor-pointer rounded-md p-1.5 transition hover:opacity-80"
                   title="Delete user"
                   onclick={() => {
                     deleteTarget = u;

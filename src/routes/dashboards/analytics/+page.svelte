@@ -191,8 +191,7 @@
           <VBadge variant="primary">{onboardingPct}% complete</VBadge>
           <button
             type="button"
-            class="cursor-pointer rounded p-1 transition hover:opacity-75"
-            style="color: var(--text-muted)"
+            class="text-muted cursor-pointer rounded p-1 transition hover:opacity-75"
             aria-label="Dismiss checklist"
             onclick={dismissOnboarding}
           >
@@ -205,8 +204,7 @@
         <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {#each onboardingTasks as task (task.id)}
             <div
-              class="flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs"
-              style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+              class="border-border bg-subtle flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs"
             >
               <button
                 type="button"
@@ -214,17 +212,15 @@
                 onclick={() => (task.done = !task.done)}
               >
                 {#if task.done}
-                  <CheckCircle2 size={15} class="shrink-0" style="color: var(--success)" />
+                  <CheckCircle2 size={15} class="text-success shrink-0" />
                 {:else}
-                  <Circle size={15} class="shrink-0" style="color: var(--text-muted)" />
+                  <Circle size={15} class="text-muted shrink-0" />
                 {/if}
                 <span class="truncate font-medium {task.done ? 'line-through opacity-65' : ''}">
                   {task.label}
                 </span>
               </button>
-              <a href={task.to} class="shrink-0 text-[11px] font-semibold" style="color: var(--primary)">
-                Open →
-              </a>
+              <a href={task.to} class="text-primary shrink-0 text-[11px] font-semibold"> Open → </a>
             </div>
           {/each}
         </div>
@@ -250,14 +246,14 @@
             >
               <KpiIcon size={14} />
             </span>
-            <span class="text-xs font-medium" style="color: var(--text-secondary)">{kpi.label}</span>
+            <span class="text-secondary text-xs font-medium">{kpi.label}</span>
           </div>
           <VBadge variant={kpi.positive ? 'success' : 'danger'}>{kpi.delta}</VBadge>
         </div>
         <div class="flex items-end justify-between gap-3">
           <div>
             <p class="font-mono-num text-2xl font-bold tracking-[-0.03em]">{kpi.value}</p>
-            <p class="mt-1 text-[11px]" style="color: var(--text-muted)">{kpi.sub}</p>
+            <p class="text-muted mt-1 text-[11px]">{kpi.sub}</p>
           </div>
           <svg viewBox="0 0 112 30" class="h-9 w-24 shrink-0 overflow-visible">
             <defs>
@@ -286,13 +282,11 @@
       <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-sm font-semibold">Traffic &amp; Conversion Velocity</h2>
-          <p class="text-xs" style="color: var(--text-muted)">
+          <p class="text-muted text-xs">
             Interactive ECharts bar + trend line ({range})
           </p>
         </div>
-        <a href="/ui/charts" class="text-xs font-medium" style="color: var(--primary)">
-          Explore all charts →
-        </a>
+        <a href="/ui/charts" class="text-primary text-xs font-medium"> Explore all charts → </a>
       </div>
       <VEChart option={velocityOption} height="240px" exportable exportName="vexa-traffic-velocity" />
     </div>
@@ -300,14 +294,14 @@
     <div class="vexa-card flex flex-col justify-between p-5 xl:col-span-4">
       <div>
         <h2 class="text-sm font-semibold">Acquisition Channels</h2>
-        <p class="mb-5 text-xs" style="color: var(--text-muted)">Share of qualified signups</p>
+        <p class="text-muted mb-5 text-xs">Share of qualified signups</p>
         <div class="space-y-4">
           {#each ANALYTICS_DATA.channels as ch}
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-xs">
                 <span class="font-medium">{ch.name}</span>
-                <span class="font-mono-num" style="color: var(--text-secondary)">
-                  {ch.value} <span class="text-[11px]" style="color: var(--success)">({ch.delta})</span>
+                <span class="font-mono-num text-secondary">
+                  {ch.value} <span class="text-success text-[11px]">({ch.delta})</span>
                 </span>
               </div>
               <VProgress value={ch.share} size="sm" />
@@ -315,12 +309,9 @@
           {/each}
         </div>
       </div>
-      <div
-        class="mt-6 flex items-center justify-between border-t pt-4 text-xs"
-        style="border-color: var(--border-color); color: var(--text-muted)"
-      >
+      <div class="border-border text-muted mt-6 flex items-center justify-between border-t pt-4 text-xs">
         <span>Total attributed</span>
-        <span class="font-mono-num font-semibold" style="color: var(--text-primary)">43,840 sessions</span>
+        <span class="font-mono-num text-foreground font-semibold">43,840 sessions</span>
       </div>
     </div>
   </div>
@@ -328,20 +319,19 @@
   <div class="grid grid-cols-1 gap-4 xl:grid-cols-12">
     <div class="vexa-card p-5 xl:col-span-4">
       <h2 class="text-sm font-semibold">Regional Revenue</h2>
-      <p class="mb-4 text-xs" style="color: var(--text-muted)">Top markets by net billing</p>
-      <div class="divide-y" style="border-color: var(--border-color)">
+      <p class="text-muted mb-4 text-xs">Top markets by net billing</p>
+      <div class="border-border divide-y">
         {#each ANALYTICS_DATA.regions as r}
           <div class="flex items-center justify-between py-3">
             <div class="flex items-center gap-3">
               <span
-                class="flex h-7 w-7 items-center justify-center rounded-md border font-mono text-[11px] font-semibold"
-                style="border-color: var(--border-color); background: var(--bg-subtle)"
+                class="border-border bg-subtle flex h-7 w-7 items-center justify-center rounded-md border font-mono text-[11px] font-semibold"
               >
                 {r.code}
               </span>
               <div>
                 <p class="text-xs font-semibold">{r.country}</p>
-                <p class="text-[11px]" style="color: var(--text-muted)">{r.share} of total</p>
+                <p class="text-muted text-[11px]">{r.share} of total</p>
               </div>
             </div>
             <div class="text-right">
@@ -367,16 +357,13 @@
       <div class="mb-4 flex items-center justify-between">
         <div>
           <h2 class="text-sm font-semibold">Service Deployments</h2>
-          <p class="text-xs" style="color: var(--text-muted)">Latest production &amp; staging rollouts</p>
+          <p class="text-muted text-xs">Latest production &amp; staging rollouts</p>
         </div>
         <VBadge variant="neutral">Recent</VBadge>
       </div>
       <table class="w-full text-left text-xs">
         <thead>
-          <tr
-            class="border-b text-[10px] tracking-wider uppercase"
-            style="border-color: var(--border-color); color: var(--text-muted)"
-          >
+          <tr class="border-border text-muted border-b text-[10px] tracking-wider uppercase">
             <th class="pb-2.5 font-semibold">ID</th>
             <th class="pb-2.5 font-semibold">Service</th>
             <th class="pb-2.5 font-semibold">Owner</th>
@@ -384,13 +371,13 @@
             <th class="pb-2.5 text-right font-semibold">Status</th>
           </tr>
         </thead>
-        <tbody class="divide-y" style="border-color: var(--border-color)">
+        <tbody class="border-border divide-y">
           {#each ANALYTICS_DATA.deployments as d}
             <tr>
-              <td class="py-3 font-mono font-medium" style="color: var(--text-muted)">{d.id}</td>
+              <td class="text-muted py-3 font-mono font-medium">{d.id}</td>
               <td class="py-3">
                 <p class="font-mono font-semibold">{d.service}</p>
-                <p class="text-[11px]" style="color: var(--text-muted)">{d.env}</p>
+                <p class="text-muted text-[11px]">{d.env}</p>
               </td>
               <td class="py-3">{d.owner}</td>
               <td class="font-mono-num py-3">{d.latency}</td>
@@ -413,9 +400,7 @@
     subtitle="Recent deployments, billing events, and security checks across your organization"
   >
     {#snippet actions()}
-      <a href="/system/audit-logs" class="text-xs font-medium" style="color: var(--primary)">
-        View full audit log →
-      </a>
+      <a href="/system/audit-logs" class="text-primary text-xs font-medium"> View full audit log → </a>
     {/snippet}
     <VTimeline items={activityFeed} />
   </VCard>

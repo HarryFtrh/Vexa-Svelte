@@ -46,31 +46,27 @@
   });
 </script>
 
-<div
-  class="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)]"
->
-  <div
-    class="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-color)] px-3.5 py-2"
-  >
-    <span class="text-xs font-semibold text-[var(--text-primary)]">{title}</span>
+<div class="border-border bg-card overflow-hidden rounded-[var(--radius-md)] border">
+  <div class="no-print border-border flex flex-wrap items-center justify-between gap-2 border-b px-3.5 py-2">
+    <span class="text-foreground text-xs font-semibold">{title}</span>
     <div class="flex flex-wrap items-center gap-1.5 text-xs">
       <button
         type="button"
         aria-label="Previous page"
         disabled={page <= 1 || loading}
-        class="rounded border border-[var(--border-color)] p-1 text-[var(--text-primary)] disabled:opacity-40"
+        class="border-border text-foreground rounded border p-1 disabled:opacity-40"
         onclick={() => (page = Math.max(1, page - 1))}
       >
         <ChevronLeft class="h-3.5 w-3.5" />
       </button>
-      <span class="px-1 font-mono text-[11px] text-[var(--text-muted)]">
+      <span class="text-muted px-1 font-mono text-[11px]">
         {page} / {totalPages}
       </span>
       <button
         type="button"
         aria-label="Next page"
         disabled={page >= totalPages || loading}
-        class="rounded border border-[var(--border-color)] p-1 text-[var(--text-primary)] disabled:opacity-40"
+        class="border-border text-foreground rounded border p-1 disabled:opacity-40"
         onclick={() => (page = Math.min(totalPages, page + 1))}
       >
         <ChevronRight class="h-3.5 w-3.5" />
@@ -78,7 +74,7 @@
       <button
         type="button"
         aria-label="Zoom out"
-        class="ml-1 rounded border border-[var(--border-color)] p-1 text-[var(--text-primary)]"
+        class="border-border text-foreground ml-1 rounded border p-1"
         onclick={() => (scale = Math.max(0.6, +(scale - 0.2).toFixed(2)))}
       >
         <ZoomOut class="h-3.5 w-3.5" />
@@ -86,14 +82,14 @@
       <button
         type="button"
         aria-label="Zoom in"
-        class="rounded border border-[var(--border-color)] p-1 text-[var(--text-primary)]"
+        class="border-border text-foreground rounded border p-1"
         onclick={() => (scale = Math.min(2.4, +(scale + 0.2).toFixed(2)))}
       >
         <ZoomIn class="h-3.5 w-3.5" />
       </button>
       <button
         type="button"
-        class="ml-1 inline-flex items-center gap-1 rounded bg-[var(--primary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--primary-foreground)]"
+        class="bg-primary text-primary-foreground ml-1 inline-flex items-center gap-1 rounded px-2.5 py-1 text-[11px] font-semibold"
         onclick={() => typeof window !== 'undefined' && window.print()}
       >
         <Printer class="h-3 w-3" />
@@ -102,12 +98,12 @@
     </div>
   </div>
 
-  <div class="relative flex min-h-[280px] items-center justify-center overflow-auto bg-[var(--bg-input)] p-4">
+  <div class="bg-input relative flex min-h-[280px] items-center justify-center overflow-auto p-4">
     {#if loading}
-      <Loader2 class="absolute h-6 w-6 animate-spin text-[var(--primary)]" />
+      <Loader2 class="text-primary absolute h-6 w-6 animate-spin" />
     {/if}
     {#if errorText}
-      <p class="text-xs text-[var(--danger)]">{errorText}</p>
+      <p class="text-danger text-xs">{errorText}</p>
     {:else}
       <canvas bind:this={canvasEl} class="max-w-full rounded shadow-sm"></canvas>
     {/if}

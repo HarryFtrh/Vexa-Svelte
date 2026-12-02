@@ -101,7 +101,7 @@
           <VDatePicker bind:value={sprintRange} mode="range" placeholder="Pick date range" />
         </div>
       </div>
-      <div class="border-t pt-3" style="border-color: var(--border-color)">
+      <div class="border-border border-t pt-3">
         <span class="mb-2 block text-xs font-semibold">Attachments (Upload with Progress)</span>
         <VFileUpload onUpload={handleUpload} />
       </div>
@@ -112,10 +112,7 @@
     <VStepper steps={wizardSteps} current={step} completed={submitted} />
 
     {#if submitted}
-      <div
-        class="space-y-3 rounded-xl p-6 text-center"
-        style="background: var(--success-soft); color: var(--success)"
-      >
+      <div class="bg-success-soft text-success space-y-3 rounded-xl p-6 text-center">
         <p class="text-lg font-bold">Account Onboarding Complete! 🎉</p>
         <p class="text-sm">
           Welcome aboard, {form.firstName}
@@ -160,7 +157,7 @@
           />
         </div>
       {:else}
-        <div class="space-y-3 rounded-xl p-4 text-sm" style="background: var(--bg-subtle)">
+        <div class="bg-subtle space-y-3 rounded-xl p-4 text-sm">
           <p><strong>Username:</strong> {form.username}</p>
           <p><strong>Email:</strong> {form.email}</p>
           <p><strong>Full Name:</strong> {form.firstName} {form.lastName}</p>
@@ -226,17 +223,13 @@
     <ul bind:this={priorityListEl} class="space-y-2">
       {#each priorityItems as item (item.id)}
         <li
-          class="vexa-table-row flex cursor-grab items-center justify-between rounded-lg border px-3.5 py-2.5 text-xs active:cursor-grabbing"
-          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+          class="vexa-table-row border-border bg-subtle flex cursor-grab items-center justify-between rounded-lg border px-3.5 py-2.5 text-xs active:cursor-grabbing"
         >
           <span class="flex items-center gap-2.5 font-medium">
-            <GripVertical size={14} style="color: var(--text-muted)" />
+            <GripVertical class="text-muted" size={14} />
             {item.label}
           </span>
-          <span
-            class="rounded-md border px-2 py-0.5 font-mono text-[10px]"
-            style="border-color: var(--border-color); color: var(--text-muted); background-color: var(--bg-card)"
-          >
+          <span class="border-border text-muted bg-card rounded-md border px-2 py-0.5 font-mono text-[10px]">
             {item.tag}
           </span>
         </li>

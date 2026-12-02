@@ -35,30 +35,24 @@
 </script>
 
 <div
-  class="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)] px-4 py-3"
+  class="border-border bg-card flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border px-4 py-3"
 >
   <div class="flex flex-wrap items-center gap-2">
     {#if docNumber}
-      <span
-        class="mr-1 rounded bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--text-primary)]"
-      >
+      <span class="bg-subtle text-foreground mr-1 rounded px-2 py-0.5 font-mono text-xs font-semibold">
         {docNumber}
       </span>
     {/if}
     {#if lockedPeriod}
       <span
-        class="inline-flex items-center gap-1 rounded bg-[var(--warning-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--warning)]"
+        class="bg-warning-soft text-warning inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-semibold"
       >
         <Lock class="h-3 w-3" />
         Period Locked
       </span>
     {/if}
     {#if voided}
-      <span
-        class="rounded bg-[var(--danger-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--danger)]"
-      >
-        VOID
-      </span>
+      <span class="bg-danger-soft text-danger rounded px-2 py-0.5 text-[11px] font-semibold"> VOID </span>
     {/if}
 
     <ol class="flex flex-wrap items-center gap-1.5">
@@ -68,10 +62,10 @@
           <span
             class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium transition-colors {st ===
             'done'
-              ? 'bg-[var(--success-soft)] text-[var(--success)]'
+              ? 'bg-success-soft text-success'
               : st === 'current' && !voided
-                ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-                : 'bg-[var(--bg-subtle)] text-[var(--text-muted)]'}"
+                ? 'bg-primary text-primary-foreground'
+                : 'bg-subtle text-muted'}"
           >
             {#if st === 'done'}
               <Check class="h-3 w-3" />
@@ -79,7 +73,7 @@
             {step.label}
           </span>
           {#if idx < steps.length - 1}
-            <span class="text-[var(--text-muted)]">/</span>
+            <span class="text-muted">/</span>
           {/if}
         </li>
       {/each}

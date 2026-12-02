@@ -14,17 +14,11 @@
   } = $props();
 </script>
 
-<div
-  class="overflow-hidden rounded-lg border"
-  style="border-color: var(--border-color); background-color: var(--bg-subtle)"
->
+<div class="border-border bg-subtle overflow-hidden rounded-lg border">
   {#if label || copyable}
-    <div
-      class="flex items-center justify-between gap-2 border-b px-3 py-2"
-      style="border-color: var(--border-color); background-color: var(--bg-card)"
-    >
+    <div class="border-border bg-card flex items-center justify-between gap-2 border-b px-3 py-2">
       {#if label}
-        <span class="text-[11px] font-semibold tracking-wider uppercase" style="color: var(--text-muted)">
+        <span class="text-muted text-[11px] font-semibold tracking-wider uppercase">
           {label}
         </span>
       {:else}

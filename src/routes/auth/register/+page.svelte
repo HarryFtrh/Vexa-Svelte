@@ -42,6 +42,6 @@
 
   {#snippet footer()}
     Already have an account?
-    <a href="/auth/login" class="font-semibold" style="color: var(--primary)">Sign in instead</a>
+    <a href="/auth/login" class="text-primary font-semibold">Sign in instead</a>
   {/snippet}
 </VAuthShell>

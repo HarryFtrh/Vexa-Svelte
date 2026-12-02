@@ -20,8 +20,8 @@
     <div
       role="status"
       aria-live="polite"
-      class="vexa-toast-in pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-xs"
-      style="background-color: var(--bg-card); color: var(--text-primary); border-color: var(--border-color); box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.22)"
+      class="vexa-toast-in bg-card text-foreground border-border pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-xs"
+      style="box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.22)"
     >
       <span class="mt-0.5 shrink-0" style="color: {colorOf(item.variant)}">
         {#if item.variant === 'success'}
@@ -40,15 +40,14 @@
       <div class="min-w-0 flex-1">
         <p class="text-[13px] leading-snug font-medium">{item.title}</p>
         {#if item.description}
-          <p class="mt-0.5 text-[12px] leading-relaxed" style="color: var(--text-secondary)">
+          <p class="text-secondary mt-0.5 text-[12px] leading-relaxed">
             {item.description}
           </p>
         {/if}
         {#if item.action}
           <button
             type="button"
-            class="mt-2 inline-flex cursor-pointer rounded-md border px-2 py-0.5 text-[11px] font-medium transition hover:opacity-80"
-            style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+            class="border-border bg-subtle mt-2 inline-flex cursor-pointer rounded-md border px-2 py-0.5 text-[11px] font-medium transition hover:opacity-80"
             onclick={() => {
               item.action?.onClick();
               toastStore.dismiss(item.id);
@@ -62,8 +61,7 @@
       <button
         type="button"
         aria-label="Dismiss"
-        class="-mr-1 shrink-0 cursor-pointer rounded-md p-1 opacity-50 transition hover:opacity-100"
-        style="color: var(--text-secondary)"
+        class="text-secondary -mr-1 shrink-0 cursor-pointer rounded-md p-1 opacity-50 transition hover:opacity-100"
         onclick={() => toastStore.dismiss(item.id)}
       >
         <X size={14} />

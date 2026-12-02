@@ -109,15 +109,15 @@
       subtitle="Interactive ECharts monthly settlement & net margin ($k)"
     >
       {#snippet actions()}
-        <div class="flex items-center gap-3 text-[11px]" style="color: var(--text-muted)">
+        <div class="text-muted flex items-center gap-3 text-[11px]">
           <span class="flex items-center gap-1.5">
-            <span class="h-2 w-2 rounded-sm" style="background: var(--primary)"></span> Net
+            <span class="bg-primary h-2 w-2 rounded-sm"></span> Net
           </span>
           <span class="flex items-center gap-1.5">
-            <span class="h-2 w-2 rounded-sm" style="background: var(--danger)"></span> Refunds
+            <span class="bg-danger h-2 w-2 rounded-sm"></span> Refunds
           </span>
           <span class="flex items-center gap-1.5">
-            <span class="h-2 w-2 rounded-full" style="background: var(--success)"></span> Margin
+            <span class="bg-success h-2 w-2 rounded-full"></span> Margin
           </span>
         </div>
       {/snippet}
@@ -128,7 +128,7 @@
       {#snippet actions()}
         <VBadge variant="neutral">Top {ECOMMERCE_DATA.topProducts.length}</VBadge>
       {/snippet}
-      <div class="divide-y" style="border-color: var(--border-color)">
+      <div class="border-border divide-y">
         {#each ECOMMERCE_DATA.topProducts as p, idx}
           <div class="vexa-table-row -mx-2 flex items-center justify-between gap-3 rounded-md px-2 py-2.5">
             <div class="flex min-w-0 items-center gap-2.5">
@@ -142,12 +142,12 @@
               </span>
               <div class="min-w-0">
                 <p class="truncate text-xs font-semibold">{p.name}</p>
-                <p class="font-mono text-[10px]" style="color: var(--text-muted)">{p.sku} · {p.stock}</p>
+                <p class="text-muted font-mono text-[10px]">{p.sku} · {p.stock}</p>
               </div>
             </div>
             <div class="shrink-0 text-right">
               <p class="font-mono-num text-xs font-semibold">{p.price}</p>
-              <p class="text-[10px]" style="color: var(--text-muted)">{p.sales}</p>
+              <p class="text-muted text-[10px]">{p.sales}</p>
             </div>
           </div>
         {/each}
@@ -162,10 +162,7 @@
     {/snippet}
     <table class="w-full text-left text-xs">
       <thead>
-        <tr
-          class="border-b text-[10px] tracking-wider uppercase"
-          style="border-color: var(--border-color); color: var(--text-muted)"
-        >
+        <tr class="border-border text-muted border-b text-[10px] tracking-wider uppercase">
           <th class="pb-2.5 pl-2">Order</th>
           <th class="pb-2.5">Customer</th>
           <th class="pb-2.5">Item</th>
@@ -174,13 +171,13 @@
           <th class="pr-2 pb-2.5 text-right">Status</th>
         </tr>
       </thead>
-      <tbody class="divide-y" style="border-color: var(--border-color)">
+      <tbody class="border-border divide-y">
         {#each filteredOrders as o}
           <tr class="vexa-table-row">
-            <td class="py-3 pl-2 font-mono font-semibold" style="color: var(--primary)">{o.id}</td>
+            <td class="text-primary py-3 pl-2 font-mono font-semibold">{o.id}</td>
             <td class="py-3 font-medium">{o.customer}</td>
             <td class="py-3">{o.product}</td>
-            <td class="py-3" style="color: var(--text-secondary)">{o.date}</td>
+            <td class="text-secondary py-3">{o.date}</td>
             <td class="font-mono-num py-3 font-semibold">{o.amount}</td>
             <td class="py-3 pr-2 text-right">
               <VBadge

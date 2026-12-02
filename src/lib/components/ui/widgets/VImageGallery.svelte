@@ -86,8 +86,7 @@
     {#each items as item, idx (item.id)}
       <button
         type="button"
-        class="group relative overflow-hidden rounded-xl border text-left transition focus:outline-none"
-        style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+        class="group border-border bg-subtle relative overflow-hidden rounded-xl border text-left transition focus:outline-none"
         onclick={() => openAt(idx)}
       >
         <div class="relative w-full overflow-hidden {aspectClass}">
@@ -95,10 +94,7 @@
             <div class="vexa-skeleton absolute inset-0"></div>
           {/if}
           {#if failedMap[item.id]}
-            <div
-              class="flex h-full w-full flex-col items-center justify-center gap-1.5 text-xs"
-              style="color: var(--text-muted)"
-            >
+            <div class="text-muted flex h-full w-full flex-col items-center justify-center gap-1.5 text-xs">
               <ImageOff size={20} />
               <span>Image unavailable</span>
             </div>

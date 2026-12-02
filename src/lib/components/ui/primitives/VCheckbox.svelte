@@ -45,10 +45,10 @@
   {#if label || description}
     <span class="min-w-0 leading-tight">
       {#if label}
-        <span class="block text-xs font-medium" style="color: var(--text-primary)">{label}</span>
+        <span class="text-foreground block text-xs font-medium">{label}</span>
       {/if}
       {#if description}
-        <span class="mt-0.5 block text-[11px]" style="color: var(--text-muted)">{description}</span>
+        <span class="text-muted mt-0.5 block text-[11px]">{description}</span>
       {/if}
     </span>
   {/if}

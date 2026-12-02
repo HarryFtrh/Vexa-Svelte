@@ -65,17 +65,17 @@
   });
 </script>
 
-<div class="rounded-[var(--radius-md)] border border-[var(--border-color)] bg-[var(--bg-card)] p-3">
+<div class="border-border bg-card rounded-[var(--radius-md)] border p-3">
   {#if searchable}
     <div
-      class="mb-2.5 flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-color)] bg-[var(--bg-input)] px-2.5 py-1.5"
+      class="border-border bg-input mb-2.5 flex items-center gap-2 rounded-[var(--radius-sm)] border px-2.5 py-1.5"
     >
-      <Search class="h-3.5 w-3.5 text-[var(--text-muted)]" />
+      <Search class="text-muted h-3.5 w-3.5" />
       <input
         bind:value={query}
         type="text"
         placeholder={searchPlaceholder}
-        class="w-full bg-transparent text-xs text-[var(--text-primary)] outline-none"
+        class="text-foreground w-full bg-transparent text-xs outline-none"
       />
     </div>
   {/if}
@@ -85,14 +85,14 @@
       <div
         class="flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2 py-1.5 text-xs transition-colors {selectedId ===
         row.node.id
-          ? 'bg-[var(--primary)]/14 font-semibold text-[var(--primary)]'
-          : 'text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'}"
+          ? 'bg-primary/14 text-primary font-semibold'
+          : 'text-foreground hover:bg-subtle'}"
         style:padding-left={`${row.depth * 18 + 8}px`}
       >
         {#if row.hasChildren}
           <button
             type="button"
-            class="flex h-4 w-4 items-center justify-center text-[var(--text-muted)]"
+            class="text-muted flex h-4 w-4 items-center justify-center"
             onclick={(e) => {
               e.stopPropagation();
               toggle(row.node.id);
@@ -109,9 +109,9 @@
         {/if}
 
         {#if row.hasChildren}
-          <Folder class="h-3.5 w-3.5 shrink-0 text-[var(--primary)]" />
+          <Folder class="text-primary h-3.5 w-3.5 shrink-0" />
         {:else}
-          <FileText class="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
+          <FileText class="text-muted h-3.5 w-3.5 shrink-0" />
         {/if}
 
         <button
@@ -126,9 +126,7 @@
             {row.node.label}
           </span>
           {#if row.node.badge}
-            <span
-              class="shrink-0 rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]"
-            >
+            <span class="bg-subtle text-muted shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px]">
               {row.node.badge}
             </span>
           {/if}

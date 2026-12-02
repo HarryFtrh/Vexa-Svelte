@@ -78,10 +78,10 @@
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold">{m.label}</span>
             {#if theme.mode === m.id}
-              <Check size={14} style="color: var(--primary)" />
+              <Check class="text-primary" size={14} />
             {/if}
           </div>
-          <p class="mt-0.5 text-[11px]" style="color: var(--text-muted)">{m.desc}</p>
+          <p class="text-muted mt-0.5 text-[11px]">{m.desc}</p>
         </button>
       {/each}
     </div>
@@ -116,26 +116,25 @@
             </span>
             <div class="min-w-0">
               <p class="truncate text-xs font-semibold">{p.label}</p>
-              <p class="truncate text-[10px]" style="color: var(--text-muted)">{p.tagline}</p>
+              <p class="text-muted truncate text-[10px]">{p.tagline}</p>
             </div>
           </button>
         {/each}
       </div>
 
       <div
-        class="flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4"
-        style="border-color: var(--border-color); background-color: var(--bg-subtle)"
+        class="border-border bg-subtle flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4"
       >
         <div class="flex items-center gap-3">
           <span
-            class="flex h-9 w-9 items-center justify-center rounded-lg"
-            style="background: var(--primary-gradient); color: var(--primary-foreground)"
+            class="text-primary-foreground flex h-9 w-9 items-center justify-center rounded-lg"
+            style="background: var(--primary-gradient)"
           >
             <Palette size={16} />
           </span>
           <div>
             <p class="text-xs font-semibold">Custom Brand Hex</p>
-            <p class="text-[11px]" style="color: var(--text-muted)">
+            <p class="text-muted text-[11px]">
               Pick any company color — soft tints, rings, and gradients adapt automatically.
             </p>
           </div>
@@ -143,8 +142,7 @@
 
         <div class="flex items-center gap-2.5">
           <label
-            class="flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs"
-            style="border-color: var(--border-color); background-color: var(--bg-card)"
+            class="border-border bg-card flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs"
           >
             <input
               type="color"
@@ -181,11 +179,11 @@
           <div class="flex w-full items-center justify-between">
             <span class="text-lg font-bold tracking-tight" style="font-family: {f.family}">Aa</span>
             {#if (theme.font ?? 'public-sans') === f.id}
-              <Check size={14} style="color: var(--primary)" />
+              <Check class="text-primary" size={14} />
             {/if}
           </div>
           <p class="mt-2 text-xs font-semibold">{f.label}</p>
-          <p class="mt-0.5 text-[11px]" style="color: var(--text-muted)">{f.tagline}</p>
+          <p class="text-muted mt-0.5 text-[11px]">{f.tagline}</p>
         </button>
       {/each}
     </div>
@@ -199,9 +197,7 @@
     >
       <div class="space-y-5 text-xs">
         <div>
-          <p class="mb-2 text-[10px] font-semibold tracking-wider uppercase" style="color: var(--text-muted)">
-            Corner Radius
-          </p>
+          <p class="text-muted mb-2 text-[10px] font-semibold tracking-wider uppercase">Corner Radius</p>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {#each radii as r (r.id)}
               <button
@@ -222,12 +218,7 @@
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <p
-              class="mb-2 text-[10px] font-semibold tracking-wider uppercase"
-              style="color: var(--text-muted)"
-            >
-              Surface Style
-            </p>
+            <p class="text-muted mb-2 text-[10px] font-semibold tracking-wider uppercase">Surface Style</p>
             <div class="grid grid-cols-2 gap-1.5">
               {#each ['crisp', 'elevated'] as const as s (s)}
                 <button
@@ -245,12 +236,7 @@
           </div>
 
           <div>
-            <p
-              class="mb-2 text-[10px] font-semibold tracking-wider uppercase"
-              style="color: var(--text-muted)"
-            >
-              Navigation Mode
-            </p>
+            <p class="text-muted mb-2 text-[10px] font-semibold tracking-wider uppercase">Navigation Mode</p>
             <div class="grid grid-cols-2 gap-1.5">
               {#each ['vertical', 'horizontal'] as const as l (l)}
                 <button
@@ -268,12 +254,7 @@
           </div>
 
           <div>
-            <p
-              class="mb-2 text-[10px] font-semibold tracking-wider uppercase"
-              style="color: var(--text-muted)"
-            >
-              Container Width
-            </p>
+            <p class="text-muted mb-2 text-[10px] font-semibold tracking-wider uppercase">Container Width</p>
             <div class="grid grid-cols-2 gap-1.5">
               {#each ['fluid', 'boxed'] as const as w (w)}
                 <button
@@ -291,12 +272,7 @@
           </div>
 
           <div>
-            <p
-              class="mb-2 text-[10px] font-semibold tracking-wider uppercase"
-              style="color: var(--text-muted)"
-            >
-              Text Direction
-            </p>
+            <p class="text-muted mb-2 text-[10px] font-semibold tracking-wider uppercase">Text Direction</p>
             <div class="grid grid-cols-2 gap-1.5">
               {#each ['ltr', 'rtl'] as const as d (d)}
                 <button
@@ -322,12 +298,12 @@
           <VBadge variant="primary" solid>
             <Sparkles size={11} class="mr-1 inline" /> Live Preview
           </VBadge>
-          <span class="font-mono text-[11px]" style="color: var(--text-muted)">
+          <span class="text-muted font-mono text-[11px]">
             {theme.mode} · {theme.customColor || theme.preset}
           </span>
         </div>
         <h3 class="text-base font-bold tracking-tight">Vexa Luxury Surface</h3>
-        <p class="text-xs leading-relaxed" style="color: var(--text-secondary)">
+        <p class="text-secondary text-xs leading-relaxed">
           Buttons, specular borders, glow badges, progress shimmer, and ECharts palettes adapt instantly
           across every view.
         </p>

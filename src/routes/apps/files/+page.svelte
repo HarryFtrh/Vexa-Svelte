@@ -136,9 +136,7 @@
       <VCard title="Quota Usage" padding="md">
         <div class="space-y-2.5">
           <VProgress value={30} label="148.4 / 500 GB" showValue size="sm" />
-          <p class="text-[11px]" style="color: var(--text-muted)">
-            AES-256 server-side encryption enabled on all objects.
-          </p>
+          <p class="text-muted text-[11px]">AES-256 server-side encryption enabled on all objects.</p>
         </div>
       </VCard>
     </div>
@@ -148,7 +146,7 @@
         <div class="w-full max-w-sm">
           <VSearchInput bind:value={query} placeholder="Search files or owners..." />
         </div>
-        <span class="font-mono-num text-xs" style="color: var(--text-muted)">
+        <span class="font-mono-num text-muted text-xs">
           {filtered.length} objects
         </span>
       </div>
@@ -186,13 +184,10 @@
                 </div>
                 <VBadge variant="neutral">{file.folder}</VBadge>
               </div>
-              <p class="mt-3 truncate text-xs font-semibold" style="color: var(--text-primary)">
+              <p class="text-foreground mt-3 truncate text-xs font-semibold">
                 {file.name}
               </p>
-              <div
-                class="mt-1.5 flex items-center justify-between text-[11px]"
-                style="color: var(--text-muted)"
-              >
+              <div class="text-muted mt-1.5 flex items-center justify-between text-[11px]">
                 <span class="font-mono-num">{file.size}</span>
                 <span>{file.updatedAt}</span>
               </div>
@@ -201,7 +196,7 @@
         </div>
       {:else}
         <VCard padding="none">
-          <div class="divide-y" style="border-color: var(--border-color)">
+          <div class="border-border divide-y">
             {#each filtered as file (file.id)}
               <button
                 type="button"
@@ -209,19 +204,19 @@
                 onclick={() => openPreview(file)}
               >
                 <div class="flex min-w-0 items-center gap-3">
-                  <FileText size={15} style="color: var(--primary)" />
+                  <FileText class="text-primary" size={15} />
                   <div class="min-w-0">
                     <p class="truncate font-semibold">{file.name}</p>
-                    <p class="text-[11px]" style="color: var(--text-muted)">
+                    <p class="text-muted text-[11px]">
                       {file.folder} · {file.owner}
                     </p>
                   </div>
                 </div>
                 <div class="flex shrink-0 items-center gap-4">
-                  <span class="font-mono-num text-[11px]" style="color: var(--text-secondary)">
+                  <span class="font-mono-num text-secondary text-[11px]">
                     {file.size}
                   </span>
-                  <span class="hidden text-[11px] sm:inline" style="color: var(--text-muted)">
+                  <span class="text-muted hidden text-[11px] sm:inline">
                     {file.updatedAt}
                   </span>
                 </div>
@@ -241,10 +236,9 @@
     {#if selectedFile}
       <div class="space-y-4">
         <div
-          class="flex h-36 flex-col items-center justify-center rounded-xl border border-dashed"
-          style="border-color: var(--border-strong); background-color: var(--bg-subtle)"
+          class="border-border-strong bg-subtle flex h-36 flex-col items-center justify-center rounded-xl border border-dashed"
         >
-          <FileText size={30} style="color: var(--primary)" />
+          <FileText class="text-primary" size={30} />
           <span class="mt-2 font-mono text-xs font-semibold">
             {selectedFile.kind.toUpperCase()} PREVIEW
           </span>

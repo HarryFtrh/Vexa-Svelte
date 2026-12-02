@@ -151,7 +151,7 @@ Rina Kusuma,rina@jakarta.id,Viewer`);
           <div class="space-y-4">
             <VTextarea bind:value={csvInput} label="CSV Payload" rows={7} />
             <div class="flex items-center justify-between">
-              <span class="flex items-center gap-1.5 font-mono text-xs" style="color: var(--text-muted)">
+              <span class="text-muted flex items-center gap-1.5 font-mono text-xs">
                 <FileSpreadsheet size={14} /> Detected {parsedRaw.headers.length} columns ·
                 {parsedRaw.records.length} rows
               </span>

@@ -162,8 +162,7 @@
                 <div class="flex items-center gap-1">
                   <button
                     type="button"
-                    class="cursor-pointer rounded p-1 hover:opacity-80"
-                    style="color: var(--primary)"
+                    class="text-primary cursor-pointer rounded p-1 hover:opacity-80"
                     title="Move next"
                     onclick={(e) => {
                       e.stopPropagation();
@@ -174,8 +173,7 @@
                   </button>
                   <button
                     type="button"
-                    class="cursor-pointer rounded p-1 hover:opacity-80"
-                    style="color: var(--danger)"
+                    class="text-danger cursor-pointer rounded p-1 hover:opacity-80"
                     title="Delete"
                     onclick={(e) => {
                       e.stopPropagation();
@@ -189,14 +187,13 @@
 
               <p class="text-xs leading-snug font-semibold">{task.title}</p>
               {#if task.description}
-                <p class="line-clamp-2 text-[11px] leading-relaxed" style="color: var(--text-secondary)">
+                <p class="text-secondary line-clamp-2 text-[11px] leading-relaxed">
                   {task.description}
                 </p>
               {/if}
 
               <div
-                class="flex items-center justify-between border-t pt-2 text-[11px]"
-                style="border-color: var(--border-color); color: var(--text-muted)"
+                class="border-border text-muted flex items-center justify-between border-t pt-2 text-[11px]"
               >
                 <div class="flex items-center gap-2.5">
                   <span class="inline-flex items-center gap-1 font-mono text-[10px]">
@@ -215,8 +212,8 @@
                 <div class="flex -space-x-1.5">
                   {#each task.assignees as a}
                     <span
-                      class="flex h-5 w-5 items-center justify-center rounded-full font-mono text-[9px] font-bold text-white ring-2"
-                      style="background-color: var(--primary); --tw-ring-color: var(--bg-card)"
+                      class="bg-primary flex h-5 w-5 items-center justify-center rounded-full font-mono text-[9px] font-bold text-white ring-2"
+                      style="--tw-ring-color: var(--bg-card)"
                     >
                       {a}
                     </span>

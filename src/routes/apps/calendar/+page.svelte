@@ -178,14 +178,9 @@
   </VPageHeader>
 
   <div class="vexa-card grid grid-cols-1 overflow-hidden lg:grid-cols-12">
-    <div
-      class="space-y-6 border-b p-5 lg:col-span-3 lg:border-r lg:border-b-0"
-      style="border-color: var(--border-color)"
-    >
+    <div class="border-border space-y-6 border-b p-5 lg:col-span-3 lg:border-r lg:border-b-0">
       <div>
-        <p class="mb-3 text-[11px] font-semibold tracking-wider uppercase" style="color: var(--text-muted)">
-          Event Calendars
-        </p>
+        <p class="text-muted mb-3 text-[11px] font-semibold tracking-wider uppercase">Event Calendars</p>
         <div class="space-y-2.5">
           {#each categories as cat (cat)}
             <div class="flex items-center justify-between">
@@ -200,21 +195,20 @@
         </div>
       </div>
 
-      <div class="border-t pt-4" style="border-color: var(--border-color)">
-        <p class="mb-2.5 text-[11px] font-semibold tracking-wider uppercase" style="color: var(--text-muted)">
+      <div class="border-border border-t pt-4">
+        <p class="text-muted mb-2.5 text-[11px] font-semibold tracking-wider uppercase">
           Upcoming ({visibleEvents.length})
         </p>
         <div class="space-y-2">
           {#each visibleEvents.slice(0, 6) as ev (ev.id)}
             <button
               type="button"
-              class="vexa-table-row flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border p-2.5 text-left text-xs"
-              style="border-color: var(--border-color); background: var(--bg-subtle)"
+              class="vexa-table-row border-border bg-subtle flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border p-2.5 text-left text-xs"
               onclick={() => openEventDetail(ev)}
             >
               <div class="min-w-0">
                 <p class="truncate font-semibold">{ev.title}</p>
-                <p class="font-mono-num text-[11px]" style="color: var(--text-muted)">
+                <p class="font-mono-num text-muted text-[11px]">
                   {ev.date} · {ev.time}
                 </p>
               </div>
@@ -227,10 +221,7 @@
     </div>
 
     <div class="flex flex-col lg:col-span-9">
-      <div
-        class="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3.5"
-        style="border-color: var(--border-color)"
-      >
+      <div class="border-border flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3.5">
         <div class="flex items-center gap-2">
           <VButton variant="secondary" size="xs" onclick={prevMonth}>
             <ChevronLeft size={14} />
@@ -241,15 +232,14 @@
           <VButton variant="ghost" size="xs" onclick={jumpToday}>Today</VButton>
           <h2 class="ml-2 text-sm font-bold tracking-tight">{monthLabel}</h2>
         </div>
-        <span class="text-[11px]" style="color: var(--text-muted)">Click any cell to schedule</span>
+        <span class="text-muted text-[11px]">Click any cell to schedule</span>
       </div>
 
       {#if viewMode === 'Month'}
         <div class="overflow-x-auto">
           <div class="min-w-[560px]">
             <div
-              class="grid grid-cols-7 border-b text-center text-[11px] font-semibold tracking-wider uppercase"
-              style="border-color: var(--border-color); background: var(--bg-subtle); color: var(--text-muted)"
+              class="border-border bg-subtle text-muted grid grid-cols-7 border-b text-center text-[11px] font-semibold tracking-wider uppercase"
             >
               {#each weekdays as wd (wd)}
                 <div class="py-2">{wd}</div>
@@ -261,7 +251,7 @@
                 <div
                   role="button"
                   tabindex="0"
-                  class="min-h-[92px] cursor-pointer border-r border-b p-1.5 transition hover:bg-[var(--bg-hover)]"
+                  class="hover:bg-hover min-h-[92px] cursor-pointer border-r border-b p-1.5 transition"
                   style="border-color: var(--border-color); opacity: {cell.inMonth ? 1 : 0.45}"
                   onclick={() => openCreateForDate(cell.key)}
                   onkeydown={(e) => e.key === 'Enter' && openCreateForDate(cell.key)}
@@ -297,7 +287,7 @@
           </div>
         </div>
       {:else}
-        <div class="divide-y p-4" style="border-color: var(--border-color)">
+        <div class="border-border divide-y p-4">
           {#if visibleEvents.length === 0}
             <VEmptyState
               title="No scheduled events"
@@ -315,7 +305,7 @@
                   ></span>
                   <div>
                     <p class="text-xs font-semibold">{ev.title}</p>
-                    <p class="font-mono-num text-[11px]" style="color: var(--text-muted)">
+                    <p class="font-mono-num text-muted text-[11px]">
                       {ev.date} · {ev.time}
                       {ev.location ? `· ${ev.location}` : ''}
                     </p>
@@ -379,7 +369,7 @@
           ]}
         />
         {#if selectedEvent.description}
-          <p class="text-xs leading-relaxed" style="color: var(--text-secondary)">
+          <p class="text-secondary text-xs leading-relaxed">
             {selectedEvent.description}
           </p>
         {/if}

@@ -26,8 +26,7 @@
 
 <div
   role="tablist"
-  class="flex flex-wrap items-center gap-1 border-b {variant === 'underline' ? '' : 'pb-2'}"
-  style="border-color: var(--border-color)"
+  class="flex flex-wrap items-center gap-1 border-b {variant === 'underline' ? '' : 'pb-2'} border-border"
 >
   {#each items as item (item.value)}
     {@const active = value === item.value}

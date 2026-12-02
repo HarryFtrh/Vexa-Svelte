@@ -35,7 +35,7 @@
       {/if}
     </div>
     {#if subtitle}
-      <p class="mt-0.5 text-xs" style="color: var(--text-muted)">{subtitle}</p>
+      <p class="text-muted mt-0.5 text-xs">{subtitle}</p>
     {/if}
   </div>
   {#if actions}

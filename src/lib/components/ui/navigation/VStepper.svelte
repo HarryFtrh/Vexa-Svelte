@@ -45,7 +45,7 @@
         <div class="min-w-0">
           <p class="truncate text-xs font-semibold">{s.title}</p>
           {#if s.description}
-            <p class="truncate text-[11px]" style="color: var(--text-muted)">{s.description}</p>
+            <p class="text-muted truncate text-[11px]">{s.description}</p>
           {/if}
         </div>
       </button>
@@ -62,7 +62,7 @@
         <div class="min-w-0">
           <p class="truncate text-xs font-semibold">{s.title}</p>
           {#if s.description}
-            <p class="truncate text-[11px]" style="color: var(--text-muted)">{s.description}</p>
+            <p class="text-muted truncate text-[11px]">{s.description}</p>
           {/if}
         </div>
       </div>

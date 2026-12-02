@@ -51,7 +51,7 @@
       {#if !useFloating && label}
         <label for={id || undefined} class="block text-xs font-semibold">
           {label}
-          {#if required}<span style="color: var(--danger)">*</span>{/if}
+          {#if required}<span class="text-danger">*</span>{/if}
         </label>
       {:else}
         <span></span>
@@ -79,14 +79,13 @@
     {#if useFloating}
       <label for={id || undefined} class="vexa-floating-label">
         {label}
-        {#if required}<span style="color: var(--danger)">*</span>{/if}
+        {#if required}<span class="text-danger">*</span>{/if}
       </label>
     {/if}
     {#if type === 'password'}
       <button
         type="button"
-        class="vexa-table-row vexa-focus-ring absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded p-1"
-        style="color: var(--text-muted)"
+        class="vexa-table-row vexa-focus-ring text-muted absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded p-1"
         title={showPassword ? 'Hide password' : 'Show password'}
         onclick={() => (showPassword = !showPassword)}
       >
@@ -99,8 +98,8 @@
     {/if}
   </div>
   {#if errorMessage}
-    <p class="mt-1 text-[11px] font-medium" style="color: var(--danger)">{errorMessage}</p>
+    <p class="text-danger mt-1 text-[11px] font-medium">{errorMessage}</p>
   {:else if hint}
-    <p class="mt-1 text-[11px]" style="color: var(--text-muted)">{hint}</p>
+    <p class="text-muted mt-1 text-[11px]">{hint}</p>
   {/if}
 </div>

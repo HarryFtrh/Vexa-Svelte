@@ -128,11 +128,11 @@
     onkeydown={(e) => e.key === 'Escape' && (open = false)}
   >
     <div
-      class="vexa-modal-in w-full max-w-xl overflow-hidden rounded-2xl"
-      style="background-color: var(--bg-card); backdrop-filter: blur(24px); border: 1px solid var(--border-strong); box-shadow: var(--shadow-dropdown)"
+      class="vexa-modal-in bg-card shadow-popover w-full max-w-xl overflow-hidden rounded-2xl"
+      style="backdrop-filter: blur(24px); border: 1px solid var(--border-strong)"
     >
-      <div class="flex items-center gap-3 border-b px-4 py-3.5" style="border-color: var(--border-color)">
-        <Search size={18} style="color: var(--primary)" />
+      <div class="border-border flex items-center gap-3 border-b px-4 py-3.5">
+        <Search class="text-primary" size={18} />
         <input
           bind:value={searchQuery}
           type="text"
@@ -141,23 +141,15 @@
           oninput={onSearchInput}
           onkeydown={onKeydown}
         />
-        <button
-          type="button"
-          class="cursor-pointer rounded p-1"
-          style="color: var(--text-muted)"
-          onclick={() => (open = false)}
-        >
+        <button type="button" class="text-muted cursor-pointer rounded p-1" onclick={() => (open = false)}>
           <X size={15} />
         </button>
       </div>
 
       <div class="max-h-80 space-y-1 overflow-y-auto p-1.5">
         {#if quickActions.length > 0}
-          <div class="border-b pb-1.5" style="border-color: var(--border-color)">
-            <p
-              class="px-3 py-1 text-[10px] font-semibold tracking-wider uppercase"
-              style="color: var(--text-muted)"
-            >
+          <div class="border-border border-b pb-1.5">
+            <p class="text-muted px-3 py-1 text-[10px] font-semibold tracking-wider uppercase">
               Quick Actions
             </p>
             {#each quickActions as act, idx (act.id)}
@@ -171,10 +163,7 @@
                 onclick={() => act.run()}
               >
                 <span>{act.title}</span>
-                <span
-                  class="rounded px-1.5 py-0.5 font-mono text-[10px]"
-                  style="background-color: var(--bg-subtle); color: var(--text-muted)"
-                >
+                <span class="bg-subtle text-muted rounded px-1.5 py-0.5 font-mono text-[10px]">
                   {act.badge}
                 </span>
               </button>
@@ -183,11 +172,8 @@
         {/if}
 
         {#if searchHits.length > 0}
-          <div class="border-b pb-1.5" style="border-color: var(--border-color)">
-            <p
-              class="px-3 py-1 text-[10px] font-semibold tracking-wider uppercase"
-              style="color: var(--text-muted)"
-            >
+          <div class="border-border border-b pb-1.5">
+            <p class="text-muted px-3 py-1 text-[10px] font-semibold tracking-wider uppercase">
               Records (Scout Search)
             </p>
             {#each searchHits as hit, idx (`${hit.type}-${hit.id}`)}
@@ -205,9 +191,9 @@
               >
                 <div>
                   <p class="font-medium">{hit.title}</p>
-                  <p class="text-[11px]" style="color: var(--text-muted)">{hit.subtitle}</p>
+                  <p class="text-muted text-[11px]">{hit.subtitle}</p>
                 </div>
-                <span class="font-mono text-[10px] uppercase" style="color: var(--primary)">{hit.type}</span>
+                <span class="text-primary font-mono text-[10px] uppercase">{hit.type}</span>
               </button>
             {/each}
           </div>
@@ -215,12 +201,7 @@
 
         {#if filteredRoutes.length > 0}
           <div>
-            <p
-              class="px-3 py-1 text-[10px] font-semibold tracking-wider uppercase"
-              style="color: var(--text-muted)"
-            >
-              Pages
-            </p>
+            <p class="text-muted px-3 py-1 text-[10px] font-semibold tracking-wider uppercase">Pages</p>
             {#each filteredRoutes as item, idx}
               <button
                 type="button"
@@ -235,22 +216,19 @@
                 }}
               >
                 <span class="font-medium">{item.title}</span>
-                <span class="font-mono text-[10px]" style="color: var(--text-muted)">{item.group}</span>
+                <span class="text-muted font-mono text-[10px]">{item.group}</span>
               </button>
             {/each}
           </div>
         {/if}
 
         {#if paletteTotal === 0}
-          <p class="py-8 text-center text-xs" style="color: var(--text-muted)">
-            No matching commands or pages.
-          </p>
+          <p class="text-muted py-8 text-center text-xs">No matching commands or pages.</p>
         {/if}
       </div>
 
       <div
-        class="flex items-center justify-between border-t px-4 py-2 font-mono text-[10px]"
-        style="border-color: var(--border-color); background-color: var(--bg-subtle); color: var(--text-muted)"
+        class="border-border bg-subtle text-muted flex items-center justify-between border-t px-4 py-2 font-mono text-[10px]"
       >
         <span>↑↓ Navigate · ↵ Select · Esc Close</span>
         <span>⌘K Command Palette</span>

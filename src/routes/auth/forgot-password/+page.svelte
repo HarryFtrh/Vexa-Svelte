@@ -38,11 +38,7 @@
   </form>
 
   {#snippet footer()}
-    <a
-      href="/auth/login"
-      class="inline-flex items-center justify-center gap-1.5 font-medium"
-      style="color: var(--primary)"
-    >
+    <a href="/auth/login" class="text-primary inline-flex items-center justify-center gap-1.5 font-medium">
       <ArrowLeft size={14} /> Back to login
     </a>
   {/snippet}

@@ -38,10 +38,7 @@
 <div class="space-y-2">
   {#each items as item, idx (item.id ?? item.title)}
     {@const expanded = isOpen(idx)}
-    <div
-      class="overflow-hidden rounded-lg border transition-colors"
-      style="border-color: var(--border-color); background-color: var(--bg-card)"
-    >
+    <div class="border-border bg-card overflow-hidden rounded-lg border transition-colors">
       <button
         type="button"
         aria-expanded={expanded}
@@ -51,16 +48,12 @@
         <span>{item.title}</span>
         <ChevronDown
           size={15}
-          class="shrink-0 transition-transform duration-200 {expanded ? 'rotate-180' : ''}"
-          style="color: var(--text-muted)"
+          class="shrink-0 transition-transform duration-200 {expanded ? 'rotate-180' : ''} text-muted"
         />
       </button>
       <div class="vexa-nav-accordion" data-open={expanded ? 'true' : 'false'}>
         <div>
-          <div
-            class="border-t px-3.5 py-2.5 text-xs leading-relaxed"
-            style="border-color: var(--border-color); color: var(--text-secondary)"
-          >
+          <div class="border-border text-secondary border-t px-3.5 py-2.5 text-xs leading-relaxed">
             {item.content}
           </div>
         </div>

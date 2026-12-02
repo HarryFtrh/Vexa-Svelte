@@ -26,20 +26,14 @@
 </script>
 
 <dl
-  class="grid gap-px overflow-hidden rounded-lg border {gridClass}"
-  style="border-color: var(--border-color); background-color: var(--border-color)"
+  class="grid gap-px overflow-hidden rounded-lg border {gridClass} border-border"
+  style="background-color: var(--border-color)"
 >
   {#each items as item (item.label)}
-    <div
-      class="flex items-center justify-between gap-3 px-3.5 py-2.5"
-      style="background-color: var(--bg-card)"
-    >
+    <div class="bg-card flex items-center justify-between gap-3 px-3.5 py-2.5">
       <div class="min-w-0">
-        <dt class="text-[11px] font-medium" style="color: var(--text-muted)">{item.label}</dt>
-        <dd
-          class="mt-0.5 truncate text-xs font-semibold {item.mono ? 'font-mono-num' : ''}"
-          style="color: var(--text-primary)"
-        >
+        <dt class="text-muted text-[11px] font-medium">{item.label}</dt>
+        <dd class="mt-0.5 truncate text-xs font-semibold {item.mono ? 'font-mono-num' : ''} text-foreground">
           {item.value}
         </dd>
       </div>

@@ -278,11 +278,11 @@
         {#snippet cell({ column, value, row })}
           {#if column.key === 'name'}
             <span class="flex items-center gap-2 font-semibold">
-              <KeyRound size={13} style="color: var(--primary)" />
+              <KeyRound class="text-primary" size={13} />
               {value}
             </span>
           {:else if column.key === 'prefix'}
-            <code class="font-mono text-[11px]" style="color: var(--text-secondary)">{value}</code>
+            <code class="text-secondary font-mono text-[11px]">{value}</code>
           {:else if column.key === 'env'}
             <VBadge variant={value === 'Production' ? 'primary' : 'neutral'}>{value}</VBadge>
           {:else if column.key === 'scopes'}
@@ -299,10 +299,10 @@
           {:else if column.key === 'actions'}
             {#if row.status === 'Active'}
               <VButton variant="ghost" size="xs" onclick={() => revokeKey(row)}>
-                <Trash2 size={13} style="color: var(--danger)" /> Revoke
+                <Trash2 class="text-danger" size={13} /> Revoke
               </VButton>
             {:else}
-              <span class="text-[11px]" style="color: var(--text-muted)">Revoked</span>
+              <span class="text-muted text-[11px]">Revoked</span>
             {/if}
           {:else}
             {value}
@@ -327,7 +327,7 @@
                   <VBadge variant="primary">{ev}</VBadge>
                 {/each}
               </div>
-              <p class="font-mono text-[11px]" style="color: var(--text-muted)">
+              <p class="text-muted font-mono text-[11px]">
                 Success rate: {wh.successRate} · Last: {wh.lastDelivery}
               </p>
             </div>
@@ -337,7 +337,7 @@
                 <Send size={12} /> Send Test
               </VButton>
               <VButton variant="ghost" size="xs" onclick={() => removeWebhook(wh)}>
-                <Trash2 size={13} style="color: var(--danger)" />
+                <Trash2 class="text-danger" size={13} />
               </VButton>
             </div>
           </div>
@@ -361,10 +361,7 @@
           title="Save this secret token now"
           description="For security, Vexa will not display this full key again after you close this modal."
         />
-        <div
-          class="flex items-center justify-between gap-2 rounded-lg border p-3"
-          style="border-color: var(--border-color); background-color: var(--bg-subtle)"
-        >
+        <div class="border-border bg-subtle flex items-center justify-between gap-2 rounded-lg border p-3">
           <code class="truncate font-mono text-xs font-semibold">{newlyCreatedSecret}</code>
           <VCopyButton value={newlyCreatedSecret} label="Copy" />
         </div>

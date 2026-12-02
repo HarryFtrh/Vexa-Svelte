@@ -5,7 +5,14 @@ import pluginSvelte from 'eslint-plugin-svelte';
 
 export default [
   {
-    ignores: ['**/node_modules/**', '**/build/**', '**/.svelte-kit/**', '**/*.min.js']
+    ignores: [
+      '**/node_modules/**',
+      '**/build/**',
+      '**/.svelte-kit/**',
+      '**/playwright-report/**',
+      '**/test-results/**',
+      '**/*.min.js'
+    ]
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

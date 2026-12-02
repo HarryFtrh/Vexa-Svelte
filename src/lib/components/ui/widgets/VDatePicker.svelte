@@ -270,19 +270,18 @@
     onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && toggleOpen()}
   >
     <span class="flex items-center gap-2 truncate">
-      <Calendar size={14} strokeWidth={1.75} style="color: var(--text-muted)" />
+      <Calendar class="text-muted" size={14} strokeWidth={1.75} />
       {#if displayText}
         <span class="font-mono font-medium">{displayText}</span>
       {:else}
-        <span style="color: var(--text-muted)">{placeholder}</span>
+        <span class="text-muted">{placeholder}</span>
       {/if}
     </span>
     {#if displayText}
       <button
         type="button"
         aria-label="Clear date"
-        class="cursor-pointer rounded p-0.5 hover:opacity-80"
-        style="color: var(--text-muted)"
+        class="text-muted cursor-pointer rounded p-0.5 hover:opacity-80"
         onclick={clearVal}
       >
         <X size={12} />
@@ -293,14 +292,13 @@
   {#if open}
     <div
       bind:this={panelEl}
-      class="vexa-modal-in fixed z-50 w-72 max-w-[calc(100vw-1rem)] space-y-3 rounded-xl p-3"
-      style="background-color: var(--bg-card); border: 1px solid var(--border-color); box-shadow: var(--shadow-dropdown)"
+      class="vexa-modal-in bg-card shadow-popover fixed z-50 w-72 max-w-[calc(100vw-1rem)] space-y-3 rounded-xl p-3"
+      style="border: 1px solid var(--border-color)"
     >
-      <div class="flex flex-wrap gap-1 border-b pb-2.5" style="border-color: var(--border-color)">
+      <div class="border-border flex flex-wrap gap-1 border-b pb-2.5">
         <button
           type="button"
-          class="vexa-table-row cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
-          style="background: var(--bg-subtle)"
+          class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
           onclick={() => applyPreset(0)}
         >
           {mode === 'year' ? 'This Year' : mode === 'month' ? 'This Month' : 'Today'}
@@ -308,24 +306,21 @@
         {#if mode === 'range'}
           <button
             type="button"
-            class="vexa-table-row cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
-            style="background: var(--bg-subtle)"
+            class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
             onclick={() => applyPreset(6)}
           >
             7D
           </button>
           <button
             type="button"
-            class="vexa-table-row cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
-            style="background: var(--bg-subtle)"
+            class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
             onclick={() => applyPreset(29)}
           >
             30D
           </button>
           <button
             type="button"
-            class="vexa-table-row cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
-            style="background: var(--bg-subtle)"
+            class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
             onclick={() => applyPreset('month')}
           >
             This Month
@@ -337,8 +332,7 @@
         <button
           type="button"
           aria-label="Previous"
-          class="cursor-pointer rounded-md p-1 transition hover:opacity-80"
-          style="background: var(--bg-subtle)"
+          class="bg-subtle cursor-pointer rounded-md p-1 transition hover:opacity-80"
           onclick={prevNav}
         >
           <ChevronLeft size={14} />
@@ -348,8 +342,7 @@
           {#if panel === 'days'}
             <button
               type="button"
-              class="cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition hover:opacity-80"
-              style="background: var(--bg-subtle)"
+              class="bg-subtle cursor-pointer rounded-md px-2 py-1 text-xs font-semibold transition hover:opacity-80"
               onclick={() => (panel = 'months')}
             >
               {monthNames[viewMonth]}
@@ -357,8 +350,7 @@
           {/if}
           <button
             type="button"
-            class="cursor-pointer rounded-md px-2 py-1 font-mono text-xs font-semibold transition hover:opacity-80"
-            style="background: var(--bg-subtle)"
+            class="bg-subtle cursor-pointer rounded-md px-2 py-1 font-mono text-xs font-semibold transition hover:opacity-80"
             onclick={() => (panel = panel === 'years' ? (mode === 'year' ? 'years' : 'months') : 'years')}
           >
             {panel === 'years' ? `${yearDecadeStart}–${yearDecadeStart + 11}` : viewYear}
@@ -368,8 +360,7 @@
         <button
           type="button"
           aria-label="Next"
-          class="cursor-pointer rounded-md p-1 transition hover:opacity-80"
-          style="background: var(--bg-subtle)"
+          class="bg-subtle cursor-pointer rounded-md p-1 transition hover:opacity-80"
           onclick={nextNav}
         >
           <ChevronRight size={14} />
@@ -408,7 +399,7 @@
           {/each}
         </div>
       {:else}
-        <div class="grid grid-cols-7 text-center text-[10px] font-semibold" style="color: var(--text-muted)">
+        <div class="text-muted grid grid-cols-7 text-center text-[10px] font-semibold">
           {#each ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] as w}
             <span>{w}</span>
           {/each}
@@ -423,7 +414,7 @@
             <button
               type="button"
               disabled={!cell.day}
-              class="relative flex h-8 w-full cursor-pointer items-center justify-center font-mono text-xs transition-colors duration-100 hover:bg-[var(--bg-subtle)] disabled:cursor-default {getDayClass(
+              class="hover:bg-subtle relative flex h-8 w-full cursor-pointer items-center justify-center font-mono text-xs transition-colors duration-100 disabled:cursor-default {getDayClass(
                 cell.iso
               )}"
               style={getDayStyle(cell.iso)}
@@ -432,32 +423,27 @@
             >
               {cell.day ?? ''}
               {#if cell.iso === todayIso && !isRangeStart(cell.iso) && !isRangeEnd(cell.iso) && value !== cell.iso}
-                <span class="absolute bottom-1 h-1 w-1 rounded-full" style="background-color: var(--primary)"
-                ></span>
+                <span class="bg-primary absolute bottom-1 h-1 w-1 rounded-full"></span>
               {/if}
             </button>
           {/each}
         </div>
 
         {#if mode === 'range'}
-          <div
-            class="flex items-center justify-between border-t pt-2 text-[11px]"
-            style="border-color: var(--border-color); color: var(--text-muted)"
-          >
+          <div class="border-border text-muted flex items-center justify-between border-t pt-2 text-[11px]">
             {#if !currentRange.start}
               <span>Pick start date</span>
             {:else if !currentRange.end}
               <span>{dayCount > 1 ? `${dayCount} days preview` : 'Pick end date'}</span>
             {:else}
-              <span class="font-mono font-medium" style="color: var(--text-secondary)">
+              <span class="text-secondary font-mono font-medium">
                 {dayCount} day{dayCount > 1 ? 's' : ''} selected
               </span>
             {/if}
             {#if currentRange.start}
               <button
                 type="button"
-                class="cursor-pointer font-medium hover:underline"
-                style="color: var(--primary)"
+                class="text-primary cursor-pointer font-medium hover:underline"
                 onclick={() => clearVal()}
               >
                 Reset

@@ -75,10 +75,7 @@
   class="vexa-page-enter vexa-card grid grid-cols-1 overflow-hidden md:grid-cols-12"
   style="min-height: 540px"
 >
-  <div
-    class="space-y-4 border-b p-4 md:col-span-3 md:border-r md:border-b-0"
-    style="border-color: var(--border-color)"
-  >
+  <div class="border-border space-y-4 border-b p-4 md:col-span-3 md:border-r md:border-b-0">
     <VButton variant="primary" size="md" block onclick={() => (composeOpen = true)}>
       <Plus size={15} /> Compose
     </VButton>
@@ -106,10 +103,7 @@
   <div class="flex flex-col md:col-span-9">
     {#if selected}
       <div class="space-y-5 p-4 sm:p-6">
-        <div
-          class="flex flex-wrap items-center justify-between gap-2 border-b pb-4"
-          style="border-color: var(--border-color)"
-        >
+        <div class="border-border flex flex-wrap items-center justify-between gap-2 border-b pb-4">
           <VButton variant="ghost" size="sm" onclick={() => (selected = null)}>
             <ArrowLeft size={14} /> Back
           </VButton>
@@ -119,21 +113,21 @@
         </div>
         <div>
           <h3 class="text-lg font-semibold tracking-tight">{selected.subject}</h3>
-          <p class="mt-1 text-xs" style="color: var(--text-secondary)">
+          <p class="text-secondary mt-1 text-xs">
             From {selected.from} ({selected.email}) · {selected.time}
           </p>
         </div>
-        <div class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--text-primary)">
+        <div class="text-foreground text-sm leading-relaxed whitespace-pre-line">
           {selected.body}
         </div>
       </div>
     {:else}
-      <div class="border-b p-4" style="border-color: var(--border-color)">
+      <div class="border-border border-b p-4">
         <div class="max-w-md">
           <VSearchInput bind:value={search} placeholder="Search mail..." />
         </div>
       </div>
-      <div class="flex-1 divide-y" style="border-color: var(--border-color)">
+      <div class="border-border flex-1 divide-y">
         {#each filtered as e (e.id)}
           <div
             role="button"
@@ -161,10 +155,10 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <p class="truncate text-sm {e.read ? 'font-medium' : 'font-bold'}">{e.from}</p>
-                <span class="shrink-0 text-xs" style="color: var(--text-muted)">{e.time}</span>
+                <span class="text-muted shrink-0 text-xs">{e.time}</span>
               </div>
               <p class="truncate text-xs font-medium">{e.subject}</p>
-              <p class="truncate text-xs" style="color: var(--text-secondary)">{e.preview}</p>
+              <p class="text-secondary truncate text-xs">{e.preview}</p>
             </div>
           </div>
         {:else}

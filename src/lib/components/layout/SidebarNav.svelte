@@ -39,14 +39,11 @@
     ? '1px solid var(--sidebar-border)'
     : 'none'}; border-left: {theme.direction === 'rtl' ? '1px solid var(--sidebar-border)' : 'none'};"
 >
-  <div
-    class="flex h-14 shrink-0 items-center justify-between border-b px-3.5"
-    style="border-color: var(--sidebar-border)"
-  >
+  <div class="border-sidebar-border flex h-14 shrink-0 items-center justify-between border-b px-3.5">
     <a href="/dashboards/analytics" class="flex items-center gap-2.5 overflow-hidden">
       <div
-        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold"
-        style="background: var(--primary-gradient); color: var(--primary-foreground); box-shadow: var(--shadow-primary)"
+        class="text-primary-foreground shadow-brand flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold"
+        style="background: var(--primary-gradient)"
       >
         <Command size={14} />
       </div>
@@ -54,8 +51,7 @@
         <div class="flex items-center gap-2 truncate">
           <span class="text-sm font-bold tracking-tight">Vexa</span>
           <span
-            class="rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium"
-            style="border-color: var(--sidebar-border); color: var(--sidebar-muted)"
+            class="border-sidebar-border text-sidebar-muted rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium"
           >
             SVELTE
           </span>
@@ -64,8 +60,7 @@
     </a>
     <button
       type="button"
-      class="hidden h-7 w-7 cursor-pointer items-center justify-center rounded-md transition hover:opacity-80 lg:flex"
-      style="color: var(--sidebar-muted)"
+      class="text-sidebar-muted hidden h-7 w-7 cursor-pointer items-center justify-center rounded-md transition hover:opacity-80 lg:flex"
       onclick={() => themeStore.toggleSidebar()}
     >
       {#if theme.sidebarCollapsed}
@@ -83,13 +78,12 @@
       <div class="space-y-0.5">
         {#if group.heading && !theme.sidebarCollapsed}
           <div
-            class="px-2.5 pt-2 pb-1 text-[10px] font-semibold tracking-widest uppercase"
-            style="color: var(--sidebar-muted)"
+            class="text-sidebar-muted px-2.5 pt-2 pb-1 text-[10px] font-semibold tracking-widest uppercase"
           >
             {group.heading}
           </div>
         {:else if group.heading && theme.sidebarCollapsed}
-          <div class="my-2 border-t" style="border-color: var(--sidebar-border)"></div>
+          <div class="border-sidebar-border my-2 border-t"></div>
         {/if}
 
         {#each group.items as item}
@@ -176,8 +170,7 @@
 
   {#if !theme.sidebarCollapsed}
     <div
-      class="flex items-center justify-between border-t px-4 py-2.5 text-[11px]"
-      style="border-color: var(--sidebar-border); color: var(--sidebar-muted)"
+      class="border-sidebar-border text-sidebar-muted flex items-center justify-between border-t px-4 py-2.5 text-[11px]"
     >
       <span>Vexa Workspace</span>
       <span class="font-mono text-[10px]">v2.0</span>

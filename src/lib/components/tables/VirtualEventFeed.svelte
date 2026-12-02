@@ -46,11 +46,7 @@
   title="Virtualized Event Stream (10,000 Rows)"
   subtitle="Powered by @tanstack/svelte-virtual — renders only visible DOM nodes at 60fps"
 >
-  <div
-    bind:this={scrollEl}
-    class="h-[300px] overflow-auto rounded-lg border"
-    style="border-color: var(--border-color); background-color: var(--bg-subtle)"
-  >
+  <div bind:this={scrollEl} class="border-border bg-subtle h-[300px] overflow-auto rounded-lg border">
     <div class="relative w-full" style="height: {$virtualizer.getTotalSize()}px">
       {#each $virtualizer.getVirtualItems() as vRow (vRow.key)}
         {@const item = rows[vRow.index]!}
@@ -59,19 +55,19 @@
           style="height: {vRow.size}px; transform: translateY({vRow.start}px); border-color: var(--border-color)"
         >
           <div class="flex min-w-0 items-center gap-3">
-            <span class="font-mono text-[11px] font-semibold" style="color: var(--primary)">
+            <span class="text-primary font-mono text-[11px] font-semibold">
               {item.code}
             </span>
             <span class="truncate font-mono text-[11px]">{item.action}</span>
-            <span class="hidden truncate text-[11px] sm:inline" style="color: var(--text-muted)">
+            <span class="text-muted hidden truncate text-[11px] sm:inline">
               {item.actor}
             </span>
           </div>
           <div class="flex shrink-0 items-center gap-2.5">
-            <span class="hidden font-mono text-[10px] md:inline" style="color: var(--text-muted)">
+            <span class="text-muted hidden font-mono text-[10px] md:inline">
               {item.region}
             </span>
-            <span class="font-mono-num text-[11px]" style="color: var(--text-secondary)">
+            <span class="font-mono-num text-secondary text-[11px]">
               {item.latencyMs}ms
             </span>
             <VBadge variant={item.status === 'OK' ? 'success' : 'warning'}>

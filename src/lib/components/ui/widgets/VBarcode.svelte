@@ -45,9 +45,6 @@
   });
 </script>
 
-<div
-  class="inline-flex items-center justify-center rounded-lg border bg-white px-2 py-1.5"
-  style="border-color: var(--border-color)"
->
+<div class="border-border inline-flex items-center justify-center rounded-lg border bg-white px-2 py-1.5">
   <svg bind:this={svgEl} class="max-w-full"></svg>
 </div>

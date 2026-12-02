@@ -147,23 +147,15 @@
 <div class="vexa-page-enter space-y-6">
   <div class="vexa-card overflow-hidden">
     <div
-      class="h-28 w-full border-b"
-      style="
-        border-color: var(--border-color);
-        background-color: var(--bg-subtle);
-        background-image:
+      class="border-border bg-subtle h-28 w-full border-b"
+      style="background-image:
           radial-gradient(ellipse 70% 100% at 15% 0%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 70%),
-          radial-gradient(circle, color-mix(in srgb, var(--border-strong) 45%, transparent) 1px, transparent 1px);
-        background-size: 100% 100%, 20px 20px;
-      "
+          radial-gradient(circle, color-mix(in srgb, var(--border-strong) 45%, transparent) 1px, transparent 1px); background-size: 100% 100%, 20px 20px"
     ></div>
     <div class="px-6 pb-6">
       <div class="-mt-9 flex flex-wrap items-end justify-between gap-4">
         <div class="flex items-end gap-4">
-          <div
-            class="rounded-2xl border-4 shadow-md"
-            style="border-color: var(--bg-card); background-color: var(--bg-card)"
-          >
+          <div class="bg-card rounded-2xl border-4 shadow-md" style="border-color: var(--bg-card)">
             <VAvatar initials="HA" size="lg" shape="rounded" />
           </div>
           <div class="pb-0.5">
@@ -172,10 +164,7 @@
               <VBadge variant="success">Active</VBadge>
               <VBadge variant="primary">Admin</VBadge>
             </div>
-            <div
-              class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"
-              style="color: var(--text-muted)"
-            >
+            <div class="text-muted mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
               <span class="inline-flex items-center gap-1"><Briefcase size={13} /> Lead Architect</span>
               <span class="inline-flex items-center gap-1"><MapPin size={13} /> Jakarta, Indonesia</span>
               <span class="inline-flex items-center gap-1"><Calendar size={13} /> Joined Jan 2025</span>
@@ -247,9 +236,9 @@
                 <h3 class="text-sm font-semibold tracking-tight">{t.name}</h3>
                 <VBadge variant={t.variant}>{t.role}</VBadge>
               </div>
-              <p class="text-xs leading-relaxed" style="color: var(--text-secondary)">{t.desc}</p>
+              <p class="text-secondary text-xs leading-relaxed">{t.desc}</p>
               <VProgress value={t.sprintPct} label="Sprint Progress" showValue size="sm" />
-              <p class="font-mono-num text-[11px]" style="color: var(--text-muted)">
+              <p class="font-mono-num text-muted text-[11px]">
                 {t.members} engineers assigned
               </p>
             </div>
@@ -261,14 +250,13 @@
         title="Active Devices & Sessions"
         subtitle="Manage browser and CLI sessions signed in to your account"
       >
-        <div class="divide-y rounded-lg border" style="border-color: var(--border-color)">
+        <div class="border-border divide-y rounded-lg border">
           {#each sessions as s (s.id)}
             {@const DeviceIcon = s.icon}
             <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
               <div class="flex items-center gap-3">
                 <div
-                  class="flex h-9 w-9 items-center justify-center rounded-lg border"
-                  style="border-color: var(--border-color); background: var(--bg-subtle); color: var(--primary)"
+                  class="border-border bg-subtle text-primary flex h-9 w-9 items-center justify-center rounded-lg border"
                 >
                   <DeviceIcon size={16} />
                 </div>
@@ -279,7 +267,7 @@
                       <VBadge variant="success">Current</VBadge>
                     {/if}
                   </div>
-                  <p class="mt-0.5 font-mono text-[11px]" style="color: var(--text-muted)">
+                  <p class="text-muted mt-0.5 font-mono text-[11px]">
                     {s.location} · {s.lastActive}
                   </p>
                 </div>

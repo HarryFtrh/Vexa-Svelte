@@ -49,7 +49,7 @@
           {@render icon()}
         </span>
       {/if}
-      <span class="truncate text-xs font-medium" style="color: var(--text-secondary)">{label}</span>
+      <span class="text-secondary truncate text-xs font-medium">{label}</span>
     </div>
     {#if delta}
       <VBadge variant={trend === 'down' ? 'danger' : 'success'}>
@@ -66,6 +66,6 @@
   </div>
   <p class="font-mono-num mt-3.5 text-2xl font-bold tracking-tight">{value}</p>
   {#if subtitle}
-    <p class="mt-1 text-[11px]" style="color: var(--text-muted)">{subtitle}</p>
+    <p class="text-muted mt-1 text-[11px]">{subtitle}</p>
   {/if}
 </div>

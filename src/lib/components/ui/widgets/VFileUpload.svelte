@@ -208,13 +208,13 @@
   >
     <input bind:this={inputEl} type="file" class="hidden" {accept} {multiple} onchange={onInputChange} />
     <div
-      class="mb-2 flex h-10 w-10 items-center justify-center rounded-lg"
-      style="background: var(--bg-card); color: var(--primary); border: 1px solid var(--border-color)"
+      class="bg-card text-primary mb-2 flex h-10 w-10 items-center justify-center rounded-lg"
+      style="border: 1px solid var(--border-color)"
     >
       <UploadCloud size={18} />
     </div>
     <p class="text-xs font-semibold">Click to upload or drag and drop</p>
-    <p class="mt-0.5 text-[11px]" style="color: var(--text-muted)">
+    <p class="text-muted mt-0.5 text-[11px]">
       Any file up to {maxSizeMb} MB · Supports direct S3 / R2 Presigned URL uploads
     </p>
   </div>
@@ -222,22 +222,17 @@
   {#if entries.length > 0}
     <div class="space-y-2">
       {#each entries as item (item.id)}
-        <div
-          class="space-y-2 rounded-lg border p-3 text-xs"
-          style="border-color: var(--border-color); background-color: var(--bg-card)"
-        >
+        <div class="border-border bg-card space-y-2 rounded-lg border p-3 text-xs">
           <div class="flex items-center gap-3">
             {#if item.preview}
               <img
                 src={item.preview}
                 alt={item.name}
-                class="h-9 w-9 shrink-0 rounded-md border object-cover"
-                style="border-color: var(--border-color)"
+                class="border-border h-9 w-9 shrink-0 rounded-md border object-cover"
               />
             {:else}
               <div
-                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md"
-                style="background: var(--bg-subtle); color: var(--text-secondary)"
+                class="bg-subtle text-secondary flex h-9 w-9 shrink-0 items-center justify-center rounded-md"
               >
                 <FileText size={16} />
               </div>
@@ -246,7 +241,7 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <p class="truncate font-semibold">{item.name}</p>
-                <span class="shrink-0 font-mono text-[11px]" style="color: var(--text-muted)">
+                <span class="text-muted shrink-0 font-mono text-[11px]">
                   {#if item.status === 'uploading'}
                     {item.progress}%
                   {:else if item.status === 'done'}
@@ -266,19 +261,18 @@
 
             <div class="flex shrink-0 items-center gap-1">
               {#if item.status === 'uploading'}
-                <Loader2 size={14} class="animate-spin" style="color: var(--primary)" />
+                <Loader2 size={14} class="text-primary animate-spin" />
               {:else if item.status === 'done'}
-                <CheckCircle2 size={15} style="color: var(--success)" />
+                <CheckCircle2 class="text-success" size={15} />
               {:else}
-                <AlertCircle size={15} style="color: var(--danger)" />
+                <AlertCircle class="text-danger" size={15} />
               {/if}
 
               {#if item.status === 'error'}
                 <button
                   type="button"
                   aria-label="Retry upload"
-                  class="rounded p-1 hover:opacity-80"
-                  style="color: var(--primary)"
+                  class="text-primary rounded p-1 hover:opacity-80"
                   onclick={() => startUpload(item.id)}
                 >
                   <RotateCcw size={13} />
@@ -287,8 +281,7 @@
               <button
                 type="button"
                 aria-label="Remove file"
-                class="rounded p-1 hover:opacity-80"
-                style="color: var(--text-muted)"
+                class="text-muted rounded p-1 hover:opacity-80"
                 onclick={() => removeEntry(item.id)}
               >
                 <X size={13} />
@@ -296,7 +289,7 @@
             </div>
           </div>
 
-          <div class="h-1.5 w-full overflow-hidden rounded-full" style="background-color: var(--bg-subtle)">
+          <div class="bg-subtle h-1.5 w-full overflow-hidden rounded-full">
             <div
               class="h-full rounded-full transition-all duration-150"
               style="width: {item.progress}%; background-color: {item.status === 'done'

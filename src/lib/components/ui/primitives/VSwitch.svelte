@@ -39,6 +39,6 @@
     ></span>
   </span>
   {#if label}
-    <span class="text-xs font-medium" style="color: var(--text-primary)">{label}</span>
+    <span class="text-foreground text-xs font-medium">{label}</span>
   {/if}
 </button>
