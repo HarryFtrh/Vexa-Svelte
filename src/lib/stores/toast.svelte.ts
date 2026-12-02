@@ -17,8 +17,18 @@ export interface ToastOptions {
 
 class ToastStore {
   items = $state<ToastItem[]>([]);
+  private timers = new Map<string, ReturnType<typeof setTimeout>>();
+
+  private clearTimer = (id: string) => {
+    const timer = this.timers.get(id);
+    if (timer) {
+      clearTimeout(timer);
+      this.timers.delete(id);
+    }
+  };
 
   dismiss = (id: string) => {
+    this.clearTimer(id);
     this.items = this.items.filter((t) => t.id !== id);
   };
 
@@ -29,12 +39,26 @@ class ToastStore {
       ...this.items,
       { id, title, description: opts.description, variant, duration, action: opts.action }
     ];
-    this.items = next.length > 5 ? next.slice(next.length - 5) : next;
-    if (duration > 0) setTimeout(() => this.dismiss(id), duration);
+    if (next.length > 5) {
+      for (const evicted of next.slice(0, next.length - 5)) {
+        this.clearTimer(evicted.id);
+      }
+      this.items = next.slice(next.length - 5);
+    } else {
+      this.items = next;
+    }
+    if (duration > 0) {
+      this.timers.set(
+        id,
+        setTimeout(() => this.dismiss(id), duration)
+      );
+    }
     return id;
   };
 
   clear = () => {
+    this.timers.forEach((timer) => clearTimeout(timer));
+    this.timers.clear();
     this.items = [];
   };
 }

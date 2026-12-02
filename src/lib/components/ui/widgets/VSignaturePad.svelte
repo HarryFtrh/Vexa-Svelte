@@ -93,6 +93,7 @@
   onDestroy(() => {
     ro?.disconnect();
     mo?.disconnect();
+    pad?.removeEventListener('endStroke', syncOutput);
     pad?.off();
     pad = null;
   });

@@ -27,6 +27,7 @@
 >
   {#if variant === 'sidebar'}
     <button
+      type="button"
       class="flex w-full cursor-pointer items-center rounded-lg border transition hover:opacity-90 {collapsed
         ? 'h-9 justify-center px-0'
         : 'justify-between gap-2 px-2.5 py-2 text-left'}"
@@ -66,6 +67,7 @@
     </button>
   {:else}
     <button
+      type="button"
       class="flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs font-medium transition hover:opacity-85"
       style="border-color: var(--border-color); background-color: var(--bg-card)"
       title="Switch Organization & Branch (X-Tenant-Id / X-Location-Id)"
@@ -107,6 +109,7 @@
         <p class="px-2 text-[10px] font-semibold uppercase" style="color: var(--text-muted)">Organization</p>
         {#each tenantStore.tenants as t}
           <button
+            type="button"
             class="flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition"
             style={tenant.tenantId === t.id
               ? 'background-color: var(--primary-soft); color: var(--primary); font-weight: 600;'
@@ -124,6 +127,7 @@
         </p>
         {#each currentTenantObj.branches as b}
           <button
+            type="button"
             class="flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition"
             style={tenant.locationId === b.id
               ? 'background-color: var(--bg-subtle); color: var(--text-primary); font-weight: 600;'

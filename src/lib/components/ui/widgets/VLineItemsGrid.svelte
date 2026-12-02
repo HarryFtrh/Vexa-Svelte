@@ -1,5 +1,5 @@
 <script module lang="ts">
-  export interface ErpLineItem {
+  export interface LineItem {
     id: string;
     sku: string;
     description: string;
@@ -8,6 +8,9 @@
     unitPrice: string;
     discountPct: string;
   }
+
+  /** @deprecated Prefer `LineItem` */
+  export type ErpLineItem = LineItem;
 </script>
 
 <script lang="ts">
