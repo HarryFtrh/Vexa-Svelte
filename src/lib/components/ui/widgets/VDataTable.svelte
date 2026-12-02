@@ -62,12 +62,16 @@
     selectedKeys = $bindable<string[]>([]),
     clickableRows = false,
     pageSize = 0,
+    serverSide = false,
+    totalRows = 0,
+    storageKey = '',
     title = '',
     subtitle = '',
     skeletonRows = 5,
     emptyTitle = 'No records found',
     emptyDescription = 'Try adjusting your search or filter criteria.',
     onrowclick,
+    onquerychange,
     cell,
     toolbar,
     bulkActions,
@@ -87,12 +91,22 @@
     selectedKeys?: string[];
     clickableRows?: boolean;
     pageSize?: number;
+    serverSide?: boolean;
+    totalRows?: number;
+    storageKey?: string;
     title?: string;
     subtitle?: string;
     skeletonRows?: number;
     emptyTitle?: string;
     emptyDescription?: string;
     onrowclick?: (row: T) => void;
+    onquerychange?: (payload: {
+      page: number;
+      pageSize: number;
+      sortBy: string;
+      sortDir: 'asc' | 'desc';
+      query: string;
+    }) => void;
     cell?: Snippet<[{ row: T; column: VDataColumn; value: unknown }]>;
     toolbar?: Snippet;
     bulkActions?: Snippet<[{ selectedKeys: string[]; clear: () => void }]>;
@@ -118,6 +132,37 @@
   let density = $derived<DensityMode>(compact ? 'compact' : 'comfortable');
   let page = $state(1);
 
+  let hydratedStorage = false;
+  $effect(() => {
+    if (!storageKey || typeof localStorage === 'undefined') return;
+    if (!hydratedStorage) {
+      hydratedStorage = true;
+      try {
+        const raw = localStorage.getItem(`vexa:table:${storageKey}`);
+        if (raw) columnVisibility = JSON.parse(raw) as ColumnVisibilityState;
+      } catch {
+        /* ignore */
+      }
+      return;
+    }
+    try {
+      localStorage.setItem(`vexa:table:${storageKey}`, JSON.stringify(columnVisibility));
+    } catch {
+      /* ignore quota errors */
+    }
+  });
+
+  $effect(() => {
+    if (!serverSide) return;
+    onquerychange?.({
+      page,
+      pageSize: pageSize || 25,
+      sortBy: sorting[0]?.id ?? '',
+      sortDir: sorting[0]?.desc ? 'desc' : 'asc',
+      query
+    });
+  });
+
   let columnDefs = $derived<ColumnDef<typeof features, T>[]>(
     columns.map((col) => ({
       id: col.key,
@@ -142,6 +187,18 @@
       return columnDefs;
     },
     getRowId: (row, idx) => String(row[rowKey] ?? idx),
+    get manualPagination() {
+      return serverSide;
+    },
+    get manualSorting() {
+      return serverSide;
+    },
+    get manualFiltering() {
+      return serverSide;
+    },
+    get rowCount() {
+      return serverSide ? totalRows : undefined;
+    },
     get state() {
       return {
         sorting,
