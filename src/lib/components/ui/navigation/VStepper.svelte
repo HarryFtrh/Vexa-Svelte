@@ -22,8 +22,8 @@
 </script>
 
 <div
-  class="grid grid-cols-1 gap-4 border-b pb-5 sm:grid-cols-2 md:grid-cols-[repeat(var(--stepper-cols),minmax(0,1fr))]"
-  style="border-color: var(--border-color); --stepper-cols: {Math.max(1, steps.length)}"
+  class="border-border grid grid-cols-1 gap-4 border-b pb-5 sm:grid-cols-2 md:grid-cols-[repeat(var(--stepper-cols),minmax(0,1fr))]"
+  style="--stepper-cols: {Math.max(1, steps.length)}"
 >
   {#each steps as s, idx (s.title)}
     {@const active = current >= idx + 1 || completed}
@@ -35,10 +35,9 @@
         onclick={() => onselect?.(idx + 1)}
       >
         <div
-          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-colors"
-          style={active
-            ? 'background-color: var(--primary); color: var(--primary-foreground);'
-            : 'background-color: var(--bg-subtle); color: var(--text-secondary);'}
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-colors {active
+            ? 'bg-primary text-primary-foreground'
+            : 'bg-subtle text-secondary'}"
         >
           {#if done}<Check size={16} />{:else}<span class="font-mono-num">{idx + 1}</span>{/if}
         </div>
@@ -52,10 +51,9 @@
     {:else}
       <div class="flex items-center gap-3 text-left">
         <div
-          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-colors"
-          style={active
-            ? 'background-color: var(--primary); color: var(--primary-foreground);'
-            : 'background-color: var(--bg-subtle); color: var(--text-secondary);'}
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-colors {active
+            ? 'bg-primary text-primary-foreground'
+            : 'bg-subtle text-secondary'}"
         >
           {#if done}<Check size={16} />{:else}<span class="font-mono-num">{idx + 1}</span>{/if}
         </div>

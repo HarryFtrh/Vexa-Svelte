@@ -13,18 +13,33 @@
     children: Snippet;
   } = $props();
 
-  let style = $derived(
+  const SOLID_CLASSES: Record<string, string> = {
+    primary: 'bg-primary text-primary-foreground',
+    success: 'bg-success text-primary-foreground',
+    warning: 'bg-warning text-primary-foreground',
+    danger: 'bg-danger text-primary-foreground',
+    info: 'bg-info text-primary-foreground'
+  };
+
+  const SOFT_CLASSES: Record<string, string> = {
+    primary: 'border border-primary/24 bg-primary-soft text-primary',
+    success: 'border border-success/24 bg-success-soft text-success',
+    warning: 'border border-warning/24 bg-warning-soft text-warning',
+    danger: 'border border-danger/24 bg-danger-soft text-danger',
+    info: 'border border-info/24 bg-info-soft text-info'
+  };
+
+  let variantClass = $derived(
     variant === 'neutral'
-      ? 'background-color: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border-color);'
+      ? 'border border-border bg-subtle text-secondary'
       : solid
-        ? `background-color: var(--${variant}); color: var(--primary-foreground);`
-        : `background-color: var(--${variant}-soft); color: var(--${variant}); border: 1px solid color-mix(in srgb, var(--${variant}) 24%, transparent);`
+        ? (SOLID_CLASSES[variant] ?? SOLID_CLASSES.primary)
+        : (SOFT_CLASSES[variant] ?? SOFT_CLASSES.primary)
   );
 </script>
 
 <span
-  class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap"
-  {style}
+  class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap {variantClass}"
 >
   {#if dot}
     <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-85"></span>

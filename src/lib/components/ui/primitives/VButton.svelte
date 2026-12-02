@@ -38,20 +38,10 @@
     variant === 'primary'
       ? 'vexa-btn-primary'
       : variant === 'secondary'
-        ? 'vexa-table-row border'
+        ? 'vexa-table-row border border-border bg-card text-foreground shadow-subtle'
         : variant === 'danger'
-          ? 'border hover:opacity-85'
-          : 'vexa-table-row'
-  );
-
-  let variantStyle = $derived(
-    variant === 'secondary'
-      ? 'border-color: var(--border-color); background-color: var(--bg-card); color: var(--text-primary); box-shadow: var(--shadow-xs);'
-      : variant === 'danger'
-        ? 'border-color: color-mix(in srgb, var(--danger) 28%, transparent); background-color: var(--danger-soft); color: var(--danger);'
-        : variant === 'ghost'
-          ? 'color: var(--text-secondary);'
-          : ''
+          ? 'border border-danger/28 bg-danger-soft text-danger hover:opacity-85'
+          : 'vexa-table-row text-secondary'
   );
 </script>
 
@@ -61,7 +51,6 @@
   class="vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center rounded-md font-semibold disabled:cursor-not-allowed disabled:opacity-50 {sizeClass} {variantClass} {block
     ? 'w-full'
     : ''} {className}"
-  style={variantStyle}
   {onclick}
 >
   {#if loading}

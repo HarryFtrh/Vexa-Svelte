@@ -38,10 +38,13 @@
   class="vexa-btn-press vexa-focus-ring vexa-table-row inline-flex cursor-pointer items-center gap-1.5 rounded-md font-semibold {size ===
   'xs'
     ? 'px-2 py-1 text-[11px]'
-    : 'px-3 py-1.5 text-xs'} {variant === 'secondary' ? 'border' : ''}"
-  style={variant === 'secondary'
-    ? `border-color: ${copied ? 'color-mix(in srgb, var(--success) 45%, var(--border-color))' : 'var(--border-color)'}; background-color: var(--bg-card); color: ${copied ? 'var(--success)' : 'var(--text-primary)'}; box-shadow: var(--shadow-xs);`
-    : `color: ${copied ? 'var(--success)' : 'var(--text-secondary)'};`}
+    : 'px-3 py-1.5 text-xs'} {variant === 'secondary'
+    ? copied
+      ? 'bg-card shadow-subtle border-success/45 text-success border'
+      : 'border-border bg-card text-foreground shadow-subtle border'
+    : copied
+      ? 'text-success'
+      : 'text-secondary'}"
   title={copied ? copiedLabel : label || 'Copy to clipboard'}
   onclick={copy}
 >
