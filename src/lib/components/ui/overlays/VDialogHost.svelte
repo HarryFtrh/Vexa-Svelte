@@ -158,10 +158,7 @@
         {/if}
 
         {#if dialogStore.error}
-          <div
-            class="bg-danger-soft text-danger mt-3.5 rounded-lg border px-3 py-2 text-xs"
-            style="border-color: color-mix(in srgb, var(--danger) 30%, transparent)"
-          >
+          <div class="bg-danger-soft text-danger border-danger/30 mt-3.5 rounded-lg border px-3 py-2 text-xs">
             {dialogStore.error}
           </div>
         {/if}

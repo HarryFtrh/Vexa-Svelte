@@ -30,8 +30,7 @@
       type="button"
       class="flex w-full cursor-pointer items-center rounded-lg border transition hover:opacity-90 {collapsed
         ? 'h-9 justify-center px-0'
-        : 'justify-between gap-2 px-2.5 py-2 text-left'} border-sidebar-border"
-      style="background-color: var(--sidebar-hover)"
+        : 'justify-between gap-2 px-2.5 py-2 text-left'} border-sidebar-border bg-sidebar-hover"
       title="{tenant.tenantName} / {tenant.locationName} (X-Tenant-Id / X-Location-Id)"
       onclick={() => (open = !open)}
     >
@@ -85,8 +84,7 @@
           ? theme.direction === 'rtl'
             ? 'top-2 right-full mr-2'
             : 'top-2 left-full ml-2'
-          : 'top-full left-2.5 mt-1.5'} bg-card shadow-popover text-foreground"
-      style="border: 1px solid var(--border-color)"
+          : 'top-full left-2.5 mt-1.5'} bg-card shadow-popover text-foreground border-border border"
     >
       <div class="border-border flex items-center justify-between border-b px-2 py-1">
         <span class="text-muted text-[10px] font-semibold tracking-wider uppercase">

@@ -123,10 +123,7 @@
       {/snippet}
       <div class="space-y-3.5">
         {#each CRM_DATA.deals as deal}
-          <div
-            class="hover:border-border-strong border-border rounded-lg border p-3 transition"
-            style="background-color: color-mix(in srgb, var(--bg-subtle) 45%, transparent)"
-          >
+          <div class="hover:border-border-strong border-border bg-subtle/45 rounded-lg border p-3 transition">
             <div class="flex items-center justify-between text-xs">
               <div class="min-w-0">
                 <p class="truncate font-semibold">{deal.account}</p>

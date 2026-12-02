@@ -140,7 +140,7 @@
                 step="5"
                 value={flag.rolloutPct}
                 disabled={!flag.enabled}
-                class="w-full cursor-pointer accent-[var(--primary)] disabled:opacity-40"
+                class="accent-primary w-full cursor-pointer disabled:opacity-40"
                 onchange={(e) => updateRollout(flag, (e.currentTarget as HTMLInputElement).value)}
               />
             </div>

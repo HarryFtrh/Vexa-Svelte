@@ -71,10 +71,7 @@
   ];
 </script>
 
-<div
-  class="vexa-page-enter vexa-card grid grid-cols-1 overflow-hidden md:grid-cols-12"
-  style="min-height: 540px"
->
+<div class="vexa-page-enter vexa-card grid min-h-[540px] grid-cols-1 overflow-hidden md:grid-cols-12">
   <div class="border-border space-y-4 border-b p-4 md:col-span-3 md:border-r md:border-b-0">
     <VButton variant="primary" size="md" block onclick={() => (composeOpen = true)}>
       <Plus size={15} /> Compose

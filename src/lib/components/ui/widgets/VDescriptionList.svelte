@@ -25,10 +25,7 @@
   );
 </script>
 
-<dl
-  class="grid gap-px overflow-hidden rounded-lg border {gridClass} border-border"
-  style="background-color: var(--border-color)"
->
+<dl class="grid gap-px overflow-hidden rounded-lg border {gridClass} border-border bg-border">
   {#each items as item (item.label)}
     <div class="bg-card flex items-center justify-between gap-3 px-3.5 py-2.5">
       <div class="min-w-0">

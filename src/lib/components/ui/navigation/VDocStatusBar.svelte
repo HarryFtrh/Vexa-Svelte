@@ -35,7 +35,7 @@
 </script>
 
 <div
-  class="border-border bg-card flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border px-4 py-3"
+  class="border-border bg-card rounded-panel flex flex-wrap items-center justify-between gap-3 border px-4 py-3"
 >
   <div class="flex flex-wrap items-center gap-2">
     {#if docNumber}

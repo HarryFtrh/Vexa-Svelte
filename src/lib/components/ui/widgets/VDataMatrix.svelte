@@ -48,7 +48,7 @@
 </script>
 
 <div
-  class="border-border inline-flex max-w-full flex-col items-center gap-2 rounded-[var(--radius-md)] border bg-[var(--white)] p-3 text-[var(--zinc-900)]"
+  class="border-border rounded-panel inline-flex max-w-full flex-col items-center gap-2 border bg-[var(--white)] p-3 text-[var(--zinc-900)]"
 >
   <canvas bind:this={canvasEl} class="max-w-full" aria-label={label || value}></canvas>
   {#if label}

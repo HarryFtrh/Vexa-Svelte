@@ -14,7 +14,7 @@
   let segments = $derived(computeJsonAuditDiff(before, after));
 </script>
 
-<div class="border-border bg-card overflow-hidden rounded-[var(--radius-md)] border">
+<div class="border-border bg-card rounded-panel overflow-hidden border">
   <div class="border-border flex items-center justify-between border-b px-3.5 py-2">
     <span class="text-foreground text-xs font-semibold">{title}</span>
     <div class="flex items-center gap-3 text-[11px]">

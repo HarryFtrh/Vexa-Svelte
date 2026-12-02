@@ -80,7 +80,7 @@
 </script>
 
 <div
-  class="border-border bg-card overflow-hidden rounded-[var(--radius-md)] border"
+  class="border-border bg-card rounded-panel overflow-hidden border"
   role="grid"
   tabindex="-1"
   aria-label="Editable line items grid"
@@ -104,7 +104,7 @@
           {/if}
         </tr>
       </thead>
-      <tbody class="divide-y divide-[var(--border-color)]">
+      <tbody class="divide-border divide-y">
         {#each items as row, idx (row.id)}
           <tr class="hover:bg-subtle/30">
             <td class="px-2 py-1.5">
@@ -187,7 +187,7 @@
     {#if !readonly}
       <button
         type="button"
-        class="border-border bg-card text-foreground hover:border-primary hover:text-primary inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 py-1.5 text-xs font-medium"
+        class="border-border bg-card text-foreground hover:border-primary hover:text-primary rounded-control inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium"
         onclick={addRow}
       >
         <Plus class="h-3.5 w-3.5" />

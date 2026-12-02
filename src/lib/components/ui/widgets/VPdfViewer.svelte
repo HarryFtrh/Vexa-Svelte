@@ -46,7 +46,7 @@
   });
 </script>
 
-<div class="border-border bg-card overflow-hidden rounded-[var(--radius-md)] border">
+<div class="border-border bg-card rounded-panel overflow-hidden border">
   <div class="no-print border-border flex flex-wrap items-center justify-between gap-2 border-b px-3.5 py-2">
     <span class="text-foreground text-xs font-semibold">{title}</span>
     <div class="flex flex-wrap items-center gap-1.5 text-xs">

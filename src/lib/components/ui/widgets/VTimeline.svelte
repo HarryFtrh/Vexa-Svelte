@@ -28,7 +28,7 @@
           style="background-color: {dotColor(item.tone)}; --tw-ring-color: var(--bg-card)"
         ></span>
         {#if idx < items.length - 1}
-          <span class="mt-1 w-px flex-1" style="background-color: var(--border-color)"></span>
+          <span class="bg-border mt-1 w-px flex-1"></span>
         {/if}
       </div>
       <div class="min-w-0 flex-1 pb-1">
