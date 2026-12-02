@@ -3,6 +3,7 @@ export { default as VConfirmDialog } from './VConfirmDialog.svelte';
 export { default as VDialogHost } from './VDialogHost.svelte';
 export { default as VDrawer } from './VDrawer.svelte';
 export { default as VDropdown } from './VDropdown.svelte';
+export { default as VErrorBoundary } from './VErrorBoundary.svelte';
 export { default as VModal } from './VModal.svelte';
 export { default as VNetworkBanner } from './VNetworkBanner.svelte';
 export { default as VPopover } from './VPopover.svelte';

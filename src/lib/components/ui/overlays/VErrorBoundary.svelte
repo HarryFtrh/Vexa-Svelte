@@ -1,0 +1,37 @@
+<script lang="ts">
+  import type { Snippet } from 'svelte';
+  import { AlertTriangle, RotateCcw } from '@lucide/svelte';
+
+  let {
+    fallbackTitle = 'This section encountered an error',
+    children
+  }: {
+    fallbackTitle?: string;
+    children: Snippet;
+  } = $props();
+</script>
+
+<svelte:boundary>
+  {@render children()}
+  {#snippet failed(error, reset)}
+    <div
+      class="flex flex-col items-start gap-2 rounded-[var(--radius-md)] border border-rose-500/30 bg-rose-500/5 p-4"
+    >
+      <div class="flex items-center gap-2 text-sm font-semibold text-rose-500">
+        <AlertTriangle class="h-4 w-4" />
+        <span>{fallbackTitle}</span>
+      </div>
+      <p class="font-mono text-xs text-[var(--muted-foreground)]">
+        {error instanceof Error ? error.message : String(error)}
+      </p>
+      <button
+        type="button"
+        class="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-medium text-[var(--foreground)] hover:border-[var(--primary)]"
+        onclick={reset}
+      >
+        <RotateCcw class="h-3.5 w-3.5" />
+        Reload Section
+      </button>
+    </div>
+  {/snippet}
+</svelte:boundary>
