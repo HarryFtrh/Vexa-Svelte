@@ -100,12 +100,11 @@
     aria-controls="vexa-multiselect-list"
     aria-haspopup="listbox"
     tabindex={disabled ? -1 : 0}
-    class="vexa-focus-ring flex min-h-[36px] w-full cursor-pointer items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition"
-    style="background-color: var(--bg-card); border-color: {error
-      ? 'var(--danger)'
+    class="vexa-focus-ring bg-card text-foreground flex min-h-[36px] w-full cursor-pointer items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition {error
+      ? 'border-danger'
       : open
-        ? 'var(--primary)'
-        : 'var(--border-color)'}; color: var(--text-primary); opacity: {disabled ? 0.5 : 1}"
+        ? 'border-primary'
+        : 'border-border'} {disabled ? 'opacity-50' : 'opacity-100'}"
     onclick={() => {
       if (!disabled) open = !open;
     }}
@@ -200,10 +199,11 @@
               {/if}
             </div>
             <span
-              class="flex h-4 w-4 shrink-0 items-center justify-center rounded border transition"
-              style={value.includes(opt.value)
-                ? 'background-color: var(--primary); border-color: var(--primary); color: var(--primary-foreground)'
-                : 'border-color: var(--border-strong)'}
+              class="flex h-4 w-4 shrink-0 items-center justify-center rounded border transition {value.includes(
+                opt.value
+              )
+                ? 'bg-primary border-primary text-primary-foreground'
+                : 'border-border-strong'}"
             >
               {#if value.includes(opt.value)}
                 <Check size={11} strokeWidth={2.5} />

@@ -59,9 +59,7 @@
       data-error={errorText ? 'true' : undefined}
       class="vexa-input w-full resize-y px-3 text-xs leading-relaxed disabled:cursor-not-allowed disabled:opacity-55 {useFloating
         ? 'py-2.5'
-        : 'py-2'}"
-      style={errorText ? 'border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft);' : undefined}
-    ></textarea>
+        : 'py-2'} {errorText ? 'border-danger ring-danger-soft ring-3' : ''}"></textarea>
     {#if useFloating}
       <label for={id} class="vexa-floating-label vexa-floating-label--textarea">
         {label}

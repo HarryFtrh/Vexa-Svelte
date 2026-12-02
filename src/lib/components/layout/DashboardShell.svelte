@@ -254,10 +254,9 @@
             {#each allRoutes.slice(0, 12) as r}
               <a
                 href={r.to}
-                class="shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition"
-                style={isRouteActive(r.to)
-                  ? 'background-color: var(--primary-soft); color: var(--primary); font-weight: 600;'
-                  : 'color: var(--text-secondary);'}
+                class="shrink-0 rounded-md px-2.5 py-1 text-xs transition {isRouteActive(r.to)
+                  ? 'bg-primary-soft text-primary font-semibold'
+                  : 'text-secondary font-medium'}"
               >
                 {r.title}
               </a>

@@ -65,8 +65,8 @@
   {#if open}
     <div
       bind:this={panelEl}
-      class="vexa-dropdown-in fixed z-50 overflow-hidden rounded-xl border"
-      style="width: {width}; background-color: var(--bg-card); border-color: var(--border-color); box-shadow: var(--shadow-dropdown)"
+      class="vexa-dropdown-in bg-card border-border shadow-popover fixed z-50 overflow-hidden rounded-xl border"
+      style="width: {width}"
     >
       {#if title}
         <div

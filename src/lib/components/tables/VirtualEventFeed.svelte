@@ -51,8 +51,8 @@
       {#each $virtualizer.getVirtualItems() as vRow (vRow.key)}
         {@const item = rows[vRow.index]!}
         <div
-          class="vexa-table-row absolute top-0 left-0 flex w-full items-center justify-between border-b px-3.5 text-xs"
-          style="height: {vRow.size}px; transform: translateY({vRow.start}px); border-color: var(--border-color)"
+          class="vexa-table-row border-border absolute top-0 left-0 flex w-full items-center justify-between border-b px-3.5 text-xs"
+          style="height: {vRow.size}px; transform: translateY({vRow.start}px)"
         >
           <div class="flex min-w-0 items-center gap-3">
             <span class="text-primary font-mono text-[11px] font-semibold">

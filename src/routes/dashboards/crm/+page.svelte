@@ -13,6 +13,13 @@
   let txFilter = $state<TxFilter>('All');
   const tabs: TabKey[] = ['Pipeline', 'Closed', 'Expansion', 'Churn'];
   const kpiIcons = [Wallet, TrendingUp, Target, Activity];
+  const timelineDotClass: Record<string, string> = {
+    primary: 'bg-primary',
+    success: 'bg-success',
+    warning: 'bg-warning',
+    danger: 'bg-danger',
+    info: 'bg-info'
+  };
 
   let filteredTx = $derived(
     txFilter === 'All' ? CRM_DATA.transactions : CRM_DATA.transactions.filter((tx) => tx.status === txFilter)
@@ -190,8 +197,9 @@
         {#each CRM_DATA.timeline as item}
           <li class="relative pl-5">
             <span
-              class="absolute top-1.5 -left-[5px] h-2.5 w-2.5 rounded-full ring-4"
-              style="background-color: var(--{item.color}); --tw-ring-color: var(--bg-card)"
+              class="ring-card absolute top-1.5 -left-[5px] h-2.5 w-2.5 rounded-full ring-4 {timelineDotClass[
+                item.color
+              ] ?? 'bg-primary'}"
             ></span>
             <div class="flex items-center justify-between gap-2 text-xs">
               <p class="font-semibold">{item.title}</p>

@@ -11,6 +11,14 @@
   let profileOpen = $state(false);
   let notifications = $state<NotificationItem[]>(INITIAL_NOTIFICATIONS.map((n) => ({ ...n })));
 
+  const toneSoftClass: Record<NotificationItem['color'], string> = {
+    primary: 'bg-primary-soft text-primary',
+    success: 'bg-success-soft text-success',
+    warning: 'bg-warning-soft text-warning',
+    danger: 'bg-danger-soft text-danger',
+    info: 'bg-info-soft text-info'
+  };
+
   let unreadCount = $derived(notifications.filter((n) => !n.read).length);
 
   const markAllRead = () => {
@@ -88,13 +96,15 @@
         {#each notifications as n (n.id)}
           <button
             type="button"
-            class="flex w-full cursor-pointer items-start gap-3 px-4 py-3 text-left text-xs"
-            style="background-color: {n.read ? 'transparent' : 'var(--bg-subtle)'}"
+            class="flex w-full cursor-pointer items-start gap-3 px-4 py-3 text-left text-xs {n.read
+              ? 'bg-transparent'
+              : 'bg-subtle'}"
             onclick={() => (n.read = true)}
           >
             <div
-              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-bold"
-              style="background-color: var(--{n.color}-soft); color: var(--{n.color})"
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-bold {toneSoftClass[
+                n.color
+              ] ?? toneSoftClass.primary}"
             >
               {n.initials}
             </div>

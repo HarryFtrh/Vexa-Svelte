@@ -81,10 +81,10 @@
         {@const FolderIcon = f.icon}
         <button
           type="button"
-          class="vexa-btn-press flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 font-medium"
-          style={folder === f.id
-            ? 'background-color: var(--primary-soft); color: var(--primary);'
-            : 'color: var(--text-secondary);'}
+          class="vexa-btn-press flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 font-medium {folder ===
+          f.id
+            ? 'bg-primary-soft text-primary'
+            : 'text-secondary'}"
           onclick={() => {
             folder = f.id;
             selected = null;
@@ -129,8 +129,9 @@
           <div
             role="button"
             tabindex="0"
-            class="vexa-table-row flex cursor-pointer items-center gap-3 px-4 py-3.5"
-            style="background-color: {e.read ? 'transparent' : 'var(--bg-subtle)'}"
+            class="vexa-table-row flex cursor-pointer items-center gap-3 px-4 py-3.5 {e.read
+              ? 'bg-transparent'
+              : 'bg-subtle'}"
             onclick={() => openEmail(e)}
             onkeydown={(ev) => ev.key === 'Enter' && openEmail(e)}
           >

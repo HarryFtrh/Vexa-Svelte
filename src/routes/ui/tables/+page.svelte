@@ -62,12 +62,12 @@
     return User;
   };
 
-  const roleAccent = (role: UserRecord['role']) => {
-    if (role === 'Admin') return 'var(--primary)';
-    if (role === 'Editor') return 'var(--info)';
-    if (role === 'Author') return 'var(--warning)';
-    if (role === 'Maintainer') return 'var(--success)';
-    return 'var(--text-muted)';
+  const roleAccentClass = (role: UserRecord['role']) => {
+    if (role === 'Admin') return 'text-primary';
+    if (role === 'Editor') return 'text-info';
+    if (role === 'Author') return 'text-warning';
+    if (role === 'Maintainer') return 'text-success';
+    return 'text-muted';
   };
 
   let activeCount = $derived(users.filter((u) => u.status === 'Active').length);
@@ -250,10 +250,9 @@
       </select>
       <button
         type="button"
-        class="vexa-btn-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium"
-        style={striped
-          ? 'border-color: var(--primary); background-color: var(--primary-soft); color: var(--primary);'
-          : 'border-color: var(--border-color); background-color: var(--bg-card); color: var(--text-secondary);'}
+        class="vexa-btn-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium {striped
+          ? 'border-primary bg-primary-soft text-primary'
+          : 'border-border bg-card text-secondary'}"
         onclick={() => (striped = !striped)}
       >
         <Layers size={12} /> Zebra
@@ -291,7 +290,7 @@
         <span
           class="border-border bg-subtle inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] font-medium"
         >
-          <RoleIcon size={12} style="color: {roleAccent(row.role)}" />
+          <RoleIcon size={12} class={roleAccentClass(row.role)} />
           {row.role}
         </span>
       {:else if column.key === 'plan'}
@@ -338,10 +337,10 @@
           <button
             type="button"
             title="Copy email"
-            class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border"
-            style={copiedId === row.id
-              ? 'border-color: var(--success); background-color: var(--success-soft); color: var(--success);'
-              : 'border-color: var(--border-color); background-color: var(--bg-card); color: var(--text-secondary);'}
+            class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border {copiedId ===
+            row.id
+              ? 'border-success bg-success-soft text-success'
+              : 'border-border bg-card text-secondary'}"
             onclick={() => copyEmail(row)}
           >
             {#if copiedId === row.id}

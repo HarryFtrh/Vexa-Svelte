@@ -190,10 +190,9 @@
   <div
     role="button"
     tabindex="0"
-    class="flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-4 py-7 text-center transition"
-    style={dragging
-      ? 'border-color: var(--primary); background-color: var(--primary-soft);'
-      : 'border-color: var(--border-strong); background-color: var(--bg-subtle);'}
+    class="flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-4 py-7 text-center transition {dragging
+      ? 'border-primary bg-primary-soft'
+      : 'border-border-strong bg-subtle'}"
     onclick={() => inputEl?.click()}
     onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && inputEl?.click()}
     ondragover={(e) => {
@@ -250,10 +249,7 @@
                   {/if}
                 </span>
               </div>
-              <p
-                class="text-[11px]"
-                style="color: {item.status === 'error' ? 'var(--danger)' : 'var(--text-muted)'}"
-              >
+              <p class="text-[11px] {item.status === 'error' ? 'text-danger' : 'text-muted'}">
                 {item.error ?? formatBytes(item.size)}
               </p>
             </div>
@@ -290,12 +286,12 @@
 
           <div class="bg-subtle h-1.5 w-full overflow-hidden rounded-full">
             <div
-              class="h-full rounded-full transition-all duration-150"
-              style="width: {item.progress}%; background-color: {item.status === 'done'
-                ? 'var(--success)'
+              class="h-full rounded-full transition-all duration-150 {item.status === 'done'
+                ? 'bg-success'
                 : item.status === 'error'
-                  ? 'var(--danger)'
-                  : 'var(--primary)'}"
+                  ? 'bg-danger'
+                  : 'bg-primary'}"
+              style="width: {item.progress}%"
             ></div>
           </div>
         </div>

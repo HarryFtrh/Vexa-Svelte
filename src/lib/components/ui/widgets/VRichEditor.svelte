@@ -129,20 +129,20 @@
       <div class="border-border bg-card inline-flex rounded-md border p-0.5 text-[11px]">
         <button
           type="button"
-          class="flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 font-medium transition"
-          style={mode === 'write'
-            ? 'background-color: var(--primary-soft); color: var(--primary)'
-            : 'color: var(--text-muted)'}
+          class="flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 font-medium transition {mode ===
+          'write'
+            ? 'bg-primary-soft text-primary'
+            : 'text-muted'}"
           onclick={() => (mode = 'write')}
         >
           <PenLine size={11} /> Write
         </button>
         <button
           type="button"
-          class="flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 font-medium transition"
-          style={mode === 'preview'
-            ? 'background-color: var(--primary-soft); color: var(--primary)'
-            : 'color: var(--text-muted)'}
+          class="flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 font-medium transition {mode ===
+          'preview'
+            ? 'bg-primary-soft text-primary'
+            : 'text-muted'}"
           onclick={() => (mode = 'preview')}
         >
           <Eye size={11} /> Preview

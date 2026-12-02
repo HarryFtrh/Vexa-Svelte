@@ -239,10 +239,9 @@
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span
-              class="flex h-7 w-7 items-center justify-center rounded-md"
-              style={kIdx === 0
-                ? 'background-color: var(--primary); color: var(--primary-foreground);'
-                : 'background-color: var(--primary-soft); color: var(--primary);'}
+              class="flex h-7 w-7 items-center justify-center rounded-md {kIdx === 0
+                ? 'bg-primary text-primary-foreground'
+                : 'bg-primary-soft text-primary'}"
             >
               <KpiIcon size={14} />
             </span>
@@ -337,8 +336,9 @@
             <div class="text-right">
               <p class="font-mono-num text-xs font-semibold">{r.volume}</p>
               <span
-                class="inline-flex items-center font-mono text-[10px]"
-                style="color: {r.positive ? 'var(--success)' : 'var(--danger)'}"
+                class="inline-flex items-center font-mono text-[10px] {r.positive
+                  ? 'text-success'
+                  : 'text-danger'}"
               >
                 {#if r.positive}
                   <ArrowUpRight size={11} />

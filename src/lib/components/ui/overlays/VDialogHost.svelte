@@ -23,18 +23,18 @@
   let iconMeta = $derived.by(() => {
     const tone = active?.tone ?? 'primary';
     if (tone === 'success') {
-      return { icon: CheckCircle2, bg: 'var(--success-soft)', color: 'var(--success)' };
+      return { icon: CheckCircle2, barClass: 'bg-success', badgeClass: 'bg-success-soft text-success' };
     }
     if (tone === 'danger') {
-      return { icon: ShieldAlert, bg: 'var(--danger-soft)', color: 'var(--danger)' };
+      return { icon: ShieldAlert, barClass: 'bg-danger', badgeClass: 'bg-danger-soft text-danger' };
     }
     if (tone === 'warning') {
-      return { icon: AlertTriangle, bg: 'var(--warning-soft)', color: 'var(--warning)' };
+      return { icon: AlertTriangle, barClass: 'bg-warning', badgeClass: 'bg-warning-soft text-warning' };
     }
     if (tone === 'info') {
-      return { icon: Info, bg: 'var(--info-soft)', color: 'var(--info)' };
+      return { icon: Info, barClass: 'bg-info', badgeClass: 'bg-info-soft text-info' };
     }
-    return { icon: HelpCircle, bg: 'var(--primary-soft)', color: 'var(--primary)' };
+    return { icon: HelpCircle, barClass: 'bg-primary', badgeClass: 'bg-primary-soft text-primary' };
   });
 
   const handleSubmit = () => {
@@ -71,14 +71,11 @@
     <div
       class="vexa-modal-in bg-card border-border shadow-popover w-full max-w-md overflow-hidden rounded-xl border"
     >
-      <div class="h-[2px] w-full" style="background-color: {iconMeta.color}"></div>
+      <div class="h-[2px] w-full {iconMeta.barClass}"></div>
 
       <div class="p-5">
         <div class="flex items-start gap-3.5">
-          <div
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
-            style="background-color: {iconMeta.bg}; color: {iconMeta.color}"
-          >
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg {iconMeta.badgeClass}">
             <IconComp size={20} strokeWidth={1.9} />
           </div>
 

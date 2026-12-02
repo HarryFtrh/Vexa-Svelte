@@ -28,8 +28,8 @@
   class="inline-flex shrink-0 items-center justify-center font-mono font-bold text-white shadow-xs {sizeClass} {shape ===
   'circle'
     ? 'rounded-full'
-    : 'rounded-md'} {ring ? 'ring-2' : ''}"
-  style="background-color: {color}; {ring ? '--tw-ring-color: var(--bg-card);' : ''}"
+    : 'rounded-md'} {ring ? 'ring-card ring-2' : ''}"
+  style="background-color: {color}"
 >
   {initials}
 </span>

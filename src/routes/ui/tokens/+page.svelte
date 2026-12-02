@@ -52,10 +52,10 @@
       {#each THEME_PRESETS as p (p.id)}
         <button
           type="button"
-          class="flex cursor-pointer items-center gap-2.5 rounded-xl border p-3 text-left transition hover:-translate-y-0.5"
-          style={!theme.customColor && theme.preset === p.id
-            ? 'border-color: var(--primary); background-color: var(--primary-soft)'
-            : 'border-color: var(--border-color); background-color: var(--bg-card)'}
+          class="flex cursor-pointer items-center gap-2.5 rounded-xl border p-3 text-left transition hover:-translate-y-0.5 {!theme.customColor &&
+          theme.preset === p.id
+            ? 'border-primary bg-primary-soft'
+            : 'border-border bg-card'}"
           onclick={() => {
             themeStore.set('customColor', '');
             themeStore.set('preset', p.id);
@@ -81,8 +81,8 @@
         <div class="border-border bg-subtle flex items-center justify-between gap-2 rounded-lg border p-2.5">
           <div class="flex min-w-0 items-center gap-2.5">
             <span
-              class="h-8 w-8 shrink-0 rounded-md border"
-              style="background-color: {s.cssVar}; border-color: var(--border-strong)"
+              class="border-border-strong h-8 w-8 shrink-0 rounded-md border"
+              style="background-color: {s.cssVar}"
             ></span>
             <div class="min-w-0">
               <p class="truncate text-xs font-semibold">{s.name}</p>
@@ -105,9 +105,7 @@
       {#each primitiveSwatches as p (p.name)}
         <div class="border-border bg-card flex items-center justify-between gap-2 rounded-lg border p-2">
           <div class="flex min-w-0 items-center gap-2">
-            <span
-              class="h-7 w-7 shrink-0 rounded border"
-              style="background-color: {p.hex}; border-color: var(--border-color)"
+            <span class="border-border h-7 w-7 shrink-0 rounded border" style="background-color: {p.hex}"
             ></span>
             <div class="min-w-0">
               <p class="truncate text-[11px] font-semibold">{p.name}</p>
@@ -149,8 +147,8 @@
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {#each radii as r (r.label)}
             <div
-              class="flex h-16 items-center justify-center border text-center font-mono text-[11px]"
-              style="border-radius: {r.css}; border-color: var(--border-strong); background-color: var(--bg-subtle)"
+              class="border-border-strong bg-subtle flex h-16 items-center justify-center border text-center font-mono text-[11px]"
+              style="border-radius: {r.css}"
             >
               {r.label}
             </div>
@@ -159,8 +157,8 @@
         <div class="grid grid-cols-2 gap-3">
           {#each shadows as sh (sh.label)}
             <div
-              class="flex h-14 items-center justify-center rounded-lg border font-mono text-[11px]"
-              style="box-shadow: {sh.css}; border-color: var(--border-color); background-color: var(--bg-card)"
+              class="border-border bg-card flex h-14 items-center justify-center rounded-lg border font-mono text-[11px]"
+              style="box-shadow: {sh.css}"
             >
               {sh.label}
             </div>

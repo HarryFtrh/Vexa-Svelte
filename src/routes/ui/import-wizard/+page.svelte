@@ -189,10 +189,7 @@ Rina Kusuma,rina@jakarta.id,Viewer`);
                 {#if column.key === 'status'}
                   <VBadge variant={value === 'Valid' ? 'success' : 'danger'}>{value}</VBadge>
                 {:else if column.key === 'issue'}
-                  <span
-                    class="text-xs"
-                    style="color: {value === '—' ? 'var(--text-muted)' : 'var(--danger)'}"
-                  >
+                  <span class="text-xs {value === '—' ? 'text-muted' : 'text-danger'}">
                     {value}
                   </span>
                 {:else}

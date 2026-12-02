@@ -115,10 +115,10 @@
           {#each folders as folder (folder)}
             <button
               type="button"
-              class="flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-xs font-medium transition"
-              style={activeFolder === folder
-                ? 'background-color: var(--primary-soft); color: var(--primary)'
-                : 'color: var(--text-secondary)'}
+              class="flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-xs font-medium transition {activeFolder ===
+              folder
+                ? 'bg-primary-soft text-primary'
+                : 'text-secondary'}"
               onclick={() => (activeFolder = folder)}
             >
               <span class="flex items-center gap-2">
@@ -161,16 +161,11 @@
             >
               <div class="flex items-start justify-between gap-2">
                 <div
-                  class="flex h-10 w-10 items-center justify-center rounded-lg"
-                  style="background-color: {file.kind === 'image'
-                    ? 'var(--primary-soft)'
+                  class="flex h-10 w-10 items-center justify-center rounded-lg {file.kind === 'image'
+                    ? 'bg-primary-soft text-primary'
                     : file.kind === 'csv'
-                      ? 'var(--success-soft)'
-                      : 'var(--warning-soft)'}; color: {file.kind === 'image'
-                    ? 'var(--primary)'
-                    : file.kind === 'csv'
-                      ? 'var(--success)'
-                      : 'var(--warning)'}"
+                      ? 'bg-success-soft text-success'
+                      : 'bg-warning-soft text-warning'}"
                 >
                   {#if file.kind === 'image'}
                     <ImageIcon size={18} />

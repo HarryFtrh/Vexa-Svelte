@@ -73,8 +73,9 @@
       data-error={errorMessage ? 'true' : undefined}
       class="vexa-input w-full px-3 text-xs disabled:cursor-not-allowed disabled:opacity-50 {useFloating
         ? 'py-2.5'
-        : 'py-2'} {type === 'password' ? 'pr-9' : ''}"
-      style={errorMessage ? 'border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft);' : ''}
+        : 'py-2'} {type === 'password' ? 'pr-9' : ''} {errorMessage
+        ? 'border-danger ring-danger-soft ring-3'
+        : ''}"
     />
     {#if useFloating}
       <label for={id || undefined} class="vexa-floating-label">

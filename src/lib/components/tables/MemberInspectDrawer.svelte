@@ -23,12 +23,12 @@
     return User;
   };
 
-  const roleAccent = (role: UserRecord['role']) => {
-    if (role === 'Admin') return 'var(--primary)';
-    if (role === 'Editor') return 'var(--info)';
-    if (role === 'Author') return 'var(--warning)';
-    if (role === 'Maintainer') return 'var(--success)';
-    return 'var(--text-muted)';
+  const roleAccentClass = (role: UserRecord['role']) => {
+    if (role === 'Admin') return 'text-primary';
+    if (role === 'Editor') return 'text-info';
+    if (role === 'Author') return 'text-warning';
+    if (role === 'Maintainer') return 'text-success';
+    return 'text-muted';
   };
 
   const statusOptions: UserRecord['status'][] = ['Active', 'Pending', 'Inactive'];
@@ -66,7 +66,7 @@
         <div class="border-border bg-card rounded-xl border p-3">
           <p class="text-muted text-[10.5px] uppercase">Role</p>
           <p class="mt-1 flex items-center gap-1.5 font-semibold">
-            <RoleIcon size={13} style="color: {roleAccent(user.role)}" />
+            <RoleIcon size={13} class={roleAccentClass(user.role)} />
             {user.role}
           </p>
         </div>
@@ -101,10 +101,10 @@
           {#each statusOptions as st (st)}
             <button
               type="button"
-              class="vexa-btn-press cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-medium transition"
-              style={user.status === st
-                ? 'border-color: var(--primary); background-color: var(--primary-soft); color: var(--primary);'
-                : 'border-color: var(--border-color); background-color: var(--bg-card); color: var(--text-secondary);'}
+              class="vexa-btn-press cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-medium transition {user.status ===
+              st
+                ? 'border-primary bg-primary-soft text-primary'
+                : 'border-border bg-card text-secondary'}"
               onclick={() => onSetStatus(st)}
             >
               {st}

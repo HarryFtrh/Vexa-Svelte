@@ -21,10 +21,7 @@
   );
 </script>
 
-<div
-  class="relative {variant === 'sidebar' ? 'shrink-0 border-b px-2.5 py-2.5' : ''}"
-  style={variant === 'sidebar' ? 'border-color: var(--sidebar-border);' : ''}
->
+<div class="relative {variant === 'sidebar' ? 'border-sidebar-border shrink-0 border-b px-2.5 py-2.5' : ''}">
   {#if variant === 'sidebar'}
     <button
       type="button"
@@ -99,10 +96,10 @@
         {#each tenantStore.tenants as t}
           <button
             type="button"
-            class="flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition"
-            style={tenant.tenantId === t.id
-              ? 'background-color: var(--primary-soft); color: var(--primary); font-weight: 600;'
-              : ''}
+            class="flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition {tenant.tenantId ===
+            t.id
+              ? 'bg-primary-soft text-primary font-semibold'
+              : ''}"
             onclick={() => tenantStore.selectTenant(t.id)}
           >
             <span class="truncate">{t.name}</span>
@@ -115,10 +112,10 @@
         {#each currentTenantObj.branches as b}
           <button
             type="button"
-            class="flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition"
-            style={tenant.locationId === b.id
-              ? 'background-color: var(--bg-subtle); color: var(--text-primary); font-weight: 600;'
-              : 'color: var(--text-secondary);'}
+            class="flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition {tenant.locationId ===
+            b.id
+              ? 'bg-subtle text-foreground font-semibold'
+              : 'text-secondary'}"
             onclick={() => {
               tenantStore.selectBranch(b.id);
               open = false;

@@ -275,12 +275,9 @@
       <div class="space-y-3">
         {#each cards as card (card.id)}
           <div
-            class="flex items-center justify-between gap-3 rounded-lg border p-3.5 transition"
-            style="border-color: {card.isDefault
-              ? 'var(--primary)'
-              : 'var(--border-color)'}; background-color: {card.isDefault
-              ? 'var(--primary-soft)'
-              : 'var(--bg-subtle)'}"
+            class="flex items-center justify-between gap-3 rounded-lg border p-3.5 transition {card.isDefault
+              ? 'border-primary bg-primary-soft'
+              : 'border-border bg-subtle'}"
           >
             <div class="flex min-w-0 items-center gap-3">
               <div

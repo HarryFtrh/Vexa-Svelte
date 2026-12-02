@@ -12,7 +12,7 @@
   let newTaskTitle = $state<Record<string, string>>({});
   let dragging = $state<{ fromColIdx: number; taskId: string } | null>(null);
   let dragOverColIdx = $state<number | null>(null);
-  const laneDots = ['var(--warning)', 'var(--primary)', 'var(--success)'];
+  const laneDotClasses = ['bg-warning', 'bg-primary', 'bg-success'];
   let detailOpen = $state(false);
   let activeTask = $state<{ colIdx: number; task: KanbanTask } | null>(null);
 
@@ -112,10 +112,9 @@
       <div
         role="region"
         aria-label={col.title}
-        class="flex flex-col space-y-3 rounded-xl border p-3.5 transition-colors"
-        style={dragOverColIdx === colIdx
-          ? 'border-color: var(--primary); background-color: color-mix(in srgb, var(--primary-soft) 45%, transparent)'
-          : 'border-color: var(--border-color); background-color: color-mix(in srgb, var(--bg-subtle) 60%, transparent)'}
+        class="flex flex-col space-y-3 rounded-xl border p-3.5 transition-colors {dragOverColIdx === colIdx
+          ? 'border-primary bg-primary-soft/45'
+          : 'border-border bg-subtle/60'}"
         ondragover={(e) => {
           e.preventDefault();
           dragOverColIdx = colIdx;
@@ -130,8 +129,7 @@
       >
         <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full" style="background-color: {laneDots[colIdx % laneDots.length]}"
-            ></span>
+            <span class="h-2 w-2 rounded-full {laneDotClasses[colIdx % laneDotClasses.length]}"></span>
             <h2 class="text-xs font-semibold tracking-wider uppercase">{col.title}</h2>
           </div>
           <VBadge variant="neutral">{col.tasks.length}</VBadge>

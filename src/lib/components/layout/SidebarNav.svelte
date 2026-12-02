@@ -29,15 +29,11 @@
 </script>
 
 <aside
-  class="fixed inset-y-0 left-0 z-50 flex flex-col transition-all duration-200 lg:sticky lg:top-0 lg:h-screen {mobileOpen
-    ? 'translate-x-0'
-    : '-translate-x-full lg:translate-x-0'}"
-  style="width: {theme.sidebarCollapsed
-    ? 'var(--sidebar-collapsed-width)'
-    : 'var(--sidebar-width)'}; background-color: var(--sidebar-bg); color: var(--sidebar-text); border-right: {theme.direction ===
-  'ltr'
-    ? '1px solid var(--sidebar-border)'
-    : 'none'}; border-left: {theme.direction === 'rtl' ? '1px solid var(--sidebar-border)' : 'none'};"
+  class="bg-sidebar text-sidebar-text border-sidebar-border fixed inset-y-0 left-0 z-50 flex flex-col transition-all duration-200 lg:sticky lg:top-0 lg:h-screen {theme.direction ===
+  'rtl'
+    ? 'border-l'
+    : 'border-r'} {mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}"
+  style="width: {theme.sidebarCollapsed ? 'var(--sidebar-collapsed-width)' : 'var(--sidebar-width)'}"
 >
   <div class="border-sidebar-border flex h-14 shrink-0 items-center justify-between border-b px-3.5">
     <a href="/dashboards/analytics" class="flex items-center gap-2.5 overflow-hidden">
@@ -90,10 +86,11 @@
             <div>
               <button
                 type="button"
-                class="vexa-nav-item flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] font-medium"
-                style={isGroupActive(item.children)
-                  ? 'background-color: var(--sidebar-hover); color: var(--sidebar-text);'
-                  : 'color: var(--sidebar-muted);'}
+                class="vexa-nav-item flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] font-medium {isGroupActive(
+                  item.children
+                )
+                  ? 'bg-sidebar-hover text-sidebar-text'
+                  : 'text-sidebar-muted'}"
                 onclick={() => onToggleGroup(item.title)}
               >
                 <span class="flex items-center gap-2.5 overflow-hidden">
@@ -124,8 +121,7 @@
                               child.to
                             )
                               ? 'vexa-nav-active'
-                              : ''}"
-                            style={!isRouteActive(child.to) ? 'color: var(--sidebar-muted);' : undefined}
+                              : 'text-sidebar-muted'}"
                             onclick={onCloseMobile}
                           >
                             <Icon name={child.icon ?? 'Circle'} size={14} />
@@ -145,8 +141,7 @@
                 item.to
               )
                 ? 'vexa-nav-active'
-                : ''}"
-              style={!isRouteActive(item.to) ? 'color: var(--sidebar-muted);' : undefined}
+                : 'text-sidebar-muted'}"
               title={theme.sidebarCollapsed ? item.title : undefined}
               onclick={onCloseMobile}
             >

@@ -96,7 +96,13 @@
     return 'info';
   };
 
-  const catColor = (cat: CalendarEvent['category']) => `var(--${catVariant(cat)})`;
+  const catBgClass = (cat: CalendarEvent['category']) => {
+    if (cat === 'Business') return 'bg-primary';
+    if (cat === 'Personal') return 'bg-danger';
+    if (cat === 'Family') return 'bg-warning';
+    if (cat === 'Holiday') return 'bg-success';
+    return 'bg-info';
+  };
 
   let visibleEvents = $derived(
     events.filter((e) => activeCategories.includes(e.category)).sort((a, b) => a.date.localeCompare(b.date))
@@ -189,7 +195,7 @@
                 label={cat}
                 onchange={() => toggleCat(cat)}
               />
-              <span class="h-2.5 w-2.5 rounded-full" style="background-color: {catColor(cat)}"></span>
+              <span class="h-2.5 w-2.5 rounded-full {catBgClass(cat)}"></span>
             </div>
           {/each}
         </div>
@@ -212,8 +218,7 @@
                   {ev.date} · {ev.time}
                 </p>
               </div>
-              <span class="h-2 w-2 shrink-0 rounded-full" style="background-color: {catColor(ev.category)}"
-              ></span>
+              <span class="h-2 w-2 shrink-0 rounded-full {catBgClass(ev.category)}"></span>
             </button>
           {/each}
         </div>
@@ -251,17 +256,18 @@
                 <div
                   role="button"
                   tabindex="0"
-                  class="hover:bg-hover min-h-[92px] cursor-pointer border-r border-b p-1.5 transition"
-                  style="border-color: var(--border-color); opacity: {cell.inMonth ? 1 : 0.45}"
+                  class="hover:bg-hover border-border min-h-[92px] cursor-pointer border-r border-b p-1.5 transition {cell.inMonth
+                    ? 'opacity-100'
+                    : 'opacity-45'}"
                   onclick={() => openCreateForDate(cell.key)}
                   onkeydown={(e) => e.key === 'Enter' && openCreateForDate(cell.key)}
                 >
                   <div class="mb-1 flex items-center justify-between">
                     <span
-                      class="font-mono-num flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold"
-                      style={cell.key === todayKey
-                        ? 'background-color: var(--primary); color: var(--primary-foreground);'
-                        : 'color: var(--text-secondary);'}
+                      class="font-mono-num flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold {cell.key ===
+                      todayKey
+                        ? 'bg-primary text-primary-foreground'
+                        : 'text-secondary'}"
                     >
                       {cell.day}
                     </span>
@@ -270,8 +276,9 @@
                     {#each eventsOnKey(cell.key) as ev (ev.id)}
                       <button
                         type="button"
-                        class="block w-full cursor-pointer truncate rounded px-1.5 py-0.5 text-left text-[10px] font-semibold text-white transition hover:opacity-90"
-                        style="background-color: {catColor(ev.category)}"
+                        class="block w-full cursor-pointer truncate rounded px-1.5 py-0.5 text-left text-[10px] font-semibold text-white transition hover:opacity-90 {catBgClass(
+                          ev.category
+                        )}"
                         onclick={(e) => {
                           e.stopPropagation();
                           openEventDetail(ev);
@@ -301,8 +308,7 @@
                 onclick={() => openEventDetail(ev)}
               >
                 <div class="flex items-center gap-3">
-                  <span class="h-2.5 w-2.5 rounded-full" style="background-color: {catColor(ev.category)}"
-                  ></span>
+                  <span class="h-2.5 w-2.5 rounded-full {catBgClass(ev.category)}"></span>
                   <div>
                     <p class="text-xs font-semibold">{ev.title}</p>
                     <p class="font-mono-num text-muted text-[11px]">

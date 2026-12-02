@@ -30,13 +30,13 @@
     actions?: Snippet;
   } = $props();
 
-  let toneStyle = $derived(
-    tone === 'danger'
-      ? 'background: var(--danger-soft); color: var(--danger);'
-      : tone === 'warning'
-        ? 'background: var(--warning-soft); color: var(--warning);'
-        : 'background: var(--primary-soft); color: var(--primary);'
-  );
+  const toneClassMap: Record<'primary' | 'warning' | 'danger', string> = {
+    primary: 'bg-primary-soft text-primary',
+    warning: 'bg-warning-soft text-warning',
+    danger: 'bg-danger-soft text-danger'
+  };
+
+  let toneClass = $derived(toneClassMap[tone]);
 </script>
 
 <div class="bg-body text-foreground flex min-h-screen flex-col items-center justify-center p-6 sm:p-10">
@@ -68,7 +68,7 @@
           />
         {:else if icon}
           <div class="flex flex-col items-center justify-center p-12">
-            <div class="flex h-16 w-16 items-center justify-center rounded-2xl" style={toneStyle}>
+            <div class="flex h-16 w-16 items-center justify-center rounded-2xl {toneClass}">
               {@render icon()}
             </div>
           </div>
@@ -78,8 +78,7 @@
       <!-- Right Copy & Actions Panel -->
       <div class="flex flex-col justify-center p-8 sm:p-10 md:col-span-6">
         <div
-          class="inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
-          style={toneStyle}
+          class="inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold {toneClass}"
         >
           {#if icon}
             {@render icon()}

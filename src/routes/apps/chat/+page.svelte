@@ -37,11 +37,11 @@
     if (!override) draft = '';
   };
 
-  const statusColor = (status: ChatContact['status']) => {
-    if (status === 'online') return 'var(--success)';
-    if (status === 'busy') return 'var(--danger)';
-    if (status === 'away') return 'var(--warning)';
-    return 'var(--text-muted)';
+  const statusBgClass = (status: ChatContact['status']) => {
+    if (status === 'online') return 'bg-success';
+    if (status === 'busy') return 'bg-danger';
+    if (status === 'away') return 'bg-warning';
+    return 'bg-muted';
   };
 </script>
 
@@ -58,17 +58,18 @@
       {#each filteredContacts as c (c.id)}
         <button
           type="button"
-          class="vexa-btn-press flex w-full cursor-pointer items-center gap-3 rounded-lg border p-2.5 text-left"
-          style={c.id === activeChat.id
-            ? 'background-color: var(--primary-soft); border-color: color-mix(in srgb, var(--primary) 30%, transparent); color: var(--text-primary);'
-            : 'border-color: transparent; color: var(--text-primary);'}
+          class="vexa-btn-press text-foreground flex w-full cursor-pointer items-center gap-3 rounded-lg border p-2.5 text-left {c.id ===
+          activeChat.id
+            ? 'bg-primary-soft border-primary/30'
+            : 'border-transparent'}"
           onclick={() => selectContact(c)}
         >
           <div class="relative shrink-0">
             <VAvatar initials={c.initials} color={c.avatarBg} size="md" />
             <span
-              class="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2"
-              style="background-color: {statusColor(c.status)}; border-color: var(--bg-card)"
+              class="border-card absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 {statusBgClass(
+                c.status
+              )}"
             ></span>
           </div>
           <div class="min-w-0 flex-1">
@@ -123,17 +124,13 @@
       </div>
     </div>
 
-    <div
-      class="flex-1 space-y-3 overflow-y-auto p-5"
-      style="background-color: color-mix(in srgb, var(--bg-subtle) 55%, var(--bg-card))"
-    >
+    <div class="bg-subtle/55 flex-1 space-y-3 overflow-y-auto p-5">
       {#each activeChat.messages as m (m.id)}
         <div class="flex {m.sender === 'me' ? 'justify-end' : 'justify-start'}">
           <div
-            class="max-w-[76%] rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
-            style={m.sender === 'me'
-              ? 'background-color: var(--primary); border-color: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow-primary);'
-              : 'background-color: var(--bg-card); border-color: var(--border-color); color: var(--text-primary); box-shadow: var(--shadow-xs);'}
+            class="max-w-[76%] rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed {m.sender === 'me'
+              ? 'bg-primary border-primary text-primary-foreground shadow-brand'
+              : 'bg-card border-border text-foreground shadow-subtle'}"
           >
             <p>{m.text}</p>
             <p class="font-mono-num mt-1 text-right text-[10px] opacity-70">{m.time}</p>
