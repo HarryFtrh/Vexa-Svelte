@@ -3,7 +3,7 @@
   import { exportToCsv, exportToExcel, type ExportColumn } from '#lib/sdk';
   import { formatDate } from '#lib/utils/validation';
   import { toast } from '#lib/stores/toast.svelte';
-  import { VAvatar, VBadge, VButton, VDataTable, VPageHeader, VSegmented } from '#lib/components/ui';
+  import { VAvatar, VBadge, VButton, VDataTable, VPageHeader, VSegmented, VSelect } from '#lib/components/ui';
   import MemberInspectDrawer from '#lib/components/tables/MemberInspectDrawer.svelte';
   import VirtualEventFeed from '#lib/components/tables/VirtualEventFeed.svelte';
   import {
@@ -243,25 +243,34 @@
   >
     {#snippet toolbar()}
       <VSegmented bind:value={statusFilter} options={statusFilters} />
-      <select bind:value={roleFilter} aria-label="Filter by role" class="vexa-input h-8 px-2.5 text-xs">
-        {#each roleFilters as r (r)}
-          <option value={r}>{r === 'All' ? 'All Roles' : r}</option>
-        {/each}
-      </select>
+      <div class="w-36">
+        <VSelect
+          value={roleFilter}
+          options={roleFilters.map((r) => ({ value: r, label: r === 'All' ? 'All Roles' : r }))}
+          placeholder="All Roles"
+          onchange={(val) => (roleFilter = val as RoleFilter)}
+        />
+      </div>
       <button
         type="button"
-        class="vexa-btn-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium {striped
+        class="vexa-btn-press inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium {striped
           ? 'border-primary bg-primary-soft text-primary'
           : 'border-border bg-card text-secondary'}"
         onclick={() => (striped = !striped)}
       >
         <Layers size={12} /> Zebra
       </button>
-      <select bind:value={pageSize} aria-label="Rows per page" class="vexa-input h-7 px-2 text-[11px]">
-        <option value={5}>5 / page</option>
-        <option value={8}>8 / page</option>
-        <option value={12}>12 / page</option>
-      </select>
+      <div class="w-28">
+        <VSelect
+          value={pageSize}
+          options={[
+            { value: 5, label: '5 / page' },
+            { value: 8, label: '8 / page' },
+            { value: 12, label: '12 / page' }
+          ]}
+          onchange={(val) => (pageSize = Number(val))}
+        />
+      </div>
     {/snippet}
 
     {#snippet bulkActions({ clear })}

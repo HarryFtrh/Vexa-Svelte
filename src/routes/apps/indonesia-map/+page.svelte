@@ -22,6 +22,7 @@
     VPageHeader,
     VSearchInput,
     VSegmented,
+    VSelect,
     VStatCard
   } from '#lib/components/ui';
   import IndonesiaMapCanvas from '#lib/components/map/IndonesiaMapCanvas.svelte';
@@ -322,99 +323,78 @@
     <div class="vexa-card flex max-h-[620px] flex-col gap-4 p-4 lg:col-span-4">
       <div class="grid grid-cols-1 gap-2.5">
         <div>
-          <label
-            for="wilayah-prov"
-            class="text-muted mb-1 block text-[11px] font-semibold tracking-wider uppercase"
-          >
+          <span class="text-muted mb-1 block text-[11px] font-semibold tracking-wider uppercase">
             1. Provinsi ({provinces.length})
-          </label>
-          <select
+          </span>
+          <VSelect
             id="wilayah-prov"
-            class="vexa-input w-full px-3 py-1.5 text-xs"
+            searchable
+            placeholder="-- Pilih Provinsi --"
             value={selectedProv?.id ?? ''}
-            onchange={(e) => {
-              const p = provinces.find((x) => x.id === (e.target as HTMLSelectElement).value);
+            options={[
+              { value: '', label: '-- Pilih Provinsi --' },
+              ...provinces.map((p) => ({ value: p.id, label: formatWilayahName(p.name) }))
+            ]}
+            onchange={(val) => {
+              const p = provinces.find((x) => x.id === val);
               if (p) selectProvince(p);
               else resetSelection();
             }}
-          >
-            <option value="">-- Pilih Provinsi --</option>
-            {#each provinces as p (p.id)}
-              <option value={p.id}>{formatWilayahName(p.name)}</option>
-            {/each}
-          </select>
+          />
         </div>
 
         <div>
-          <label
-            for="wilayah-reg"
-            class="text-muted mb-1 block text-[11px] font-semibold tracking-wider uppercase"
-          >
+          <span class="text-muted mb-1 block text-[11px] font-semibold tracking-wider uppercase">
             2. Kabupaten / Kota ({regencies.length})
-          </label>
-          <select
+          </span>
+          <VSelect
             id="wilayah-reg"
-            class="vexa-input w-full px-3 py-1.5 text-xs disabled:opacity-50"
+            searchable
             disabled={!selectedProv}
+            placeholder="-- Pilih Kab/Kota --"
             value={selectedReg?.id ?? ''}
-            onchange={(e) => {
-              const r = regencies.find((x) => x.id === (e.target as HTMLSelectElement).value);
+            options={regencies.map((r) => ({ value: r.id, label: formatWilayahName(r.name) }))}
+            onchange={(val) => {
+              const r = regencies.find((x) => x.id === val);
               if (r) selectRegency(r);
             }}
-          >
-            <option value="">-- Pilih Kab/Kota --</option>
-            {#each regencies as r (r.id)}
-              <option value={r.id}>{formatWilayahName(r.name)}</option>
-            {/each}
-          </select>
+          />
         </div>
 
         <div>
-          <label
-            for="wilayah-dist"
-            class="text-muted mb-1 block text-[11px] font-semibold tracking-wider uppercase"
-          >
+          <span class="text-muted mb-1 block text-[11px] font-semibold tracking-wider uppercase">
             3. Kecamatan ({districts.length})
-          </label>
-          <select
+          </span>
+          <VSelect
             id="wilayah-dist"
-            class="vexa-input w-full px-3 py-1.5 text-xs disabled:opacity-50"
+            searchable
             disabled={!selectedReg}
+            placeholder="-- Pilih Kecamatan --"
             value={selectedDist?.id ?? ''}
-            onchange={(e) => {
-              const d = districts.find((x) => x.id === (e.target as HTMLSelectElement).value);
+            options={districts.map((d) => ({ value: d.id, label: formatWilayahName(d.name) }))}
+            onchange={(val) => {
+              const d = districts.find((x) => x.id === val);
               if (d) selectDistrict(d);
             }}
-          >
-            <option value="">-- Pilih Kecamatan --</option>
-            {#each districts as d (d.id)}
-              <option value={d.id}>{formatWilayahName(d.name)}</option>
-            {/each}
-          </select>
+          />
         </div>
 
         <div>
-          <label
-            for="wilayah-vill"
-            class="text-muted mb-1 block text-[11px] font-semibold tracking-wider uppercase"
-          >
+          <span class="text-muted mb-1 block text-[11px] font-semibold tracking-wider uppercase">
             4. Kelurahan / Desa ({villages.length})
-          </label>
-          <select
+          </span>
+          <VSelect
             id="wilayah-vill"
-            class="vexa-input w-full px-3 py-1.5 text-xs disabled:opacity-50"
+            searchable
             disabled={!selectedDist}
+            placeholder="-- Pilih Kelurahan/Desa --"
             value={selectedVill?.id ?? ''}
-            onchange={(e) => {
-              const v = villages.find((x) => x.id === (e.target as HTMLSelectElement).value);
+            options={villages.map((v) => ({ value: v.id, label: formatWilayahName(v.name) }))}
+            onchange={(val) => {
+              const v = villages.find((x) => x.id === val);
               if (v) selectVillage(v);
             }}
-          >
-            <option value="">-- Pilih Kelurahan/Desa --</option>
-            {#each villages as v (v.id)}
-              <option value={v.id}>{formatWilayahName(v.name)}</option>
-            {/each}
-          </select>
+          />
         </div>
       </div>
 
