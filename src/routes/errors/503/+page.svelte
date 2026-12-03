@@ -1,25 +1,26 @@
 <script lang="ts">
-  import { Wrench } from '@lucide/svelte';
+  import { RotateCw } from '@lucide/svelte';
   import { VErrorPage } from '#lib/components/ui';
+
+  const reload = () => {
+    window.location.reload();
+  };
 </script>
 
 <VErrorPage
   code="503"
-  badge="Scheduled Maintenance"
   tone="warning"
-  illustration="/illustrations/error-503.svg"
-  illustrationAlt="Precision architectural calibration rings under maintenance"
-  title="Scheduled Zero-Downtime Maintenance"
-  description="We are applying reversible schema migrations and draining in-flight queue workers. Services will resume automatically within a few moments."
-  actionLabel="Check Readiness (/readyz)"
+  title="Service unavailable"
+  description="We're temporarily down for maintenance. Please check back shortly."
 >
-  {#snippet icon()}
-    <Wrench size={13} strokeWidth={2} />
+  {#snippet actions()}
+    <button
+      type="button"
+      class="border-border bg-surface text-foreground hover:bg-subtle rounded-control inline-flex cursor-pointer items-center gap-1.5 border px-4 py-2 text-xs font-semibold transition-colors"
+      onclick={reload}
+    >
+      <RotateCw size={13} />
+      Refresh
+    </button>
   {/snippet}
-  <div
-    class="border-border bg-subtle text-muted mt-5 flex items-center justify-between rounded-lg border px-3.5 py-2.5 font-mono text-[11px]"
-  >
-    <span>Retry-After: 30s</span>
-    <span class="text-warning">DRAINING QUEUES</span>
-  </div>
 </VErrorPage>
