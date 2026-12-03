@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.17.2] - 2026-12-03
+
+### Performance
+
+- **Lean Dependencies (Removed 6 Unused Production Packages / 8 Transitive Packages)**: Removed unused `@fullcalendar/*`, `frappe-gantt`, and `swiper` from `package.json`, speeding up `npm install` and reducing transitive dependency footprint.
+- **Direct Root Layout Imports**: Replaced barrel `#lib/sdk` import in `src/routes/+layout.svelte` with direct `#lib/sdk/client` & `#lib/sdk/ability` imports to keep the initial entry bundle lean.
+
 ## [2.17.1] - 2026-12-03
 
 ### Security
