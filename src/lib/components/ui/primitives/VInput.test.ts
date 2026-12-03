@@ -82,4 +82,21 @@ describe('VInput', () => {
     await fireEvent.click(toggleBtn);
     expect(pwInput.type).toBe('text');
   });
+
+  it('validates email live on blur and clears immediately on valid input', async () => {
+    render(VInput, {
+      props: { id: 'live-email', label: 'Work Email', type: 'email', value: 'bad-email' }
+    });
+
+    const input = screen.getByLabelText('Work Email') as HTMLInputElement;
+    expect(screen.queryByText('Please enter a valid email address.')).toBeNull();
+
+    await fireEvent.blur(input);
+    expect(screen.getByText('Please enter a valid email address.')).toBeTruthy();
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+
+    await fireEvent.input(input, { target: { value: 'ops@vexa.dev' } });
+    expect(screen.queryByText('Please enter a valid email address.')).toBeNull();
+    expect(input.getAttribute('aria-invalid')).toBeNull();
+  });
 });
