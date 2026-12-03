@@ -2,6 +2,9 @@
   import type { Snippet } from 'svelte';
   import { Mask } from 'maska';
   import { Eye, EyeOff } from '@lucide/svelte';
+  import { EMAIL_REGEX } from '#lib/utils/validation';
+
+  const URL_REGEX = /^https?:\/\/[^\s/$.?#].[^\s]*$/i;
 
   let {
     value = $bindable<string | number>(''),
@@ -14,6 +17,8 @@
     required = false,
     disabled = false,
     floating = false,
+    validateOnBlur = true,
+    validator,
     id = '',
     labelRight
   }: {
@@ -27,12 +32,34 @@
     required?: boolean;
     disabled?: boolean;
     floating?: boolean;
+    validateOnBlur?: boolean;
+    validator?: (value: string) => string | null | undefined;
     id?: string;
     labelRight?: Snippet;
   } = $props();
 
   let showPassword = $state(false);
-  let errorMessage = $derived(Array.isArray(error) ? (error[0] ?? '') : error);
+  let touched = $state(false);
+  let liveError = $state('');
+
+  const computeLiveError = (raw: string): string => {
+    if (!validateOnBlur) return '';
+    const trimmed = raw.trim();
+    if (required && !trimmed) return 'This field is required.';
+    if (type === 'email' && trimmed && !EMAIL_REGEX.test(trimmed)) {
+      return 'Please enter a valid email address.';
+    }
+    if (type === 'url' && trimmed && !URL_REGEX.test(trimmed)) {
+      return 'Please enter a valid URL (https://...).';
+    }
+    if (validator) {
+      return validator(raw) ?? '';
+    }
+    return '';
+  };
+
+  let externalError = $derived(Array.isArray(error) ? (error[0] ?? '') : error);
+  let errorMessage = $derived(externalError || (validateOnBlur ? liveError : ''));
   let resolvedType = $derived(type === 'password' ? (showPassword ? 'text' : 'password') : type);
   let useFloating = $derived(floating && Boolean(label));
   let masker = $derived(mask ? new Mask({ mask }) : null);
@@ -41,7 +68,16 @@
     const input = e.currentTarget as HTMLInputElement;
     const nextVal = masker ? masker.masked(input.value) : input.value;
     if (input.value !== nextVal) input.value = nextVal;
+    if (touched || liveError) {
+      liveError = computeLiveError(nextVal);
+    }
     value = nextVal;
+  };
+
+  const handleBlur = (e: Event) => {
+    touched = true;
+    const input = e.currentTarget as HTMLInputElement;
+    liveError = computeLiveError(input.value);
   };
 </script>
 
@@ -66,11 +102,13 @@
       id={id || undefined}
       {value}
       oninput={handleInput}
+      onblur={handleBlur}
       type={resolvedType}
       placeholder={useFloating ? ' ' : placeholder}
       {required}
       {disabled}
       data-error={errorMessage ? 'true' : undefined}
+      aria-invalid={errorMessage ? 'true' : undefined}
       class="vexa-input w-full px-3 text-xs disabled:cursor-not-allowed disabled:opacity-50 {useFloating
         ? 'py-2.5'
         : 'py-2'} {type === 'password' ? 'pr-9' : ''} {errorMessage
