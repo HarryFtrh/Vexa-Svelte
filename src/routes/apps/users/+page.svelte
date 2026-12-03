@@ -232,7 +232,7 @@
     title="Add New User"
     description="Validated with Zod schema and HTTP 422 field error mapping."
   >
-    <form class="space-y-3.5" onsubmit={addUser}>
+    <form class="space-y-3.5" novalidate onsubmit={addUser}>
       {#if formMessage}
         <VAlert variant="danger" description={formMessage} />
       {/if}

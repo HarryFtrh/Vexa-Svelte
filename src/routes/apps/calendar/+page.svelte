@@ -16,6 +16,7 @@
     VSelect
   } from '#lib/components/ui';
   import { toast } from '#lib/stores/toast.svelte';
+  import { validateCalendarEvent } from '#lib/utils/validation';
   import { ChevronLeft, ChevronRight, Plus, Trash2 } from '@lucide/svelte';
 
   let events = $state<CalendarEvent[]>(INITIAL_CALENDAR_EVENTS.map((e) => ({ ...e })));
@@ -132,12 +133,19 @@
     detailOpen = true;
   };
 
+  let formErrors = $state<Record<string, string[]>>({});
+
   const addEvent = (e: Event) => {
     e.preventDefault();
-    if (!formTitle.trim()) {
-      toast.warning('Event title is required');
+    const res = validateCalendarEvent({
+      title: formTitle,
+      date: typeof formDate === 'string' ? formDate : formDate.start
+    });
+    if (!res.ok) {
+      formErrors = res.errors;
       return;
     }
+    formErrors = {};
     const dateStr = typeof formDate === 'string' ? formDate : formDate.start;
     events = [
       ...events,
@@ -331,18 +339,21 @@
     title="Schedule New Event"
     description="Add an event to your workspace calendar"
   >
-    <form class="space-y-3.5" onsubmit={addEvent}>
+    <form class="space-y-3.5" novalidate onsubmit={addEvent}>
       <VInput
         id="cal-title"
         bind:value={formTitle}
         label="Event Title"
         placeholder="Sprint Review"
-        required
+        error={formErrors.title}
       />
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
           <span class="mb-1.5 block text-xs font-semibold">Date</span>
           <VDatePicker bind:value={formDate} mode="single" />
+          {#if formErrors.date?.[0]}
+            <p class="text-danger mt-1 text-[11px] font-medium">{formErrors.date[0]}</p>
+          {/if}
         </div>
         <VInput id="cal-time" bind:value={formTime} label="Time" placeholder="10:00 AM" />
       </div>

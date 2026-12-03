@@ -1,5 +1,7 @@
 <script lang="ts">
   import { INITIAL_EMAILS, type EmailItem } from '#lib/data';
+  import { toast } from '#lib/stores/toast.svelte';
+  import { validateComposeEmail } from '#lib/utils/validation';
   import {
     VAvatar,
     VButton,
@@ -17,6 +19,7 @@
   let selected = $state<EmailItem | null>(null);
   let composeOpen = $state(false);
   let compose = $state({ to: '', subject: '', body: '' });
+  let composeErrors = $state<Record<string, string[]>>({});
 
   let filtered = $derived(
     emails.filter((e) => {
@@ -34,17 +37,22 @@
 
   const sendEmail = (ev: Event) => {
     ev.preventDefault();
-    if (!compose.to.trim() || !compose.subject.trim()) return;
+    const res = validateComposeEmail(compose);
+    if (!res.ok) {
+      composeErrors = res.errors;
+      return;
+    }
+    composeErrors = {};
     emails = [
       {
         id: `e-${Date.now()}`,
-        from: `To: ${compose.to}`,
-        email: compose.to,
+        from: `To: ${res.data.to}`,
+        email: res.data.to,
         initials: 'ME',
         avatarBg: 'var(--primary)',
-        subject: compose.subject,
-        preview: compose.body.slice(0, 80),
-        body: compose.body,
+        subject: res.data.subject,
+        preview: res.data.body.slice(0, 80),
+        body: res.data.body,
         folder: 'sent',
         labels: ['Company'],
         starred: false,
@@ -56,6 +64,7 @@
     compose = { to: '', subject: '', body: '' };
     composeOpen = false;
     folder = 'sent';
+    toast.success('Mail sent', { description: `Delivered to ${res.data.to}` });
   };
 
   const deleteEmail = (id: string) => {
@@ -170,22 +179,33 @@
   </div>
 
   <VModal bind:open={composeOpen} title="Compose Mail">
-    <form class="space-y-3" onsubmit={sendEmail}>
+    <form class="space-y-3" novalidate onsubmit={sendEmail}>
       <VInput
         id="mail-to"
         bind:value={compose.to}
         label="To"
         type="email"
         placeholder="email@domain.com"
-        required
+        error={composeErrors.to}
       />
-      <VInput id="mail-subj" bind:value={compose.subject} label="Subject" placeholder="Subject" required />
-      <VRichEditor
-        bind:value={compose.body}
-        label="Message (Markdown)"
-        rows={5}
-        placeholder="Write your message with **bold**, _italic_, or `code`..."
+      <VInput
+        id="mail-subj"
+        bind:value={compose.subject}
+        label="Subject"
+        placeholder="Subject"
+        error={composeErrors.subject}
       />
+      <div>
+        <VRichEditor
+          bind:value={compose.body}
+          label="Message (Markdown)"
+          rows={5}
+          placeholder="Write your message with **bold**, _italic_, or `code`..."
+        />
+        {#if composeErrors.body?.[0]}
+          <p class="text-danger mt-1 text-[11px] font-medium">{composeErrors.body[0]}</p>
+        {/if}
+      </div>
       <div class="flex justify-end gap-2 pt-2">
         <VButton variant="secondary" onclick={() => (composeOpen = false)}>Cancel</VButton>
         <VButton type="submit" variant="primary">Send Mail</VButton>
