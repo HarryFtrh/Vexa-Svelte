@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.18.0] - 2026-12-03
+
+### Added
+
+- **500 Internal Server Error Page (`/errors/500`)**: Added `src/routes/errors/500/+page.svelte` with sidebar navigation entry (`ServerCrash` icon), responsive E2E coverage, and a real `Try again` reload action.
+
+### Changed
+
+- **Minimalist Typographic Error Pages (`VErrorPage`, `403`, `404`, `500`, `503`, `+error.svelte`)**: Redesigned `VErrorPage.svelte` into a clean, single-column centered layout (`max-w-md`) with quiet brand header, monospaced HTTP code, concise plain-English copy, and real navigation/reload actions—removing stock illustration panels, redundant pill badges, and fake diagnostic status boxes. Updated root `+error.svelte` to render status-aware `403`, `404`, and `500` views dynamically.
+
 ## [2.17.2] - 2026-12-03
 
 ### Performance

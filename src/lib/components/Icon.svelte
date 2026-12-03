@@ -37,6 +37,7 @@
     LockKeyhole,
     Smartphone,
     ShieldBan,
+    ServerCrash,
     Wrench,
     Circle
   } from '@lucide/svelte';
@@ -85,6 +86,7 @@
     LockKeyhole,
     Smartphone,
     ShieldBan,
+    ServerCrash,
     Wrench
   };
 

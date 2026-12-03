@@ -1,17 +1,23 @@
 <script lang="ts">
-  import { Compass } from '@lucide/svelte';
   import { VErrorPage } from '#lib/components/ui';
+
+  const goBack = () => {
+    window.history.back();
+  };
 </script>
 
 <VErrorPage
   code="404"
-  badge="Not Found"
-  illustration="/illustrations/error-404.jpg"
-  illustrationAlt="Minimalist aluminum compass resting on folded architectural grid"
-  title="Page Not Found"
-  description="We couldn't find the route you requested. It may have been moved, renamed, or does not exist in this workspace."
+  title="Page not found"
+  description="The page you're looking for doesn't exist or has been moved."
 >
-  {#snippet icon()}
-    <Compass size={13} strokeWidth={2} />
+  {#snippet actions()}
+    <button
+      type="button"
+      class="border-border bg-surface text-foreground hover:bg-subtle rounded-control cursor-pointer border px-4 py-2 text-xs font-semibold transition-colors"
+      onclick={goBack}
+    >
+      Go back
+    </button>
   {/snippet}
 </VErrorPage>
