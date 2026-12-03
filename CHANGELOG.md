@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.17.1] - 2026-12-03
+
+### Security
+
+- **CSP & XSS Hardening**: Removed inline `onload` handler from `src/app.html`, added `<meta name="referrer" content="strict-origin-when-cross-origin" />`, added `escapeHtml()` escaping for Leaflet tooltips/popups in `IndonesiaMapCanvas.svelte`, and documented `HttpOnly; Secure; SameSite=Strict` production auth cookie guidance in `SECURITY.md` (`npm audit` verified at 0 vulnerabilities).
+
 ## [2.17.0] - 2026-12-03
 
 ### Added
