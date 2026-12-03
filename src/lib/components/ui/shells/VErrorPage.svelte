@@ -4,11 +4,15 @@
 
   let {
     code,
+    badge = '',
     title,
     description,
+    illustration = '',
+    illustrationAlt = '',
     tone = 'primary',
     actionLabel = 'Back to Dashboard',
     actionTo = '/dashboards/analytics',
+    icon,
     children,
     actions
   }: {
@@ -26,56 +30,94 @@
     actions?: Snippet;
   } = $props();
 
-  const toneTextMap: Record<'primary' | 'warning' | 'danger', string> = {
-    primary: 'text-primary',
-    warning: 'text-warning',
-    danger: 'text-danger'
+  const toneClassMap: Record<'primary' | 'warning' | 'danger', string> = {
+    primary: 'bg-primary-soft text-primary',
+    warning: 'bg-warning-soft text-warning',
+    danger: 'bg-danger-soft text-danger'
   };
 
-  let toneTextClass = $derived(toneTextMap[tone]);
+  let toneClass = $derived(toneClassMap[tone]);
 </script>
 
-<div class="bg-body text-foreground flex min-h-screen flex-col items-center justify-center px-6 py-12">
-  <main class="vexa-page-enter w-full max-w-md">
-    <a
-      href="/dashboards/analytics"
-      class="text-secondary hover:text-foreground inline-flex items-center gap-2 transition-colors"
-    >
-      <span class="bg-primary text-primary-foreground flex h-6 w-6 items-center justify-center rounded-md">
-        <Command size={13} />
+<div class="bg-body text-foreground flex min-h-screen flex-col items-center justify-center p-6 sm:p-10">
+  <div class="vexa-page-enter w-full max-w-4xl space-y-5">
+    <!-- Quiet Top Brand Bar -->
+    <div class="flex items-center justify-between px-1">
+      <a href="/dashboards/analytics" class="inline-flex items-center gap-2">
+        <span class="bg-primary text-primary-foreground flex h-7 w-7 items-center justify-center rounded-lg">
+          <Command size={14} />
+        </span>
+        <span class="text-sm font-bold tracking-tight">Vexa</span>
+      </a>
+      <span class="text-muted font-mono text-[11px]">
+        HTTP {code}{#if badge}
+          &middot; {badge}{/if}
       </span>
-      <span class="text-sm font-semibold tracking-tight">Vexa</span>
-    </a>
-
-    <div class="mt-10">
-      <p class="font-mono-num text-sm font-semibold tracking-wide {toneTextClass}">
-        {code}
-      </p>
-      <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
-      <p class="text-secondary mt-3 text-sm leading-relaxed">
-        {description}
-      </p>
-
-      {#if children}
-        {@render children()}
-      {/if}
-
-      {#if actionLabel || actions}
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          {#if actionLabel}
-            <a
-              href={actionTo}
-              class="vexa-btn-primary rounded-control inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold"
-            >
-              <ArrowLeft size={14} />
-              {actionLabel}
-            </a>
-          {/if}
-          {#if actions}
-            {@render actions()}
-          {/if}
-        </div>
-      {/if}
     </div>
-  </main>
+
+    <!-- Editorial 2-Column Studio Card -->
+    <div class="vexa-card grid grid-cols-1 overflow-hidden md:grid-cols-12">
+      <!-- Left Artwork Panel -->
+      <div
+        class="border-border bg-subtle relative flex items-center justify-center border-b md:col-span-6 md:border-r md:border-b-0"
+      >
+        {#if illustration}
+          <img
+            src={illustration}
+            alt={illustrationAlt || title}
+            class="aspect-[4/3] h-full w-full object-cover"
+          />
+        {:else if icon}
+          <div class="flex flex-col items-center justify-center p-12">
+            <div class="flex h-16 w-16 items-center justify-center rounded-2xl {toneClass}">
+              {@render icon()}
+            </div>
+          </div>
+        {/if}
+      </div>
+
+      <!-- Right Copy & Actions Panel -->
+      <div class="flex flex-col justify-center p-8 sm:p-10 md:col-span-6">
+        {#if badge}
+          <div
+            class="inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold {toneClass}"
+          >
+            {#if icon}
+              {@render icon()}
+            {/if}
+            <span>{badge}</span>
+          </div>
+        {/if}
+
+        <p class="font-mono-num mt-4 text-5xl leading-none font-bold tracking-tight">
+          {code}
+        </p>
+        <h1 class="mt-3 text-xl font-bold tracking-tight">{title}</h1>
+        <p class="text-secondary mt-2 text-sm leading-relaxed">
+          {description}
+        </p>
+
+        {#if children}
+          {@render children()}
+        {/if}
+
+        {#if actionLabel || actions}
+          <div class="mt-7 flex flex-wrap items-center gap-2.5">
+            {#if actionLabel}
+              <a
+                href={actionTo}
+                class="vexa-btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold"
+              >
+                <ArrowLeft size={14} />
+                {actionLabel}
+              </a>
+            {/if}
+            {#if actions}
+              {@render actions()}
+            {/if}
+          </div>
+        {/if}
+      </div>
+    </div>
+  </div>
 </div>
