@@ -21,6 +21,9 @@
     footer?: Snippet;
   } = $props();
 
+  const instanceId = `vdrawer-${Math.random().toString(36).slice(2, 9)}`;
+  const titleId = `${instanceId}-title`;
+  const descId = `${instanceId}-desc`;
   let panelEl = $state<HTMLElement | null>(null);
   let widthClass = $derived(size === 'sm' ? 'max-w-xs' : size === 'lg' ? 'max-w-xl' : 'max-w-md');
 
@@ -46,6 +49,8 @@
   <div
     role="dialog"
     aria-modal="true"
+    aria-labelledby={titleId}
+    aria-describedby={description ? descId : undefined}
     class="fixed inset-0 z-50 flex {side === 'right' ? 'justify-end' : 'justify-start'}"
   >
     <button
@@ -56,15 +61,17 @@
     ></button>
     <aside
       bind:this={panelEl}
-      class="relative z-10 flex h-full w-full flex-col shadow-2xl {widthClass} {side === 'left'
+      tabindex="-1"
+      class="relative z-10 flex h-full w-full flex-col shadow-2xl focus:outline-none {widthClass} {side ===
+      'left'
         ? 'vexa-drawer-in-left border-r'
         : 'vexa-drawer-in border-l'} bg-card border-border text-foreground"
     >
       <div class="border-border flex items-start justify-between gap-3 border-b px-5 py-4">
         <div class="min-w-0">
-          <h3 class="text-sm font-semibold tracking-tight">{title}</h3>
+          <h3 id={titleId} class="text-sm font-semibold tracking-tight">{title}</h3>
           {#if description}
-            <p class="text-muted mt-0.5 text-xs">{description}</p>
+            <p id={descId} class="text-muted mt-0.5 text-xs">{description}</p>
           {/if}
         </div>
         <button

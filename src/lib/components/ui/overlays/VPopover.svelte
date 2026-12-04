@@ -33,12 +33,24 @@
     });
   });
 
+  const instanceId = `vpopover-${Math.random().toString(36).slice(2, 9)}`;
+  const titleId = `${instanceId}-title`;
+
+  const focusTrigger = () => {
+    const el = triggerEl?.querySelector<HTMLElement>('button, [tabindex]:not([tabindex="-1"])');
+    el?.focus();
+  };
+
   onMount(() => {
     const onOutside = (e: MouseEvent) => {
       if (open && rootEl && !rootEl.contains(e.target as Node)) open = false;
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && open) open = false;
+      if (e.key === 'Escape' && open) {
+        e.preventDefault();
+        open = false;
+        focusTrigger();
+      }
     };
     document.addEventListener('mousedown', onOutside);
     document.addEventListener('keydown', onKey);
@@ -54,6 +66,8 @@
     bind:this={triggerEl}
     class="inline-flex"
     role="presentation"
+    aria-expanded={open}
+    aria-haspopup="dialog"
     onclick={() => (open = !open)}
     onkeydown={(e) => {
       if (e.key === 'Enter') open = !open;
@@ -65,11 +79,15 @@
   {#if open}
     <div
       bind:this={panelEl}
+      role="dialog"
+      aria-labelledby={title ? titleId : undefined}
+      aria-label={title ? undefined : 'Popover'}
       class="vexa-dropdown-in bg-card border-border shadow-popover fixed z-50 overflow-hidden rounded-xl border"
       style="width: {width}"
     >
       {#if title}
         <div
+          id={titleId}
           class="border-border text-muted border-b px-3.5 py-2 text-[11px] font-semibold tracking-wider uppercase"
         >
           {title}

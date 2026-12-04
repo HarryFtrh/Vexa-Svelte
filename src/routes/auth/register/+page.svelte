@@ -22,10 +22,7 @@
   };
 </script>
 
-<VAuthShell
-  title="Create your workspace"
-  subtitle="Start managing tenants, branches, and operations in seconds."
->
+<VAuthShell title="Create your account" subtitle="Get started with your workspace in a few seconds.">
   <form class="space-y-4" novalidate onsubmit={register}>
     <VInput bind:value={name} label="Full Name" floating required error={fieldErrors.name} />
     <VInput bind:value={email} label="Work Email" type="email" floating required error={fieldErrors.email} />
