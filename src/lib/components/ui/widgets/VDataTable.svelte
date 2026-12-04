@@ -22,14 +22,20 @@
     ArrowDown,
     ArrowUp,
     ArrowUpDown,
+    Bookmark,
     Check,
     Columns3,
+    Download,
+    FileSpreadsheet,
     List,
     Minus,
+    Plus,
     RotateCcw,
     Rows3,
+    Trash2,
     X
   } from '@lucide/svelte';
+  import { exportToCsv, exportToExcel } from '#lib/sdk/export';
   import VSkeleton from '../primitives/VSkeleton.svelte';
   import VEmptyState from './VEmptyState.svelte';
   import VPopover from '../overlays/VPopover.svelte';
@@ -65,6 +71,9 @@
     serverSide = false,
     totalRows = 0,
     storageKey = '',
+    savedViews = false,
+    exportable = false,
+    exportFilename = 'table-export',
     title = '',
     subtitle = '',
     skeletonRows = 5,
@@ -94,6 +103,9 @@
     serverSide?: boolean;
     totalRows?: number;
     storageKey?: string;
+    savedViews?: boolean;
+    exportable?: boolean;
+    exportFilename?: string;
     title?: string;
     subtitle?: string;
     skeletonRows?: number;
@@ -324,10 +336,120 @@
     { id: 'comfortable', label: 'Default', icon: List },
     { id: 'spacious', label: 'Relaxed', icon: Rows3 }
   ];
+
+  interface SavedTableView {
+    id: string;
+    name: string;
+    query: string;
+    sorting: SortingState;
+    columnVisibility: ColumnVisibilityState;
+    density: DensityMode;
+  }
+
+  let viewsStorageKey = $derived(`vexa:table:views:${storageKey || 'default'}`);
+  let views = $state<SavedTableView[]>([]);
+  let activeViewId = $state('');
+  let newViewName = $state('');
+  let hydratedViews = false;
+
+  $effect(() => {
+    if (!savedViews || typeof localStorage === 'undefined' || hydratedViews) return;
+    hydratedViews = true;
+    try {
+      const raw = localStorage.getItem(viewsStorageKey);
+      if (raw) views = JSON.parse(raw) as SavedTableView[];
+    } catch {
+      /* ignore */
+    }
+  });
+
+  const persistViews = (next: SavedTableView[]) => {
+    if (typeof localStorage === 'undefined') return;
+    try {
+      localStorage.setItem(viewsStorageKey, JSON.stringify(next));
+    } catch {
+      /* ignore quota errors */
+    }
+  };
+
+  const saveCurrentView = (e: SubmitEvent) => {
+    e.preventDefault();
+    const name = newViewName.trim();
+    if (!name) return;
+    const view: SavedTableView = {
+      id: `v-${Date.now()}`,
+      name,
+      query,
+      sorting: JSON.parse(JSON.stringify(sorting)) as SortingState,
+      columnVisibility: { ...columnVisibility },
+      density
+    };
+    const next = [view, ...views.filter((v) => v.name.toLowerCase() !== name.toLowerCase())];
+    views = next;
+    activeViewId = view.id;
+    newViewName = '';
+    persistViews(next);
+  };
+
+  const applyView = (view: SavedTableView) => {
+    query = view.query;
+    sorting = [...view.sorting];
+    columnVisibility = { ...view.columnVisibility };
+    density = view.density;
+    page = 1;
+    activeViewId = view.id;
+  };
+
+  const deleteView = (id: string) => {
+    const next = views.filter((v) => v.id !== id);
+    views = next;
+    if (activeViewId === id) activeViewId = '';
+    persistViews(next);
+  };
+
+  const resetViewState = () => {
+    query = '';
+    sorting = [];
+    columnVisibility = {};
+    density = compact ? 'compact' : 'comfortable';
+    page = 1;
+    activeViewId = '';
+  };
+
+  let exportExcluded = $state<Record<string, boolean>>({});
+  const isExportColumnChecked = (key: string) =>
+    exportExcluded[key] === undefined ? isColumnVisible(key) : !exportExcluded[key];
+
+  const toggleExportColumn = (key: string, checked: boolean) => {
+    exportExcluded = { ...exportExcluded, [key]: !checked };
+  };
+
+  let exportColumns = $derived(
+    columns
+      .filter((c) => isExportColumnChecked(c.key))
+      .map((c) => ({ key: c.key as keyof T, label: c.label }))
+  );
+
+  let exportTargetRows = $derived.by<T[]>(() => {
+    if (selectedKeys.length > 0) {
+      const selectedSet = new Set(selectedKeys);
+      return sortedRows.filter((r, idx) => selectedSet.has(getRowId(r, idx)));
+    }
+    return sortedRows;
+  });
+
+  const runExport = (format: 'csv' | 'excel') => {
+    if (exportColumns.length === 0 || exportTargetRows.length === 0) return;
+    if (format === 'csv') {
+      exportToCsv(exportFilename, exportTargetRows, exportColumns);
+    } else {
+      exportToExcel(exportFilename, exportTargetRows, title || 'Export', exportColumns);
+    }
+  };
 </script>
 
 <div class="vexa-table-wrap">
-  {#if title || subtitle || searchable || densityToggle || columnToggle || toolbar}
+  {#if title || subtitle || searchable || densityToggle || columnToggle || savedViews || exportable || toolbar}
     <div
       class="vexa-no-print border-border bg-subtle/45 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3"
     >
@@ -383,6 +505,155 @@
               </button>
             {/each}
           </div>
+        {/if}
+
+        {#if savedViews}
+          <VPopover title="Saved Views" width="16.5rem" align="right">
+            {#snippet trigger()}
+              <button
+                type="button"
+                class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
+              >
+                <Bookmark class="text-primary" size={12} />
+                <span>Views</span>
+                {#if views.length > 0}
+                  <span class="font-mono-num bg-subtle text-muted rounded px-1 py-0.5 text-[10px]">
+                    {views.length}
+                  </span>
+                {/if}
+              </button>
+            {/snippet}
+            {#snippet children({ close })}
+              <div class="space-y-2.5">
+                <form class="flex items-center gap-1.5" onsubmit={saveCurrentView}>
+                  <input
+                    bind:value={newViewName}
+                    type="text"
+                    placeholder="Save current view..."
+                    class="vexa-input h-7 min-w-0 flex-1 rounded-md px-2 text-xs"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!newViewName.trim()}
+                    aria-label="Save view"
+                    class="vexa-btn-primary inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md disabled:cursor-not-allowed disabled:opacity-45"
+                  >
+                    <Plus size={13} />
+                  </button>
+                </form>
+
+                {#if views.length > 0}
+                  <div class="max-h-44 space-y-1 overflow-y-auto">
+                    {#each views as view (view.id)}
+                      <div
+                        class="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 text-xs transition {activeViewId ===
+                        view.id
+                          ? 'bg-primary-soft text-primary'
+                          : 'vexa-table-row'}"
+                      >
+                        <button
+                          type="button"
+                          class="min-w-0 flex-1 cursor-pointer truncate text-left font-medium"
+                          onclick={() => {
+                            applyView(view);
+                            close();
+                          }}
+                        >
+                          {view.name}
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Delete view"
+                          class="text-muted hover:text-danger shrink-0 cursor-pointer p-0.5"
+                          onclick={(e) => {
+                            e.stopPropagation();
+                            deleteView(view.id);
+                          }}
+                        >
+                          <Trash2 size={11} />
+                        </button>
+                      </div>
+                    {/each}
+                  </div>
+                {:else}
+                  <p class="text-muted py-1 text-[11px]">
+                    Save your current search, sort, density, and visible columns.
+                  </p>
+                {/if}
+
+                <div class="border-border border-t pt-2">
+                  <button
+                    type="button"
+                    class="text-muted hover:text-foreground inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium"
+                    onclick={() => {
+                      resetViewState();
+                      close();
+                    }}
+                  >
+                    <RotateCcw size={11} /> Reset table state
+                  </button>
+                </div>
+              </div>
+            {/snippet}
+          </VPopover>
+        {/if}
+
+        {#if exportable}
+          <VPopover title="Export Data" width="15.5rem" align="right">
+            {#snippet trigger()}
+              <button
+                type="button"
+                class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
+              >
+                <Download class="text-primary" size={12} />
+                <span>Export</span>
+              </button>
+            {/snippet}
+            {#snippet children({ close })}
+              <div class="space-y-3">
+                <div class="text-muted flex items-center justify-between text-[11px]">
+                  <span>Columns to include</span>
+                  <span class="font-mono-num font-semibold">
+                    {exportTargetRows.length}
+                    {selectedKeys.length > 0 ? 'selected' : 'rows'}
+                  </span>
+                </div>
+                <div class="flex max-h-40 flex-col gap-2 overflow-y-auto">
+                  {#each columns as col (`exp-${col.key}`)}
+                    <VCheckbox
+                      checked={isExportColumnChecked(col.key)}
+                      label={col.label}
+                      onchange={(v) => toggleExportColumn(col.key, v)}
+                    />
+                  {/each}
+                </div>
+                <div class="border-border grid grid-cols-2 gap-1.5 border-t pt-2.5">
+                  <button
+                    type="button"
+                    disabled={exportColumns.length === 0 || exportTargetRows.length === 0}
+                    class="vexa-btn-primary inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+                    onclick={() => {
+                      runExport('csv');
+                      close();
+                    }}
+                  >
+                    <Download size={12} /> CSV
+                  </button>
+                  <button
+                    type="button"
+                    disabled={exportColumns.length === 0 || exportTargetRows.length === 0}
+                    class="border-border bg-subtle text-foreground hover:bg-card inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-45"
+                    onclick={() => {
+                      runExport('excel');
+                      close();
+                    }}
+                  >
+                    <FileSpreadsheet size={12} /> Excel
+                  </button>
+                </div>
+              </div>
+            {/snippet}
+          </VPopover>
         {/if}
 
         {#if columnToggle}

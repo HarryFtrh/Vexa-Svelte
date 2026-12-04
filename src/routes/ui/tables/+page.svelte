@@ -102,8 +102,18 @@
 
   const cycleStatus = (u: RosterRow) => {
     const order: UserRecord['status'][] = ['Active', 'Pending', 'Inactive'];
+    const prevStatus = u.status;
     u.status = order[(order.indexOf(u.status) + 1) % order.length];
-    toast.info(`${u.name} marked as ${u.status}`);
+    toast.info(`${u.name} marked as ${u.status}`, {
+      duration: 5000,
+      action: {
+        label: 'Undo',
+        onClick: () => {
+          u.status = prevStatus;
+          toast.success(`Restored ${u.name} to ${prevStatus}`);
+        }
+      }
+    });
   };
 
   const setInspectedStatus = (status: UserRecord['status']) => {
@@ -237,6 +247,10 @@
     searchPlaceholder="Search name, email, role, region..."
     densityToggle
     columnToggle
+    savedViews
+    exportable
+    exportFilename="workspace-members"
+    storageKey="workspace-members"
     selectable
     clickableRows
     onrowclick={openInspect}
@@ -323,12 +337,22 @@
           {formatDate(row.joinedAt)}
         </span>
       {:else if column.key === 'status'}
-        <VBadge
-          variant={row.status === 'Active' ? 'success' : row.status === 'Pending' ? 'warning' : 'neutral'}
-          dot
+        <button
+          type="button"
+          title="Click to cycle status"
+          class="cursor-pointer transition hover:opacity-80"
+          onclick={(e) => {
+            e.stopPropagation();
+            cycleStatus(row);
+          }}
         >
-          {row.status}
-        </VBadge>
+          <VBadge
+            variant={row.status === 'Active' ? 'success' : row.status === 'Pending' ? 'warning' : 'neutral'}
+            dot
+          >
+            {row.status}
+          </VBadge>
+        </button>
       {:else if column.key === 'actions'}
         <div
           class="vexa-row-actions inline-flex items-center justify-end gap-1"

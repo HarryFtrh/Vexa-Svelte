@@ -193,6 +193,12 @@
     toast.success('Webhook endpoint registered');
   };
 
+  const buildWebhookCurl = (wh: WebhookEndpoint) => {
+    const event = wh.events[0] ?? 'ping';
+    const payload = JSON.stringify({ event, id: 'evt_test_01', timestamp: new Date().toISOString() });
+    return `curl -X POST ${wh.url} -H "Content-Type: application/json" -H "X-Vexa-Signature: sha256=demo_hmac" -d '${payload}'`;
+  };
+
   const sendTestEvent = (wh: WebhookEndpoint) => {
     const latency = 75 + Math.floor(Math.random() * 80);
     wh.lastDelivery = `200 OK · ${latency}ms`;
@@ -331,8 +337,9 @@
                 Success rate: {wh.successRate} · Last: {wh.lastDelivery}
               </p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <VSwitch bind:checked={wh.active} label="Enabled" />
+              <VCopyButton value={buildWebhookCurl(wh)} label="Copy cURL" />
               <VButton variant="secondary" size="xs" onclick={() => sendTestEvent(wh)}>
                 <Send size={12} /> Send Test
               </VButton>
