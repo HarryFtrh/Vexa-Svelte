@@ -82,4 +82,39 @@ describe('VDataTable', () => {
     await fireEvent.click(nameHeader);
     expect(getFirstColumnValues()).toEqual(['Charlie', 'Bob', 'Alice']);
   });
+
+  it('saves and applies a view preset and renders export builder', async () => {
+    localStorage.clear();
+    const { container } = render(VDataTable, {
+      props: {
+        columns: COLUMNS,
+        rows: ROWS,
+        searchable: true,
+        savedViews: true,
+        exportable: true,
+        storageKey: 'test-dt-svelte'
+      }
+    });
+
+    const searchInput = screen.getByPlaceholderText('Search records...');
+    await fireEvent.input(searchInput, { target: { value: 'Alice' } });
+    expect(container.querySelectorAll('tbody tr')).toHaveLength(1);
+
+    await fireEvent.click(screen.getByRole('button', { name: /Views/ }));
+    const viewInput = screen.getByPlaceholderText('Save current view...');
+    await fireEvent.input(viewInput, { target: { value: 'Only Alice' } });
+    await fireEvent.click(screen.getByRole('button', { name: 'Save view' }));
+    expect(screen.getByText('Only Alice')).toBeTruthy();
+
+    await fireEvent.click(screen.getByRole('button', { name: /Reset table state/ }));
+    expect(container.querySelectorAll('tbody tr')).toHaveLength(3);
+
+    await fireEvent.click(screen.getByRole('button', { name: /Views/ }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Only Alice' }));
+    expect(container.querySelectorAll('tbody tr')).toHaveLength(1);
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+    expect(screen.getByText('Columns to include')).toBeTruthy();
+    expect(screen.getByText(/1 rows/)).toBeTruthy();
+  });
 });
