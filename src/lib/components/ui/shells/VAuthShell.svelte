@@ -8,7 +8,7 @@
     brandLabel = 'Vexa',
     illustration = '/illustrations/auth-showcase.jpg',
     headline = 'Calm control for complex operations.',
-    caption = 'Multi-tenant RBAC, live analytics, and unified billing in a single workspace.',
+    caption = 'Analytics, billing, and team management in one clean workspace.',
     maxWidth = 'sm',
     logoIcon,
     children,

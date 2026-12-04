@@ -37,12 +37,42 @@
     });
   });
 
+  const focusTrigger = () => {
+    const el = triggerEl?.querySelector<HTMLElement>('button, [tabindex]:not([tabindex="-1"])');
+    el?.focus();
+  };
+
   $effect(() => {
     const onOutside = (e: MouseEvent) => {
       if (rootEl && !rootEl.contains(e.target as Node)) open = false;
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') open = false;
+      if (!open) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        open = false;
+        focusTrigger();
+        return;
+      }
+      if (!menuEl) return;
+      const menuItems = Array.from(
+        menuEl.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')
+      );
+      if (menuItems.length === 0) return;
+      const activeIdx = menuItems.indexOf(document.activeElement as HTMLButtonElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        menuItems[(activeIdx + 1) % menuItems.length]?.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        menuItems[(activeIdx - 1 + menuItems.length) % menuItems.length]?.focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        menuItems[0]?.focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        menuItems[menuItems.length - 1]?.focus();
+      }
     };
     window.addEventListener('mousedown', onOutside);
     window.addEventListener('keydown', onKey);
@@ -65,6 +95,8 @@
       <div
         role="button"
         tabindex="0"
+        aria-expanded={open}
+        aria-haspopup="menu"
         onclick={() => (open = !open)}
         onkeydown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {

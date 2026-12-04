@@ -352,7 +352,7 @@
           id="inv-comp"
           bind:value={draftCompany}
           label="Company"
-          placeholder="PT Nusantara Tech"
+          placeholder="Northstar Labs"
           required
         />
         <VInput

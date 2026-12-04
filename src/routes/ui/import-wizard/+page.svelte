@@ -109,7 +109,7 @@ Rina Kusuma,rina@jakarta.id,Viewer`);
     });
   };
 
-  let workspaceName = $state('PT Vexa Nusantara');
+  let workspaceName = $state('Vexa Labs Inc.');
   let region = $state('ap-southeast-3');
   let maxSeats = $state(25);
   let enforceSso = $state(true);

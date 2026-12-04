@@ -61,15 +61,15 @@
       badge: 'Deploy'
     },
     {
-      title: 'New Enterprise workspace provisioned',
-      description: 'PT Nusantara Digital activated 25 seats on Annual Enterprise plan.',
+      title: 'New workspace provisioned',
+      description: 'Northstar Labs activated 25 seats on the Annual Enterprise plan.',
       time: '32m ago',
       tone: 'primary' as const,
       badge: 'Revenue'
     },
     {
       title: 'Webhook latency spike auto-mitigated',
-      description: 'Queue concurrency scaled from 8 to 16 workers across Jakarta edge.',
+      description: 'Queue concurrency scaled from 8 to 16 workers across Singapore edge.',
       time: '1h ago',
       tone: 'warning' as const,
       badge: 'Auto-scale'
@@ -182,8 +182,8 @@
 
   {#if !onboardingDismissed}
     <VCard
-      title="Workspace Setup Checklist"
-      subtitle="Finish these 4 steps to launch your production tenant"
+      title="Workspace Setup"
+      subtitle="Complete these 4 steps to get your workspace ready"
       class="vexa-no-print"
     >
       {#snippet actions()}
@@ -395,10 +395,7 @@
     </div>
   </div>
 
-  <VCard
-    title="Live Activity & Operational Stream"
-    subtitle="Recent deployments, billing events, and security checks across your organization"
-  >
+  <VCard title="Recent Activity" subtitle="Latest deployments, billing events, and security updates">
     {#snippet actions()}
       <a href="/system/audit-logs" class="text-primary text-xs font-medium"> View full audit log → </a>
     {/snippet}

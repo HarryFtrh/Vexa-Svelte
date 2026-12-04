@@ -100,8 +100,7 @@
           Calm control for complex operations.
         </h1>
         <p class="text-secondary text-sm leading-relaxed">
-          Multi-tenant RBAC, live analytics, and unified billing built for teams that value clarity over
-          clutter.
+          Analytics, billing, and team operations in one fast, clean workspace.
         </p>
       </div>
     </div>

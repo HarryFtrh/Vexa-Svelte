@@ -214,8 +214,8 @@
             </div>
             <h2 class="text-lg font-bold tracking-tight">Vexa Cloud Enterprise Workspace</h2>
             <p class="text-secondary max-w-lg text-xs leading-relaxed">
-              Includes unlimited PostgreSQL RLS tenants, SAML SSO, dedicated Jakarta region storage, and
-              priority 24/7 engineering support.
+              Includes unlimited workspaces, SAML SSO, dedicated EU/US region storage, and priority 24/7
+              engineering support.
             </p>
           </div>
           <div class="text-right">
@@ -382,7 +382,7 @@
   <VModal bind:open={addCardOpen} title="Add Payment Method">
     <div class="space-y-3.5">
       <VSelect bind:value={newBrand} label="Card Network" options={['Visa', 'Mastercard', 'Amex']} />
-      <VInput bind:value={newHolder} label="Cardholder Name" placeholder="PT Vexa Nusantara Digital" />
+      <VInput bind:value={newHolder} label="Cardholder Name" placeholder="Vexa Labs Inc." />
       <VInput bind:value={newNumber} label="Card Number" placeholder="4242 4242 4242 9012" />
       <div class="grid grid-cols-2 gap-3">
         <VInput bind:value={newExpiry} label="Expiry (MM/YY)" placeholder="09/29" />

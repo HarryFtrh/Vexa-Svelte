@@ -37,7 +37,7 @@
     { label: 'Work Email', value: 'harry@vexa.dev', mono: true, copyable: true },
     { label: 'Workspace ID', value: 'ws_vexa_jkt_01', mono: true, copyable: true },
     { label: 'Primary Role', value: 'Lead Architect · Super Admin' },
-    { label: 'Location & Timezone', value: 'Jakarta, ID (UTC+07:00)' },
+    { label: 'Location & Timezone', value: 'San Francisco, US (UTC-08:00)' },
     { label: 'Authentication', value: 'WebAuthn Passkey + TOTP 2FA' }
   ];
 
@@ -112,7 +112,7 @@
     {
       id: 's1',
       device: 'Linux Workstation · Chrome 131',
-      location: 'Jakarta, Indonesia · 103.42.118.24',
+      location: 'San Francisco, US · 103.42.118.24',
       lastActive: 'Active now',
       current: true,
       icon: Laptop
@@ -120,7 +120,7 @@
     {
       id: 's2',
       device: 'iPhone 16 Pro · Safari Mobile',
-      location: 'Jakarta, Indonesia · 182.253.90.11',
+      location: 'San Francisco, US · 182.253.90.11',
       lastActive: '14 minutes ago',
       current: false,
       icon: Smartphone
@@ -166,7 +166,7 @@
             </div>
             <div class="text-muted mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
               <span class="inline-flex items-center gap-1"><Briefcase size={13} /> Lead Architect</span>
-              <span class="inline-flex items-center gap-1"><MapPin size={13} /> Jakarta, Indonesia</span>
+              <span class="inline-flex items-center gap-1"><MapPin size={13} /> San Francisco, US</span>
               <span class="inline-flex items-center gap-1"><Calendar size={13} /> Joined Jan 2025</span>
             </div>
           </div>
