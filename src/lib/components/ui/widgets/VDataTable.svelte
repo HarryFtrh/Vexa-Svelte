@@ -450,249 +450,253 @@
 
 <div class="vexa-table-wrap">
   {#if title || subtitle || searchable || densityToggle || columnToggle || savedViews || exportable || toolbar}
-    <div
-      class="vexa-no-print border-border bg-subtle/45 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3"
-    >
-      <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
-        {#if title || subtitle}
-          <div class="mr-2 min-w-0">
-            <div class="flex items-center gap-2">
-              {#if title}
-                <h3 class="truncate text-xs font-semibold tracking-tight">{title}</h3>
-              {/if}
-              <span
-                class="font-mono-num border-border bg-card text-muted rounded-full border px-2 py-0.5 text-[10px] font-semibold"
-              >
-                {query ? `${sortedRows.length} / ${rows.length}` : rows.length}
-              </span>
-            </div>
-            {#if subtitle}
-              <p class="text-muted mt-0.5 truncate text-[11px]">{subtitle}</p>
+    <div class="vexa-no-print border-border bg-subtle/45 space-y-2.5 border-b px-4 py-3">
+      {#if title || subtitle || searchable || densityToggle || columnToggle || savedViews || exportable}
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
+            {#if title || subtitle}
+              <div class="mr-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  {#if title}
+                    <h3 class="truncate text-xs font-semibold tracking-tight">{title}</h3>
+                  {/if}
+                  <span
+                    class="font-mono-num border-border bg-card text-muted rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+                  >
+                    {query ? `${sortedRows.length} / ${rows.length}` : rows.length}
+                  </span>
+                </div>
+                {#if subtitle}
+                  <p class="text-muted mt-0.5 truncate text-[11px]">{subtitle}</p>
+                {/if}
+              </div>
+            {/if}
+
+            {#if searchable}
+              <div class="w-full sm:w-64 lg:w-72">
+                <VSearchInput bind:value={query} placeholder={searchPlaceholder} oninput={() => (page = 1)} />
+              </div>
             {/if}
           </div>
-        {/if}
 
-        {#if searchable}
-          <div class="max-w-xs min-w-[180px] flex-1">
-            <VSearchInput bind:value={query} placeholder={searchPlaceholder} oninput={() => (page = 1)} />
-          </div>
-        {/if}
-
-        {#if toolbar}
-          {@render toolbar()}
-        {/if}
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2">
-        {#if densityToggle}
-          <div
-            class="border-border bg-card inline-flex items-center rounded-lg border p-0.5"
-            role="group"
-            aria-label="Row density"
-          >
-            {#each densityModes as mode (mode.id)}
-              {@const Icon = mode.icon}
-              <button
-                type="button"
-                title="{mode.label} density"
-                class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md transition-all {density ===
-                mode.id
-                  ? 'bg-primary-soft text-primary'
-                  : 'text-muted'}"
-                onclick={() => (density = mode.id)}
+          <div class="flex flex-wrap items-center gap-1.5">
+            {#if densityToggle}
+              <div
+                class="border-border bg-card inline-flex items-center rounded-lg border p-0.5"
+                role="group"
+                aria-label="Row density"
               >
-                <Icon size={12} />
-              </button>
-            {/each}
-          </div>
-        {/if}
-
-        {#if savedViews}
-          <VPopover title="Saved Views" width="16.5rem" align="right">
-            {#snippet trigger()}
-              <button
-                type="button"
-                class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
-              >
-                <Bookmark class="text-primary" size={12} />
-                <span>Views</span>
-                {#if views.length > 0}
-                  <span class="font-mono-num bg-subtle text-muted rounded px-1 py-0.5 text-[10px]">
-                    {views.length}
-                  </span>
-                {/if}
-              </button>
-            {/snippet}
-            {#snippet children({ close })}
-              <div class="space-y-2.5">
-                <form class="flex items-center gap-1.5" onsubmit={saveCurrentView}>
-                  <input
-                    bind:value={newViewName}
-                    type="text"
-                    placeholder="Save current view..."
-                    class="vexa-input h-7 min-w-0 flex-1 rounded-md px-2 text-xs"
-                  />
-                  <button
-                    type="submit"
-                    disabled={!newViewName.trim()}
-                    aria-label="Save view"
-                    class="vexa-btn-primary inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    <Plus size={13} />
-                  </button>
-                </form>
-
-                {#if views.length > 0}
-                  <div class="max-h-44 space-y-1 overflow-y-auto">
-                    {#each views as view (view.id)}
-                      <div
-                        class="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 text-xs transition {activeViewId ===
-                        view.id
-                          ? 'bg-primary-soft text-primary'
-                          : 'vexa-table-row'}"
-                      >
-                        <button
-                          type="button"
-                          class="min-w-0 flex-1 cursor-pointer truncate text-left font-medium"
-                          onclick={() => {
-                            applyView(view);
-                            close();
-                          }}
-                        >
-                          {view.name}
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Delete view"
-                          class="text-muted hover:text-danger shrink-0 cursor-pointer p-0.5"
-                          onclick={(e) => {
-                            e.stopPropagation();
-                            deleteView(view.id);
-                          }}
-                        >
-                          <Trash2 size={11} />
-                        </button>
-                      </div>
-                    {/each}
-                  </div>
-                {:else}
-                  <p class="text-muted py-1 text-[11px]">
-                    Save your current search, sort, density, and visible columns.
-                  </p>
-                {/if}
-
-                <div class="border-border border-t pt-2">
+                {#each densityModes as mode (mode.id)}
+                  {@const Icon = mode.icon}
                   <button
                     type="button"
-                    class="text-muted hover:text-foreground inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium"
-                    onclick={() => {
-                      resetViewState();
-                      close();
-                    }}
+                    title="{mode.label} density"
+                    class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md transition-all {density ===
+                    mode.id
+                      ? 'bg-primary-soft text-primary'
+                      : 'text-muted'}"
+                    onclick={() => (density = mode.id)}
                   >
-                    <RotateCcw size={11} /> Reset table state
+                    <Icon size={12} />
                   </button>
-                </div>
+                {/each}
               </div>
-            {/snippet}
-          </VPopover>
-        {/if}
+            {/if}
 
-        {#if exportable}
-          <VPopover title="Export Data" width="15.5rem" align="right">
-            {#snippet trigger()}
-              <button
-                type="button"
-                class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
-              >
-                <Download class="text-primary" size={12} />
-                <span>Export</span>
-              </button>
-            {/snippet}
-            {#snippet children({ close })}
-              <div class="space-y-3">
-                <div class="text-muted flex items-center justify-between text-[11px]">
-                  <span>Columns to include</span>
-                  <span class="font-mono-num font-semibold">
-                    {exportTargetRows.length}
-                    {selectedKeys.length > 0 ? 'selected' : 'rows'}
-                  </span>
-                </div>
-                <div class="flex max-h-40 flex-col gap-2 overflow-y-auto">
-                  {#each columns as col (`exp-${col.key}`)}
+            {#if savedViews}
+              <VPopover title="Saved Views" width="16.5rem" align="right">
+                {#snippet trigger()}
+                  <button
+                    type="button"
+                    class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
+                  >
+                    <Bookmark class="text-primary" size={12} />
+                    <span>Views</span>
+                    {#if views.length > 0}
+                      <span class="font-mono-num bg-subtle text-muted rounded px-1 py-0.5 text-[10px]">
+                        {views.length}
+                      </span>
+                    {/if}
+                  </button>
+                {/snippet}
+                {#snippet children({ close })}
+                  <div class="space-y-2.5">
+                    <form class="flex items-center gap-1.5" onsubmit={saveCurrentView}>
+                      <input
+                        bind:value={newViewName}
+                        type="text"
+                        placeholder="Save current view..."
+                        class="vexa-input h-7 min-w-0 flex-1 rounded-md px-2 text-xs"
+                      />
+                      <button
+                        type="submit"
+                        disabled={!newViewName.trim()}
+                        aria-label="Save view"
+                        class="vexa-btn-primary inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md disabled:cursor-not-allowed disabled:opacity-45"
+                      >
+                        <Plus size={13} />
+                      </button>
+                    </form>
+
+                    {#if views.length > 0}
+                      <div class="max-h-44 space-y-1 overflow-y-auto">
+                        {#each views as view (view.id)}
+                          <div
+                            class="flex items-center justify-between gap-1 rounded-md px-2 py-1.5 text-xs transition {activeViewId ===
+                            view.id
+                              ? 'bg-primary-soft text-primary'
+                              : 'vexa-table-row'}"
+                          >
+                            <button
+                              type="button"
+                              class="min-w-0 flex-1 cursor-pointer truncate text-left font-medium"
+                              onclick={() => {
+                                applyView(view);
+                                close();
+                              }}
+                            >
+                              {view.name}
+                            </button>
+                            <button
+                              type="button"
+                              aria-label="Delete view"
+                              class="text-muted hover:text-danger shrink-0 cursor-pointer p-0.5"
+                              onclick={(e) => {
+                                e.stopPropagation();
+                                deleteView(view.id);
+                              }}
+                            >
+                              <Trash2 size={11} />
+                            </button>
+                          </div>
+                        {/each}
+                      </div>
+                    {:else}
+                      <p class="text-muted py-1 text-[11px]">
+                        Save your current search, sort, density, and visible columns.
+                      </p>
+                    {/if}
+
+                    <div class="border-border border-t pt-2">
+                      <button
+                        type="button"
+                        class="text-muted hover:text-foreground inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium"
+                        onclick={() => {
+                          resetViewState();
+                          close();
+                        }}
+                      >
+                        <RotateCcw size={11} /> Reset table state
+                      </button>
+                    </div>
+                  </div>
+                {/snippet}
+              </VPopover>
+            {/if}
+
+            {#if exportable}
+              <VPopover title="Export Data" width="15.5rem" align="right">
+                {#snippet trigger()}
+                  <button
+                    type="button"
+                    class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
+                  >
+                    <Download class="text-primary" size={12} />
+                    <span>Export</span>
+                  </button>
+                {/snippet}
+                {#snippet children({ close })}
+                  <div class="space-y-3">
+                    <div class="text-muted flex items-center justify-between text-[11px]">
+                      <span>Columns to include</span>
+                      <span class="font-mono-num font-semibold">
+                        {exportTargetRows.length}
+                        {selectedKeys.length > 0 ? 'selected' : 'rows'}
+                      </span>
+                    </div>
+                    <div class="flex max-h-40 flex-col gap-2 overflow-y-auto">
+                      {#each columns as col (`exp-${col.key}`)}
+                        <VCheckbox
+                          checked={isExportColumnChecked(col.key)}
+                          label={col.label}
+                          onchange={(v) => toggleExportColumn(col.key, v)}
+                        />
+                      {/each}
+                    </div>
+                    <div class="border-border grid grid-cols-2 gap-1.5 border-t pt-2.5">
+                      <button
+                        type="button"
+                        disabled={exportColumns.length === 0 || exportTargetRows.length === 0}
+                        class="vexa-btn-primary inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-semibold disabled:cursor-not-allowed disabled:opacity-45"
+                        onclick={() => {
+                          runExport('csv');
+                          close();
+                        }}
+                      >
+                        <Download size={12} /> CSV
+                      </button>
+                      <button
+                        type="button"
+                        disabled={exportColumns.length === 0 || exportTargetRows.length === 0}
+                        class="border-border bg-subtle text-foreground hover:bg-card inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-45"
+                        onclick={() => {
+                          runExport('excel');
+                          close();
+                        }}
+                      >
+                        <FileSpreadsheet size={12} /> Excel
+                      </button>
+                    </div>
+                  </div>
+                {/snippet}
+              </VPopover>
+            {/if}
+
+            {#if columnToggle}
+              <VPopover title="Visible Columns" width="14rem" align="right">
+                {#snippet trigger()}
+                  <button
+                    type="button"
+                    class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
+                  >
+                    <Columns3 class="text-primary" size={12} />
+                    <span>Columns</span>
+                    <span class="font-mono-num bg-subtle text-muted rounded px-1 py-0.5 text-[10px]">
+                      {visibleColumns.length}/{columns.length}
+                    </span>
+                  </button>
+                {/snippet}
+                <div class="flex flex-col gap-2">
+                  {#each columns as col (col.key)}
                     <VCheckbox
-                      checked={isExportColumnChecked(col.key)}
+                      checked={isColumnVisible(col.key)}
                       label={col.label}
-                      onchange={(v) => toggleExportColumn(col.key, v)}
+                      onchange={(v) => toggleColumn(col.key, v)}
                     />
                   {/each}
+                  {#if hiddenCount > 0}
+                    <div class="border-border border-t pt-2">
+                      <button
+                        type="button"
+                        class="text-primary inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium transition hover:opacity-80"
+                        onclick={resetColumns}
+                      >
+                        <RotateCcw size={11} /> Show all columns
+                      </button>
+                    </div>
+                  {/if}
                 </div>
-                <div class="border-border grid grid-cols-2 gap-1.5 border-t pt-2.5">
-                  <button
-                    type="button"
-                    disabled={exportColumns.length === 0 || exportTargetRows.length === 0}
-                    class="vexa-btn-primary inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-semibold disabled:cursor-not-allowed disabled:opacity-45"
-                    onclick={() => {
-                      runExport('csv');
-                      close();
-                    }}
-                  >
-                    <Download size={12} /> CSV
-                  </button>
-                  <button
-                    type="button"
-                    disabled={exportColumns.length === 0 || exportTargetRows.length === 0}
-                    class="border-border bg-subtle text-foreground hover:bg-card inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-45"
-                    onclick={() => {
-                      runExport('excel');
-                      close();
-                    }}
-                  >
-                    <FileSpreadsheet size={12} /> Excel
-                  </button>
-                </div>
-              </div>
-            {/snippet}
-          </VPopover>
-        {/if}
+              </VPopover>
+            {/if}
+          </div>
+        </div>
+      {/if}
 
-        {#if columnToggle}
-          <VPopover title="Visible Columns" width="14rem" align="right">
-            {#snippet trigger()}
-              <button
-                type="button"
-                class="vexa-btn-press bg-card border-border text-secondary shadow-subtle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition hover:opacity-90"
-              >
-                <Columns3 class="text-primary" size={12} />
-                <span>Columns</span>
-                <span class="font-mono-num bg-subtle text-muted rounded px-1 py-0.5 text-[10px]">
-                  {visibleColumns.length}/{columns.length}
-                </span>
-              </button>
-            {/snippet}
-            <div class="flex flex-col gap-2">
-              {#each columns as col (col.key)}
-                <VCheckbox
-                  checked={isColumnVisible(col.key)}
-                  label={col.label}
-                  onchange={(v) => toggleColumn(col.key, v)}
-                />
-              {/each}
-              {#if hiddenCount > 0}
-                <div class="border-border border-t pt-2">
-                  <button
-                    type="button"
-                    class="text-primary inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium transition hover:opacity-80"
-                    onclick={resetColumns}
-                  >
-                    <RotateCcw size={11} /> Show all columns
-                  </button>
-                </div>
-              {/if}
-            </div>
-          </VPopover>
-        {/if}
-      </div>
+      {#if toolbar}
+        <div class="border-border/60 flex flex-wrap items-center gap-2 border-t pt-2.5">
+          {@render toolbar()}
+        </div>
+      {/if}
     </div>
   {/if}
 
@@ -708,7 +712,7 @@
         </span>
         <span class="font-semibold">row{selectedKeys.length > 1 ? 's' : ''} selected</span>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
         {#if bulkActions}
           {@render bulkActions({ selectedKeys, clear: clearSelection })}
         {/if}
