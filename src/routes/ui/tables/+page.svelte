@@ -169,19 +169,10 @@
 </script>
 
 <div class="vexa-page-enter space-y-6">
-  <VPageHeader
-    title="Data Tables"
-    subtitle="Reusable VDataTable with instant search, 3-state sort, density, column toggles, bulk actions & row inspector."
-  >
+  <VPageHeader title="Data Tables" subtitle="Manage team members, saved views, and table exports.">
     {#snippet actions()}
       <VButton variant="secondary" size="sm" onclick={triggerSkeleton}>
-        <RefreshCw size={13} class={loading ? 'animate-spin' : ''} /> Skeleton
-      </VButton>
-      <VButton variant="secondary" size="sm" onclick={() => exportExcel(false)}>
-        <FileSpreadsheet size={14} /> Excel
-      </VButton>
-      <VButton size="sm" onclick={() => exportCsv(false)}>
-        <Download size={14} /> Export CSV
+        <RefreshCw size={13} class={loading ? 'animate-spin' : ''} /> Refresh
       </VButton>
     {/snippet}
   </VPageHeader>
