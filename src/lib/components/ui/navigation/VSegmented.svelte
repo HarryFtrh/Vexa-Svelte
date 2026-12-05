@@ -28,7 +28,8 @@
   {#each normalized as opt (opt.value)}
     <button
       type="button"
-      class="vexa-btn-press vexa-focus-ring cursor-pointer rounded-md font-medium {size === 'xs'
+      class="vexa-btn-press vexa-focus-ring cursor-pointer rounded-md font-medium whitespace-nowrap {size ===
+      'xs'
         ? 'px-2.5 py-1'
         : 'px-3 py-1.5'} {value === opt.value
         ? accent
