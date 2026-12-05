@@ -194,7 +194,7 @@
       </VCard>
     </div>
   {:else if activeTab === 'inputs'}
-    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
       <VCard
         title="Text, Select & Toggles"
         subtitle="Controlled inputs with consistent border and focus ring"

@@ -144,8 +144,8 @@
 
   <div class="vexa-card p-5">
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-1 flex-wrap items-center gap-2.5">
-        <div class="w-full max-w-xs flex-1 sm:w-auto sm:min-w-[200px]">
+      <div class="flex w-full flex-wrap items-center gap-2.5 sm:w-auto sm:flex-1">
+        <div class="w-full sm:w-64">
           <VSearchInput bind:value={search} placeholder="Search user..." />
         </div>
         <VSelect bind:value={roleFilter} options={[{ value: 'All', label: 'All Roles' }, ...roleOptions]} />
