@@ -93,7 +93,7 @@
     {/snippet}
   </VPageHeader>
 
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <div class="vexa-auto-grid gap-4">
     {#each ECOMMERCE_DATA.stats as s, idx}
       {@const KpiIcon = kpiIcons[idx % kpiIcons.length]}
       <VStatCard label={s.label} value={s.value} delta={s.delta} hero={idx === 0}>

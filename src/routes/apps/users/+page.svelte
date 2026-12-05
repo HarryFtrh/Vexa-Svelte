@@ -123,7 +123,7 @@
     {/snippet}
   </VPageHeader>
 
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <div class="vexa-auto-grid gap-4">
     <VStatCard label="Total Users" value={total} hero>
       {#snippet icon()}<Users size={15} />{/snippet}
     </VStatCard>

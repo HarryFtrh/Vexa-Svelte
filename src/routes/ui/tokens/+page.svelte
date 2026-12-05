@@ -76,7 +76,7 @@
     title="Tier 2 · Semantic Tokens"
     subtitle="Adaptive CSS custom properties that automatically respond to Light, Ergonomic Dark, and Semi-Dark"
   >
-    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="vexa-auto-grid gap-3">
       {#each semanticSwatches as s (s.name)}
         <div class="border-border bg-subtle flex items-center justify-between gap-2 rounded-lg border p-2.5">
           <div class="flex min-w-0 items-center gap-2.5">

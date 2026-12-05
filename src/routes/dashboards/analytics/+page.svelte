@@ -201,7 +201,7 @@
       {/snippet}
       <div class="space-y-3.5">
         <VProgress value={onboardingPct} size="sm" />
-        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="vexa-auto-grid gap-2">
           {#each onboardingTasks as task (task.id)}
             <div
               class="border-border bg-subtle flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs"
@@ -228,7 +228,7 @@
     </VCard>
   {/if}
 
-  <div class="vexa-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <div class="vexa-stagger vexa-auto-grid gap-4">
     {#each current.kpis as kpi, kIdx (kpi.label)}
       {@const KpiIcon = kpiIcons[kIdx]}
       <div
