@@ -263,7 +263,7 @@
       {/if}
     </header>
 
-    <main class="flex-1 p-4 lg:p-6">
+    <main class="@container flex-1 p-4 lg:p-6">
       {#key page.url.pathname}
         <div class="vexa-route-enter {theme.contentWidth === 'boxed' ? 'mx-auto max-w-[1360px]' : ''}">
           {@render children()}
