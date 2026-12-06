@@ -6,6 +6,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { startAutoTranslate } from '#lib/utils/theme';
+  import { stripBase, withBase } from '#lib/utils/paths';
   import { loadLocale } from '#lib/sdk/client';
   import { ROUTE_PERMISSIONS } from '#lib/sdk/ability';
   import DashboardShell from '#lib/components/layout/DashboardShell.svelte';
@@ -33,14 +34,16 @@
     themeStore.sync();
   });
 
+  let currentPath = $derived(stripBase(page.url.pathname));
+
   $effect(() => {
-    const required = ROUTE_PERMISSIONS[page.url.pathname];
+    const required = ROUTE_PERMISSIONS[currentPath];
     if (required && !abilityStore.can(required)) {
-      goto('/errors/403');
+      goto(withBase('/errors/403'));
     }
   });
 
-  let isBlank = $derived(page.url.pathname.startsWith('/auth/') || page.url.pathname.startsWith('/errors/'));
+  let isBlank = $derived(currentPath.startsWith('/auth/') || currentPath.startsWith('/errors/'));
 </script>
 
 <QueryClientProvider client={queryClient}>

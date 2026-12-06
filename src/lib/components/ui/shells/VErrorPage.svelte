@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { ArrowLeft, Command } from '@lucide/svelte';
-  const withBase = (p: string) => (p.startsWith('/') ? `${import.meta.env.BASE_URL}${p.slice(1)}` : p);
+  import { withBase } from '#lib/utils/paths';
 
   let {
     code,

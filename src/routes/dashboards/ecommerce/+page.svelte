@@ -2,6 +2,7 @@
   import type { EChartsCoreOption } from 'echarts/core';
   import { ECOMMERCE_DATA } from '#lib/data';
   import { getChartPalette } from '#lib/utils/theme';
+  import { withBase } from '#lib/utils/paths';
   import { themeStore } from '#lib/stores/theme.svelte';
   import VBadge from '#lib/components/ui/primitives/VBadge.svelte';
   import VCard from '#lib/components/ui/primitives/VCard.svelte';
@@ -87,7 +88,10 @@
     subtitle="Order volume, net settlements, SKU inventory, and fulfillment ledger."
   >
     {#snippet actions()}
-      <a href="/apps/invoice" class="vexa-btn-primary rounded-md px-3.5 py-2 text-xs font-semibold">
+      <a
+        href={withBase('/apps/invoice')}
+        class="vexa-btn-primary rounded-md px-3.5 py-2 text-xs font-semibold"
+      >
         View Invoices
       </a>
     {/snippet}

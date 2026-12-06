@@ -1,6 +1,7 @@
 import { goto } from '$app/navigation';
 import { createVexaClient, loadLocale } from './index';
 import { tenantStore } from '../stores/tenant.svelte';
+import { stripBase, withBase } from '../utils/paths';
 
 export const vexaClient = createVexaClient({
   baseUrl: import.meta.env.VITE_API_URL || '',
@@ -11,13 +12,13 @@ export const vexaClient = createVexaClient({
   getLocale: () => loadLocale(),
   onHttpError: (status) => {
     if (typeof window === 'undefined') return;
-    const currentPath = window.location.pathname;
+    const currentPath = stripBase(window.location.pathname);
     if (status === 401 && !currentPath.startsWith('/auth/')) {
-      goto(`/auth/login?redirect=${encodeURIComponent(currentPath)}`);
+      goto(withBase(`/auth/login?redirect=${encodeURIComponent(currentPath)}`));
     } else if (status === 403 && currentPath !== '/errors/403') {
-      goto('/errors/403');
+      goto(withBase('/errors/403'));
     } else if (status === 503 && currentPath !== '/errors/503') {
-      goto('/errors/503');
+      goto(withBase('/errors/503'));
     }
   }
 });

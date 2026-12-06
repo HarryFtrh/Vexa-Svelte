@@ -4,6 +4,7 @@
   import { page } from '$app/state';
   import { NAVIGATION_GROUPS } from '#lib/data';
   import { setAutoTranslateLocale } from '#lib/utils/theme';
+  import { stripBase, withBase } from '#lib/utils/paths';
   import { loadLocale, saveLocale } from '#lib/sdk';
   import { themeStore } from '#lib/stores/theme.svelte';
   import { abilityStore } from '#lib/stores/ability.svelte';
@@ -52,8 +53,10 @@
     pages: '/pages/profile'
   };
 
+  let currentPath = $derived(stripBase(page.url.pathname));
+
   let breadcrumbItems = $derived.by(() => {
-    const parts = page.url.pathname.split('/').filter(Boolean);
+    const parts = currentPath.split('/').filter(Boolean);
     if (parts.length === 0) return [{ label: 'Dashboards' }, { label: 'Overview' }];
     return parts.map((p, idx) => ({
       label: p
@@ -97,10 +100,10 @@
     return list;
   });
 
-  const isRouteActive = (to?: string) => (to ? page.url.pathname === to : false);
+  const isRouteActive = (to?: string) => (to ? currentPath === to : false);
 
   const navigateTo = (to: string) => {
-    goto(to);
+    goto(withBase(to));
     mobileMenuOpen = false;
     searchOpen = false;
   };
@@ -169,7 +172,7 @@
   {#if theme.layout === 'vertical'}
     <SidebarNav
       groups={visibleNavGroups}
-      currentPath={page.url.pathname}
+      {currentPath}
       {expandedGroups}
       mobileOpen={mobileMenuOpen}
       onToggleGroup={(title) => (expandedGroups[title] = !expandedGroups[title])}
@@ -194,7 +197,10 @@
           </button>
 
           {#if theme.layout === 'horizontal'}
-            <a href="/dashboards/analytics" class="mr-2 flex items-center gap-2 text-sm font-bold">
+            <a
+              href={withBase('/dashboards/analytics')}
+              class="mr-2 flex items-center gap-2 text-sm font-bold"
+            >
               <span
                 class="text-primary-foreground bg-primary-gradient flex h-7 w-7 items-center justify-center rounded-md"
               >
@@ -253,7 +259,7 @@
           >
             {#each allRoutes.slice(0, 12) as r}
               <a
-                href={r.to}
+                href={withBase(r.to)}
                 class="shrink-0 rounded-md px-2.5 py-1 text-xs transition {isRouteActive(r.to)
                   ? 'bg-primary-soft text-primary font-semibold'
                   : 'text-secondary font-medium'}"

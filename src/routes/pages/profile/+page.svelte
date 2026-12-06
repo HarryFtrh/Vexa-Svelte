@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { withBase } from '#lib/utils/paths';
   import {
     VAvatar,
     VBadge,
@@ -175,10 +176,10 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <a href="/pages/billing">
+          <a href={withBase('/pages/billing')}>
             <VButton variant="secondary" size="sm">Billing &amp; Plan</VButton>
           </a>
-          <a href="/pages/settings">
+          <a href={withBase('/pages/settings')}>
             <VButton variant="primary" size="sm">Edit Profile</VButton>
           </a>
         </div>

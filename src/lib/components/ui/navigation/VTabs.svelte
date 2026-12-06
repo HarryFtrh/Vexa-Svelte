@@ -40,12 +40,12 @@
       return;
     }
     indicatorReady = true;
-    if (orientation === 'vertical') {
-      const w = variant === 'pill' ? `${activeBtn.offsetWidth}px` : '2px';
-      indicatorStyle = `transform: translate3d(0, ${activeBtn.offsetTop}px, 0); height: ${activeBtn.offsetHeight}px; width: ${w};`;
+    if (variant === 'pill') {
+      indicatorStyle = `transform: translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0); width: ${activeBtn.offsetWidth}px; height: ${activeBtn.offsetHeight}px;`;
+    } else if (orientation === 'vertical') {
+      indicatorStyle = `transform: translate3d(0, ${activeBtn.offsetTop}px, 0); height: ${activeBtn.offsetHeight}px; width: 2px;`;
     } else {
-      const h = variant === 'pill' ? `${activeBtn.offsetHeight}px` : '2px';
-      indicatorStyle = `transform: translate3d(${activeBtn.offsetLeft}px, 0, 0); width: ${activeBtn.offsetWidth}px; height: ${h};`;
+      indicatorStyle = `transform: translate3d(${activeBtn.offsetLeft}px, 0, 0); width: ${activeBtn.offsetWidth}px; height: 2px;`;
     }
   };
 

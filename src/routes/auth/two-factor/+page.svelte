@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { withBase } from '#lib/utils/paths';
   import { VexaValidationError } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
   import { validateTwoFactor } from '#lib/utils/validation';
@@ -34,7 +35,7 @@
         useRecovery ? { recovery_code: recoveryCode } : { code: otpCode }
       );
       toast.success('2FA verified', { description: 'TOTP challenge verified successfully.' });
-      goto('/dashboards/analytics');
+      goto(withBase('/dashboards/analytics'));
     } catch (err) {
       errorMsg = err instanceof VexaValidationError ? err.message : 'Verification failed.';
     } finally {
@@ -101,7 +102,7 @@
       >
         {useRecovery ? 'Use 6-digit authenticator code' : 'Use a recovery code instead'}
       </button>
-      <a class="text-muted" href="/auth/login">Cancel</a>
+      <a class="text-muted" href={withBase('/auth/login')}>Cancel</a>
     </div>
   {/snippet}
 </VAuthShell>

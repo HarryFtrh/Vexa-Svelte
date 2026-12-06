@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { NavGroup } from '#lib/data';
-  const withBase = (p: string) => (p.startsWith('/') ? `${import.meta.env.BASE_URL}${p.slice(1)}` : p);
+  import { withBase } from '#lib/utils/paths';
   import { themeStore } from '#lib/stores/theme.svelte';
   import Icon from '../Icon.svelte';
   import TenantSwitcher from './TenantSwitcher.svelte';
@@ -37,7 +37,7 @@
   style="width: {theme.sidebarCollapsed ? 'var(--sidebar-collapsed-width)' : 'var(--sidebar-width)'}"
 >
   <div class="border-sidebar-border flex h-14 shrink-0 items-center justify-between border-b px-3.5">
-    <a href="/dashboards/analytics" class="flex items-center gap-2.5 overflow-hidden">
+    <a href={withBase('/dashboards/analytics')} class="flex items-center gap-2.5 overflow-hidden">
       <div
         class="text-primary-foreground shadow-brand bg-primary-gradient flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold"
       >

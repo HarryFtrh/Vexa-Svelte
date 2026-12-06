@@ -3,6 +3,7 @@
   import { ANALYTICS_DATA } from '#lib/data';
   import { exportToCsv } from '#lib/sdk';
   import { getChartPalette } from '#lib/utils/theme';
+  import { withBase } from '#lib/utils/paths';
   import { themeStore } from '#lib/stores/theme.svelte';
   import { toast } from '#lib/stores/toast.svelte';
   import { startDashboardTour } from '#lib/utils/tour';
@@ -220,7 +221,7 @@
                   {task.label}
                 </span>
               </button>
-              <a href={task.to} class="text-primary shrink-0 text-[11px] font-semibold"> Open → </a>
+              <a href={withBase(task.to)} class="text-primary shrink-0 text-[11px] font-semibold"> Open → </a>
             </div>
           {/each}
         </div>
@@ -285,7 +286,7 @@
             Interactive ECharts bar + trend line ({range})
           </p>
         </div>
-        <a href="/ui/charts" class="text-primary text-xs font-medium"> Explore all charts → </a>
+        <a href={withBase('/ui/charts')} class="text-primary text-xs font-medium"> Explore all charts → </a>
       </div>
       <VEChart option={velocityOption} height="240px" exportable exportName="vexa-traffic-velocity" />
     </div>
@@ -397,7 +398,9 @@
 
   <VCard title="Recent Activity" subtitle="Latest deployments, billing events, and security updates">
     {#snippet actions()}
-      <a href="/system/audit-logs" class="text-primary text-xs font-medium"> View full audit log → </a>
+      <a href={withBase('/system/audit-logs')} class="text-primary text-xs font-medium">
+        View full audit log →
+      </a>
     {/snippet}
     <VTimeline items={activityFeed} />
   </VCard>

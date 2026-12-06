@@ -1,5 +1,6 @@
 <script lang="ts">
   import { ChevronRight, Home } from '@lucide/svelte';
+  import { withBase } from '#lib/utils/paths';
 
   interface BreadcrumbItem {
     label: string;
@@ -19,7 +20,11 @@
 
 <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs">
   {#if showHome}
-    <a href={homeTo} class="text-muted flex items-center transition hover:opacity-80" aria-label="Home">
+    <a
+      href={withBase(homeTo)}
+      class="text-muted flex items-center transition hover:opacity-80"
+      aria-label="Home"
+    >
       <Home size={13} strokeWidth={1.75} />
     </a>
   {/if}
@@ -28,7 +33,7 @@
       <ChevronRight size={12} class="text-muted shrink-0 opacity-50" />
     {/if}
     {#if item.to && idx < items.length - 1}
-      <a href={item.to} class="text-secondary font-medium transition hover:underline">
+      <a href={withBase(item.to)} class="text-secondary font-medium transition hover:underline">
         {item.label}
       </a>
     {:else}

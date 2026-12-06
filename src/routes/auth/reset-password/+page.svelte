@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { withBase } from '#lib/utils/paths';
   import { VexaValidationError } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
   import { validateResetPassword } from '#lib/utils/validation';
@@ -36,7 +37,7 @@
         password_confirmation: check.data.confirm
       });
       toast.success('Password updated', { description: 'You can now sign in with your new password.' });
-      goto('/auth/login');
+      goto(withBase('/auth/login'));
     } catch (err) {
       if (err instanceof VexaValidationError) {
         errorMsg = err.message;
@@ -88,6 +89,6 @@
   </form>
 
   {#snippet footer()}
-    <a href="/auth/login" class="text-primary font-semibold">Back to sign in</a>
+    <a href={withBase('/auth/login')} class="text-primary font-semibold">Back to sign in</a>
   {/snippet}
 </VAuthShell>

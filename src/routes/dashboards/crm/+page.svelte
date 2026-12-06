@@ -2,6 +2,7 @@
   import type { EChartsCoreOption } from 'echarts/core';
   import { CRM_DATA } from '#lib/data';
   import { getChartPalette } from '#lib/utils/theme';
+  import { withBase } from '#lib/utils/paths';
   import { themeStore } from '#lib/stores/theme.svelte';
   import { VBadge, VCard, VEChart, VPageHeader, VProgress, VSegmented, VStatCard } from '#lib/components/ui';
   import { TrendingUp, Target, Wallet, Activity } from '@lucide/svelte';
@@ -85,12 +86,15 @@
   >
     {#snippet actions()}
       <a
-        href="/apps/invoice"
+        href={withBase('/apps/invoice')}
         class="vexa-table-row border-border bg-card rounded-md border px-3 py-1.5 text-xs font-medium"
       >
         Billing Ledger
       </a>
-      <a href="/apps/kanban" class="vexa-btn-primary rounded-md px-3.5 py-1.5 text-xs font-semibold">
+      <a
+        href={withBase('/apps/kanban')}
+        class="vexa-btn-primary rounded-md px-3.5 py-1.5 text-xs font-semibold"
+      >
         Open Pipeline Board
       </a>
     {/snippet}

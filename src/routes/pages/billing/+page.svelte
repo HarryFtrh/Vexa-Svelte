@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { withBase } from '#lib/utils/paths';
   import {
     BILLING_USAGE_METERS,
     INITIAL_BILLING_HISTORY,
@@ -169,7 +170,7 @@
     subtitle="Manage your subscription plan, metered SaaS quotas, payment methods, and tax receipts."
   >
     {#snippet actions()}
-      <VButton variant="secondary" size="sm" onclick={() => goto('/pages/pricing')}>
+      <VButton variant="secondary" size="sm" onclick={() => goto(withBase('/pages/pricing'))}>
         <ExternalLink size={14} /> Compare Plans
       </VButton>
       <VButton variant="primary" size="sm" onclick={() => (addCardOpen = true)}>
@@ -233,7 +234,7 @@
               })}
           />
           <div class="flex items-center gap-2">
-            <VButton variant="secondary" size="sm" onclick={() => goto('/pages/pricing')}>
+            <VButton variant="secondary" size="sm" onclick={() => goto(withBase('/pages/pricing'))}>
               Change Plan
             </VButton>
             <VButton

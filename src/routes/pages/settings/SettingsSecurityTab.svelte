@@ -1,5 +1,6 @@
 <script lang="ts">
   import { toast } from '#lib/stores/toast.svelte';
+  import { withBase } from '#lib/utils/paths';
   import { dialog } from '#lib/stores/dialog.svelte';
   import { VBadge, VButton, VCopyButton, VInput } from '#lib/components/ui';
   import { Fingerprint, KeyRound, Plus, ShieldCheck } from '@lucide/svelte';
@@ -102,7 +103,7 @@
         <VButton variant="secondary" size="sm" onclick={toggleTotp}>
           {totpEnabled ? 'Disable 2FA' : 'Enable 2FA'}
         </VButton>
-        <a href={`${import.meta.env.BASE_URL}auth/two-factor`} class="text-primary text-xs font-medium">
+        <a href={withBase('/auth/two-factor')} class="text-primary text-xs font-medium">
           Test 2FA Challenge →
         </a>
       </div>

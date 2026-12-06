@@ -1,5 +1,6 @@
 <script lang="ts">
   import { ArrowLeft, Sparkles } from '@lucide/svelte';
+  import { withBase } from '#lib/utils/paths';
   import { validateForgotPassword } from '#lib/utils/validation';
   import { VAlert, VAuthShell, VButton, VInput } from '#lib/components/ui';
 
@@ -38,7 +39,10 @@
   </form>
 
   {#snippet footer()}
-    <a href="/auth/login" class="text-primary inline-flex items-center justify-center gap-1.5 font-medium">
+    <a
+      href={withBase('/auth/login')}
+      class="text-primary inline-flex items-center justify-center gap-1.5 font-medium"
+    >
       <ArrowLeft size={14} /> Back to login
     </a>
   {/snippet}

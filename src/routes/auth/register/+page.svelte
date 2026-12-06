@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { withBase } from '#lib/utils/paths';
   import { validateRegister } from '#lib/utils/validation';
   import { toast } from '#lib/stores/toast.svelte';
   import { VAuthShell, VButton, VInput } from '#lib/components/ui';
@@ -18,7 +19,7 @@
       return;
     }
     toast.success('Workspace created', { description: `Welcome aboard, ${check.data.name}.` });
-    goto('/dashboards/analytics');
+    goto(withBase('/dashboards/analytics'));
   };
 </script>
 
@@ -39,6 +40,6 @@
 
   {#snippet footer()}
     Already have an account?
-    <a href="/auth/login" class="text-primary font-semibold">Sign in instead</a>
+    <a href={withBase('/auth/login')} class="text-primary font-semibold">Sign in instead</a>
   {/snippet}
 </VAuthShell>
