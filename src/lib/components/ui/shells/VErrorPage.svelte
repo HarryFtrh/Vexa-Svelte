@@ -11,7 +11,7 @@
     illustrationAlt = '',
     tone = 'primary',
     actionLabel = 'Back to Dashboard',
-    actionTo = '/dashboard',
+    actionTo = '/dashboards/analytics',
     icon,
     children,
     actions
@@ -43,7 +43,7 @@
   <div class="vexa-page-enter w-full max-w-4xl space-y-5">
     <!-- Quiet Top Brand Bar -->
     <div class="flex items-center justify-between px-1">
-      <a href="/dashboard" class="inline-flex items-center gap-2">
+      <a href="/dashboards/analytics" class="inline-flex items-center gap-2">
         <span class="bg-primary text-primary-foreground flex h-7 w-7 items-center justify-center rounded-lg">
           <Command size={14} />
         </span>

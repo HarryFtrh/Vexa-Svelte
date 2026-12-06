@@ -11,6 +11,7 @@ interface DialogBaseOptions {
   inputLabel?: string;
   placeholder?: string;
   defaultValue?: string;
+  timer?: number;
   onConfirm?: (value?: string) => void | Promise<void>;
 }
 
@@ -43,6 +44,7 @@ class DialogStore {
         inputLabel: opts.inputLabel,
         placeholder: opts.placeholder,
         defaultValue: opts.defaultValue,
+        timer: opts.timer,
         onConfirm: opts.onConfirm,
         resolve: resolve as DialogEntry['resolve']
       };

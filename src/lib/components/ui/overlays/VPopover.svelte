@@ -66,8 +66,6 @@
     bind:this={triggerEl}
     class="inline-flex"
     role="presentation"
-    aria-expanded={open}
-    aria-haspopup="dialog"
     onclick={() => (open = !open)}
     onkeydown={(e) => {
       if (e.key === 'Enter') open = !open;

@@ -88,4 +88,27 @@ describe('VButton', () => {
     expect(btn.className).not.toContain('bg-card');
     expect(btn.className).not.toContain('text-foreground');
   });
+
+  it('supports inline feedback states (success, error) with optional stateLabel', () => {
+    const { unmount } = render(VButton, {
+      props: {
+        state: 'success',
+        stateLabel: 'Saved',
+        children: textSnippet('Save Changes')
+      }
+    });
+    const savedBtn = screen.getByRole('button', { name: 'Saved' });
+    expect(savedBtn.className).toContain('bg-success-soft');
+    unmount();
+
+    render(VButton, {
+      props: {
+        state: 'error',
+        stateLabel: 'Failed',
+        children: textSnippet('Save Changes')
+      }
+    });
+    const failedBtn = screen.getByRole('button', { name: 'Failed' });
+    expect(failedBtn.className).toContain('bg-danger-soft');
+  });
 });

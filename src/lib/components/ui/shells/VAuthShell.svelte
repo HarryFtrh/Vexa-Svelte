@@ -6,7 +6,7 @@
     title,
     subtitle = '',
     brandLabel = 'Vexa',
-    illustration = '/illustrations/auth-showcase.jpg',
+    illustration = '/illustrations/auth-showcase.webp',
     headline = 'Calm control for complex operations.',
     caption = 'Analytics, billing, and team management in one clean workspace.',
     maxWidth = 'sm',

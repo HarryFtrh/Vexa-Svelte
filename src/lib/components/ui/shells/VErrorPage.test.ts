@@ -14,7 +14,7 @@ describe('VErrorPage', () => {
         code: '500',
         badge: 'Server Error',
         tone: 'danger',
-        illustration: '/illustrations/error-500.jpg',
+        illustration: '/illustrations/error-500.webp',
         illustrationAlt: 'Server error illustration',
         title: 'Internal server error',
         description: 'Something went wrong on our end. Please try again in a moment.',
@@ -26,7 +26,7 @@ describe('VErrorPage', () => {
     expect(screen.getByText('Server Error')).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Internal server error');
     expect(screen.getByAltText('Server error illustration').getAttribute('src')).toBe(
-      '/illustrations/error-500.jpg'
+      '/illustrations/error-500.webp'
     );
     expect(screen.getByRole('link', { name: /Back to Dashboard/ })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
