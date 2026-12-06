@@ -2,7 +2,7 @@
   import { dialogStore } from '#lib/stores/dialog.svelte';
   import { trapFocus } from '#lib/utils/focusTrap';
   import VButton from '../primitives/VButton.svelte';
-  import { AlertTriangle, CheckCircle2, HelpCircle, Info, Loader2, ShieldAlert, X } from '@lucide/svelte';
+  import { AlertTriangle, Check, HelpCircle, Info, Loader2, X } from '@lucide/svelte';
 
   let active = $derived(dialogStore.queue[0] ?? null);
   let inputValue = $state('');
@@ -13,8 +13,14 @@
     const entry = active;
     inputValue = entry?.defaultValue ?? '';
     verifyInput = '';
-    if (!entry || !panelEl) return;
-    return trapFocus(panelEl);
+    if (!entry) return;
+    const autoTimer =
+      entry.timer && entry.timer > 0 ? setTimeout(() => dialogStore.cancelActive(), entry.timer) : null;
+    const release = panelEl ? trapFocus(panelEl) : undefined;
+    return () => {
+      if (autoTimer) clearTimeout(autoTimer);
+      release?.();
+    };
   });
 
   let isConfirmDisabled = $derived.by(() => {
@@ -27,18 +33,18 @@
   let iconMeta = $derived.by(() => {
     const tone = active?.tone ?? 'primary';
     if (tone === 'success') {
-      return { icon: CheckCircle2, barClass: 'bg-success', badgeClass: 'bg-success-soft text-success' };
+      return { icon: Check, ringClass: 'bg-success-soft text-success ring-success/25' };
     }
     if (tone === 'danger') {
-      return { icon: ShieldAlert, barClass: 'bg-danger', badgeClass: 'bg-danger-soft text-danger' };
+      return { icon: X, ringClass: 'bg-danger-soft text-danger ring-danger/25' };
     }
     if (tone === 'warning') {
-      return { icon: AlertTriangle, barClass: 'bg-warning', badgeClass: 'bg-warning-soft text-warning' };
+      return { icon: AlertTriangle, ringClass: 'bg-warning-soft text-warning ring-warning/25' };
     }
     if (tone === 'info') {
-      return { icon: Info, barClass: 'bg-info', badgeClass: 'bg-info-soft text-info' };
+      return { icon: Info, ringClass: 'bg-info-soft text-info ring-info/25' };
     }
-    return { icon: HelpCircle, barClass: 'bg-primary', badgeClass: 'bg-primary-soft text-primary' };
+    return { icon: HelpCircle, ringClass: 'bg-primary-soft text-primary ring-primary/25' };
   });
 
   const handleSubmit = () => {
@@ -60,7 +66,7 @@
 {#if active}
   {@const IconComp = iconMeta.icon}
   <div
-    class="vexa-backdrop-in fixed inset-0 z-[70] flex items-center justify-center bg-black/45 p-4 backdrop-blur-[3px]"
+    class="vexa-backdrop-in fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4 backdrop-blur-[3px]"
     role="alertdialog"
     aria-modal="true"
     aria-labelledby="vexa-dialog-title-{active.id}"
@@ -75,103 +81,100 @@
     <div
       bind:this={panelEl}
       tabindex="-1"
-      class="vexa-modal-in bg-card border-border shadow-popover w-full max-w-md overflow-hidden rounded-xl border focus:outline-none"
+      class="vexa-modal-in bg-card border-border shadow-popover relative w-full max-w-[400px] overflow-hidden rounded-2xl border px-6 pt-7 pb-6 text-center focus:outline-none"
     >
-      <div class="h-[2px] w-full {iconMeta.barClass}"></div>
+      <button
+        type="button"
+        disabled={dialogStore.loading}
+        class="text-muted hover:text-foreground absolute top-3.5 right-3.5 cursor-pointer rounded-lg p-1.5 transition disabled:opacity-40"
+        aria-label="Close dialog"
+        onclick={() => dialogStore.cancelActive()}
+      >
+        <X size={15} />
+      </button>
 
-      <div class="p-5">
-        <div class="flex items-start gap-3.5">
-          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg {iconMeta.badgeClass}">
-            <IconComp size={20} strokeWidth={1.9} />
-          </div>
-
-          <div class="min-w-0 flex-1 pt-0.5">
-            <div class="flex items-start justify-between gap-2">
-              <h3
-                id="vexa-dialog-title-{active.id}"
-                class="text-foreground text-[15px] leading-snug font-semibold tracking-tight"
-              >
-                {active.title}
-              </h3>
-              <button
-                type="button"
-                disabled={dialogStore.loading}
-                class="text-muted cursor-pointer rounded-md p-1 transition hover:opacity-75 disabled:opacity-40"
-                aria-label="Close dialog"
-                onclick={() => dialogStore.cancelActive()}
-              >
-                <X size={15} />
-              </button>
-            </div>
-            {#if active.description}
-              <p class="text-secondary mt-1.5 text-xs leading-relaxed">
-                {active.description}
-              </p>
-            {/if}
-          </div>
-        </div>
-
-        {#if active.mode === 'prompt'}
-          <div class="mt-4 space-y-1.5">
-            {#if active.inputLabel}
-              <label for="vexa-dialog-prompt-{active.id}" class="text-secondary block text-xs font-medium">
-                {active.inputLabel}
-              </label>
-            {/if}
-            <input
-              id="vexa-dialog-prompt-{active.id}"
-              bind:value={inputValue}
-              type="text"
-              placeholder={active.placeholder ?? 'Type your response...'}
-              class="vexa-focus-ring bg-subtle border-border text-foreground w-full rounded-lg border px-3 py-2 text-xs transition outline-none"
-              onkeydown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault();
-                  handleSubmit();
-                }
-              }}
-            />
-          </div>
-        {/if}
-
-        {#if active.requireText}
-          <div class="mt-4 space-y-1.5">
-            <p class="text-secondary text-xs">
-              Type
-              <code
-                class="bg-subtle border-border text-foreground rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold"
-              >
-                {active.requireText}
-              </code>
-              to confirm this action:
-            </p>
-            <input
-              bind:value={verifyInput}
-              type="text"
-              placeholder={active.requireText}
-              class="vexa-focus-ring bg-subtle border-border text-foreground w-full rounded-lg border px-3 py-2 font-mono text-xs transition outline-none"
-              onkeydown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault();
-                  handleSubmit();
-                }
-              }}
-            />
-          </div>
-        {/if}
-
-        {#if dialogStore.error}
-          <div class="bg-danger-soft text-danger border-danger/30 mt-3.5 rounded-lg border px-3 py-2 text-xs">
-            {dialogStore.error}
-          </div>
-        {/if}
+      <!-- Centered SweetAlert-Style Icon Emblem -->
+      <div
+        class="vexa-swal-icon mx-auto flex h-16 w-16 items-center justify-center rounded-full ring-8 {iconMeta.ringClass}"
+      >
+        <IconComp size={30} strokeWidth={2.25} />
       </div>
 
-      <div class="bg-subtle border-border flex items-center justify-end gap-2 border-t px-5 py-3">
+      <h3
+        id="vexa-dialog-title-{active.id}"
+        class="text-foreground mt-5 text-lg leading-snug font-bold tracking-tight"
+      >
+        {active.title}
+      </h3>
+
+      {#if active.description}
+        <p class="text-secondary mt-2 text-sm leading-relaxed">
+          {active.description}
+        </p>
+      {/if}
+
+      {#if active.mode === 'prompt'}
+        <div class="mt-5 space-y-1.5 text-left">
+          {#if active.inputLabel}
+            <label for="vexa-dialog-prompt-{active.id}" class="text-secondary block text-xs font-medium">
+              {active.inputLabel}
+            </label>
+          {/if}
+          <input
+            id="vexa-dialog-prompt-{active.id}"
+            bind:value={inputValue}
+            type="text"
+            placeholder={active.placeholder ?? 'Type your response...'}
+            class="vexa-focus-ring bg-subtle border-border text-foreground w-full rounded-lg border px-3 py-2.5 text-sm transition outline-none"
+            onkeydown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSubmit();
+              }
+            }}
+          />
+        </div>
+      {/if}
+
+      {#if active.requireText}
+        <div class="mt-5 space-y-2 text-left">
+          <p class="text-secondary text-center text-xs">
+            Type
+            <code
+              class="bg-subtle border-border text-foreground rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold"
+            >
+              {active.requireText}
+            </code>
+            to confirm:
+          </p>
+          <input
+            bind:value={verifyInput}
+            type="text"
+            placeholder={active.requireText}
+            class="vexa-focus-ring bg-subtle border-border text-foreground w-full rounded-lg border px-3 py-2 text-center font-mono text-xs transition outline-none"
+            onkeydown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSubmit();
+              }
+            }}
+          />
+        </div>
+      {/if}
+
+      {#if dialogStore.error}
+        <div class="bg-danger-soft text-danger border-danger/30 mt-4 rounded-lg border px-3 py-2 text-xs">
+          {dialogStore.error}
+        </div>
+      {/if}
+
+      <!-- Centered Action Buttons -->
+      <div class="mt-6 flex items-center justify-center gap-2.5">
         {#if active.mode !== 'alert'}
           <VButton
             variant="secondary"
-            size="sm"
+            size="md"
+            class="min-w-[104px]"
             disabled={dialogStore.loading}
             onclick={() => dialogStore.cancelActive()}
           >
@@ -180,7 +183,8 @@
         {/if}
         <VButton
           variant={active.tone === 'danger' ? 'danger' : 'primary'}
-          size="sm"
+          size="md"
+          class="min-w-[116px]"
           disabled={isConfirmDisabled}
           onclick={handleSubmit}
         >

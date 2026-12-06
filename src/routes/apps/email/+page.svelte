@@ -1,6 +1,7 @@
 <script lang="ts">
   import { INITIAL_EMAILS, type EmailItem } from '#lib/data';
   import { toast } from '#lib/stores/toast.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import { validateComposeEmail } from '#lib/utils/validation';
   import {
     VAvatar,
@@ -67,9 +68,19 @@
     toast.success('Mail sent', { description: `Delivered to ${res.data.to}` });
   };
 
-  const deleteEmail = (id: string) => {
+  const deleteEmail = async (id: string) => {
+    const target = emails.find((e) => e.id === id);
+    if (!target) return;
+    const ok = await dialog.confirm({
+      title: 'Delete Email?',
+      description: `Move "${target.subject}" to trash?`,
+      tone: 'danger',
+      confirmText: 'Delete'
+    });
+    if (!ok) return;
     emails = emails.filter((e) => e.id !== id);
     if (selected?.id === id) selected = null;
+    toast.success('Email deleted', { description: target.subject });
   };
 
   const folders = [

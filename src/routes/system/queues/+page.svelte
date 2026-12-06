@@ -95,9 +95,9 @@
 
 <div class="vexa-page-enter space-y-6">
   <VPageHeader
-    title="System Health & Queue Monitor"
-    subtitle="Live /readyz health probes & background worker pool telemetry"
-    badge={`/readyz: ${overallStatus.toUpperCase()}`}
+    title="System Health & Queues"
+    subtitle="Service health checks and background job queues."
+    badge={`STATUS: ${overallStatus.toUpperCase()}`}
     live={overallStatus === 'pass'}
   >
     {#snippet actions()}
@@ -145,10 +145,7 @@
     </VStatCard>
   </div>
 
-  <VCard
-    title="Readiness Dependency Probes (GET /readyz)"
-    subtitle={`${probes.length} subsystems monitored in real time`}
-  >
+  <VCard title="Service Health Checks" subtitle={`${probes.length} subsystems monitored in real time`}>
     <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
       {#each probes as probe (probe.name)}
         <div class="border-border bg-subtle space-y-2 rounded-xl border p-4">
