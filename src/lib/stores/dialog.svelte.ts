@@ -110,6 +110,14 @@ export const dialog = {
       confirmText: 'Done',
       ...opts
     }),
+  warning: (title: string, description?: string, opts: Partial<DialogBaseOptions> = {}) =>
+    dialogStore.enqueue<void>('alert', {
+      title,
+      description,
+      tone: 'warning',
+      confirmText: 'Got it',
+      ...opts
+    }),
   error: (title: string, description?: string, opts: Partial<DialogBaseOptions> = {}) =>
     dialogStore.enqueue<void>('alert', {
       title,
