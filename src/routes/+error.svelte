@@ -10,10 +10,10 @@
   const badge = $derived(isServerError ? 'Server Error' : isForbidden ? 'Forbidden' : 'Not Found');
   const illustration = $derived(
     isServerError
-      ? '/illustrations/error-500.jpg'
+      ? '/illustrations/error-500.webp'
       : isForbidden
-        ? '/illustrations/error-403.jpg'
-        : '/illustrations/error-404.jpg'
+        ? '/illustrations/error-403.webp'
+        : '/illustrations/error-404.webp'
   );
   const title = $derived(
     isServerError ? 'Internal server error' : isForbidden ? 'Access denied' : 'Page not found'

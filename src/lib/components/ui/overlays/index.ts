@@ -8,5 +8,6 @@ export { default as VModal } from './VModal.svelte';
 export { default as VNetworkBanner } from './VNetworkBanner.svelte';
 export { default as VPopover } from './VPopover.svelte';
 export { default as VShortcutsModal } from './VShortcutsModal.svelte';
+export { default as VStatusBar } from './VStatusBar.svelte';
 export { default as VToaster } from './VToaster.svelte';
 export { default as VTooltip } from './VTooltip.svelte';

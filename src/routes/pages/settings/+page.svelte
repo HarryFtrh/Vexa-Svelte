@@ -13,6 +13,7 @@
     VCopyButton,
     VInput,
     VPageHeader,
+    VStatusBar,
     VSwitch,
     VTabs
   } from '#lib/components/ui';
@@ -73,11 +74,23 @@
     loadDeveloperSettings();
   });
 
+  let saveBtnState = $state<'idle' | 'loading' | 'success' | 'error'>('idle');
+  let saveStatus = $state<'idle' | 'saving' | 'saved' | 'error' | 'offline'>('saved');
+  let lastSavedAt = $state('Just now');
+
   const save = (e: Event) => {
     e.preventDefault();
-    toast.success('Settings saved', {
-      description: `${tab.toUpperCase()} preferences persisted.`
-    });
+    saveBtnState = 'loading';
+    saveStatus = 'saving';
+    lastSavedAt = '';
+    setTimeout(() => {
+      saveBtnState = 'success';
+      saveStatus = 'saved';
+      lastSavedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      setTimeout(() => {
+        saveBtnState = 'idle';
+      }, 1800);
+    }, 450);
   };
 
   const toggleTotp = async () => {
@@ -190,7 +203,18 @@
           <VInput id="set-email" bind:value={profile.email} label="Email" type="email" />
           <VInput id="set-org" bind:value={profile.org} label="Organization" />
         </div>
-        <VButton type="submit" variant="primary" size="md">Save Changes</VButton>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <VButton
+            type="submit"
+            variant="primary"
+            size="md"
+            state={saveBtnState}
+            stateLabel={saveBtnState === 'loading' ? 'Saving...' : saveBtnState === 'success' ? 'Saved' : ''}
+          >
+            Save Changes
+          </VButton>
+          <VStatusBar status={saveStatus} timestamp={lastSavedAt} />
+        </div>
       </form>
     </div>
   {:else if tab === 'security'}

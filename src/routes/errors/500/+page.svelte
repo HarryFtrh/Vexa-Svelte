@@ -11,7 +11,7 @@
   code="500"
   badge="Server Error"
   tone="danger"
-  illustration="/illustrations/error-500.jpg"
+  illustration="/illustrations/error-500.webp"
   illustrationAlt="Server error illustration"
   title="Internal server error"
   description="Something went wrong on our end. Please try again in a moment."

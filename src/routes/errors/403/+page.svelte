@@ -11,7 +11,7 @@
   code="403"
   badge="Forbidden"
   tone="danger"
-  illustration="/illustrations/error-403.jpg"
+  illustration="/illustrations/error-403.webp"
   illustrationAlt="Restricted access illustration"
   title="Access denied"
   description="You don't have permission to view this page. Contact your administrator if you think this is a mistake."

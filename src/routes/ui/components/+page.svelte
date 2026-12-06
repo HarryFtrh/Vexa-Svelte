@@ -42,6 +42,7 @@
     VSelect,
     VSkeleton,
     VSlider,
+    VStatusBar,
     VStepper,
     VSwitch,
     VTabs,
@@ -122,15 +123,38 @@
     });
     if (ok) toast.error('API key revoked');
   };
+
+  let saveBtnState = $state<'idle' | 'loading' | 'success' | 'error'>('idle');
+  let syncStatus = $state<'idle' | 'saving' | 'saved' | 'error' | 'offline'>('saved');
+  let syncTime = $state('Just now');
+
+  const runInlineSave = (shouldFail = false) => {
+    saveBtnState = 'loading';
+    syncStatus = 'saving';
+    syncTime = '';
+    setTimeout(() => {
+      if (shouldFail) {
+        saveBtnState = 'error';
+        syncStatus = 'error';
+      } else {
+        saveBtnState = 'success';
+        syncStatus = 'saved';
+        syncTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+      setTimeout(() => {
+        saveBtnState = 'idle';
+      }, 1800);
+    }, 600);
+  };
 </script>
 
 <div class="vexa-page-enter space-y-5">
   <VPageHeader
     title="UI Kit & Components"
-    subtitle="48 components organized into primitives, navigation, overlays, widgets, and shells."
+    subtitle="65 components organized into primitives, navigation, overlays, widgets, and shells."
   >
     {#snippet actions()}
-      <VBadge variant="primary">48 Components</VBadge>
+      <VBadge variant="primary">65 Components</VBadge>
       <VButton variant="secondary" size="sm" onclick={() => (drawerOpen = true)}>Drawer</VButton>
       <VButton size="sm" onclick={() => (modalOpen = true)}>Modal</VButton>
     {/snippet}
@@ -315,6 +339,57 @@
             <VAlert variant="info" title="Info Alert" description="Clean restrained inline banner." />
             <VAlert variant="success" title="Saved" description="Configuration synced cleanly." />
           </div>
+        </div>
+      </VCard>
+
+      <VCard
+        title="Inline & Non-Toast Feedback"
+        subtitle="Button inline states, live save status bar, and dismissible alerts"
+        class="lg:col-span-2"
+      >
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <VButton
+              size="sm"
+              state={saveBtnState}
+              stateLabel={saveBtnState === 'loading'
+                ? 'Saving...'
+                : saveBtnState === 'success'
+                  ? 'Saved'
+                  : saveBtnState === 'error'
+                    ? 'Save Failed'
+                    : ''}
+              onclick={() => runInlineSave(false)}
+            >
+              Save Changes
+            </VButton>
+            <VButton variant="secondary" size="sm" onclick={() => runInlineSave(true)}>
+              Simulate Error
+            </VButton>
+            <VButton
+              variant="ghost"
+              size="sm"
+              onclick={() => {
+                syncStatus = syncStatus === 'offline' ? 'saved' : 'offline';
+                syncTime = syncStatus === 'saved' ? 'Just now' : '';
+              }}
+            >
+              Toggle Offline
+            </VButton>
+          </div>
+          <VStatusBar status={syncStatus} timestamp={syncTime}>
+            {#snippet actions()}
+              {#if syncStatus === 'error'}
+                <VButton variant="danger" size="xs" onclick={() => runInlineSave(false)}>Retry</VButton>
+              {/if}
+            {/snippet}
+          </VStatusBar>
+          <VAlert
+            variant="warning"
+            title="Dismissible Inline Banner"
+            description="Stays visible until the user explicitly closes it — ideal for form validation or billing warnings."
+            dismissible
+          />
         </div>
       </VCard>
 
