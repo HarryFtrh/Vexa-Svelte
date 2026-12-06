@@ -7,10 +7,11 @@
 ![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?logo=tailwindcss&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-0ea5e9?logo=githubpages&logoColor=white)](https://harryftrh.github.io/Vexa-Svelte/)
 
 A modern, standalone **SvelteKit + Svelte 5 (Runes) + Tailwind CSS v4** enterprise SaaS & ERP admin dashboard template with **65 reusable UI components**, **30+ pages**, ergonomic Light / Dark / Semi-Dark themes, and static SPA deployment out of the box.
 
-> Looking for the Vue 3 version? Check out **[vexa-vue](https://github.com/HarryFtrh/vexa-vue)**.
+> **[Open Live Demo →](https://harryftrh.github.io/Vexa-Svelte/)** · Looking for the Vue 3 version? Check out **[vexa-vue](https://github.com/HarryFtrh/vexa-vue)**.
 
 ---
 
@@ -65,7 +66,7 @@ npm run dev
 
 ### Starter Kit (`starter` — Clean, No Demo Routes)
 
-Includes all 64 Svelte 5 UI components, enterprise utilities, Theme Studio, TanStack Table v9, Floating UI, AutoAnimate, and Zod Login with all demo routes stripped out:
+Includes all 65 Svelte 5 UI components, enterprise utilities, Theme Studio, TanStack Table v9, Floating UI, AutoAnimate, and Zod Login with all demo routes stripped out:
 
 ```bash
 git clone -b starter https://github.com/HarryFtrh/Vexa-Svelte.git my-app
@@ -130,7 +131,7 @@ src/
 │   │   ├── layout/      # DashboardShell, SidebarNav, CommandPalette, ThemePopover, TopbarMenus
 │   │   ├── map/         # IndonesiaMapCanvas (Leaflet)
 │   │   ├── tables/      # MemberInspectDrawer
-│   │   └── ui/          # 64 reusable Svelte 5 UI components
+│   │   └── ui/          # 65 reusable Svelte 5 UI components
 │   │       ├── primitives/  # VButton, VInput, VBadge, VCard, VProgress, VSwitch, ...
 │   │       ├── navigation/  # VBreadcrumb, VPageHeader, VPagination, VSegmented, VStepper, VTabs
 │   │       ├── overlays/    # VModal, VDrawer, VPopover, VDropdown, VTooltip, VToaster, ...
@@ -147,6 +148,8 @@ src/
 
 ## Documentation & Governance
 
+- [Component Cheat Sheet](docs/COMPONENTS.md) — copy-paste recipes for `dialog.*()`, `VButton` inline states, `VStatusBar`, `VDataTable`, Zod forms, and modals
+- [Backend Integration Guide](docs/BACKEND_INTEGRATION.md) — switching `vexaClient` from mock mode to your REST / Laravel / Go / Node API
 - [Changelog](CHANGELOG.md) — release history and upgrade notes
 - [Contributing Guide](CONTRIBUTING.md) — development workflow and PR checklist
 - [Security Policy](SECURITY.md) — vulnerability disclosure process

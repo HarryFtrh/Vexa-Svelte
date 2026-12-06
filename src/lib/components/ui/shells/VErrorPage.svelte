@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { ArrowLeft, Command } from '@lucide/svelte';
+  const withBase = (p: string) => (p.startsWith('/') ? `${import.meta.env.BASE_URL}${p.slice(1)}` : p);
 
   let {
     code,
@@ -43,7 +44,7 @@
   <div class="vexa-page-enter w-full max-w-4xl space-y-5">
     <!-- Quiet Top Brand Bar -->
     <div class="flex items-center justify-between px-1">
-      <a href="/dashboards/analytics" class="inline-flex items-center gap-2">
+      <a href={withBase('/dashboards/analytics')} class="inline-flex items-center gap-2">
         <span class="bg-primary text-primary-foreground flex h-7 w-7 items-center justify-center rounded-lg">
           <Command size={14} />
         </span>
@@ -63,7 +64,7 @@
       >
         {#if illustration}
           <img
-            src={illustration}
+            src={withBase(illustration)}
             alt={illustrationAlt || title}
             class="aspect-[4/3] h-full w-full object-cover"
           />
@@ -105,7 +106,7 @@
           <div class="mt-7 flex flex-wrap items-center gap-2.5">
             {#if actionLabel}
               <a
-                href={actionTo}
+                href={withBase(actionTo)}
                 class="vexa-btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold"
               >
                 <ArrowLeft size={14} />

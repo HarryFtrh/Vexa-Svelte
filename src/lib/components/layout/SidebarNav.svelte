@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { NavGroup } from '#lib/data';
+  const withBase = (p: string) => (p.startsWith('/') ? `${import.meta.env.BASE_URL}${p.slice(1)}` : p);
   import { themeStore } from '#lib/stores/theme.svelte';
   import Icon from '../Icon.svelte';
   import TenantSwitcher from './TenantSwitcher.svelte';
@@ -116,7 +117,7 @@
                           data-active={isRouteActive(child.to) ? 'true' : 'false'}
                         >
                           <a
-                            href={child.to}
+                            href={withBase(child.to)}
                             class="vexa-nav-item relative flex items-center gap-2 rounded-md px-2.5 py-1.5 text-[13px] {isRouteActive(
                               child.to
                             )
@@ -136,7 +137,7 @@
             </div>
           {:else if item.to}
             <a
-              href={item.to}
+              href={withBase(item.to)}
               class="vexa-nav-item relative flex items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] font-medium {isRouteActive(
                 item.to
               )

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { Command } from '@lucide/svelte';
+  const withBase = (p: string) => (p.startsWith('/') ? `${import.meta.env.BASE_URL}${p.slice(1)}` : p);
 
   let {
     title,
@@ -53,7 +54,7 @@
 
     <div class="mx-auto my-auto w-full max-w-lg space-y-6 py-8">
       <div class="border-border bg-card overflow-hidden rounded-2xl border">
-        <img src={illustration} alt={title} class="aspect-[4/3] w-full object-cover" />
+        <img src={withBase(illustration)} alt={title} class="aspect-[4/3] w-full object-cover" />
       </div>
       <div class="space-y-2">
         <h2 class="text-2xl leading-snug font-bold tracking-tight xl:text-3xl">{headline}</h2>

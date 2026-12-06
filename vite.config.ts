@@ -7,6 +7,9 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     sveltekit({
+      paths: {
+        base: (process.env.BASE_PATH || '') as '' | `/${string}`
+      },
       adapter: adapter({
         pages: 'build',
         assets: 'build',
