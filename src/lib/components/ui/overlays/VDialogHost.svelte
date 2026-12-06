@@ -1,16 +1,20 @@
 <script lang="ts">
   import { dialogStore } from '#lib/stores/dialog.svelte';
+  import { trapFocus } from '#lib/utils/focusTrap';
   import VButton from '../primitives/VButton.svelte';
   import { AlertTriangle, CheckCircle2, HelpCircle, Info, Loader2, ShieldAlert, X } from '@lucide/svelte';
 
   let active = $derived(dialogStore.queue[0] ?? null);
   let inputValue = $state('');
   let verifyInput = $state('');
+  let panelEl = $state<HTMLElement | null>(null);
 
   $effect(() => {
     const entry = active;
     inputValue = entry?.defaultValue ?? '';
     verifyInput = '';
+    if (!entry || !panelEl) return;
+    return trapFocus(panelEl);
   });
 
   let isConfirmDisabled = $derived.by(() => {
@@ -69,7 +73,9 @@
     }}
   >
     <div
-      class="vexa-modal-in bg-card border-border shadow-popover w-full max-w-md overflow-hidden rounded-xl border"
+      bind:this={panelEl}
+      tabindex="-1"
+      class="vexa-modal-in bg-card border-border shadow-popover w-full max-w-md overflow-hidden rounded-xl border focus:outline-none"
     >
       <div class="h-[2px] w-full {iconMeta.barClass}"></div>
 

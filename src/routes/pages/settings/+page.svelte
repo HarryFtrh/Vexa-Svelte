@@ -4,6 +4,7 @@
   import { VexaValidationError } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
   import { toast } from '#lib/stores/toast.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import AppearanceStudio from '#lib/components/layout/AppearanceStudio.svelte';
   import {
     VBadge,
@@ -79,7 +80,16 @@
     });
   };
 
-  const toggleTotp = () => {
+  const toggleTotp = async () => {
+    if (totpEnabled) {
+      const ok = await dialog.confirm({
+        title: 'Disable Two-Factor Authentication?',
+        description: 'Your account will no longer require a TOTP verification code on sign-in.',
+        tone: 'warning',
+        confirmText: 'Disable 2FA'
+      });
+      if (!ok) return;
+    }
     totpEnabled = !totpEnabled;
     toast.success(totpEnabled ? 'TOTP 2FA enabled' : 'TOTP 2FA disabled', {
       description: 'Updated TOTP Authenticator configuration.'
@@ -132,6 +142,13 @@
   };
 
   const revokeToken = async (id: string) => {
+    const ok = await dialog.confirm({
+      title: 'Revoke API Token?',
+      description: 'Any services using this bearer token will lose access immediately.',
+      tone: 'danger',
+      confirmText: 'Revoke Token'
+    });
+    if (!ok) return;
     await vexaClient.tokens.revoke(id);
     await loadDeveloperSettings();
     toast.success('API token revoked');

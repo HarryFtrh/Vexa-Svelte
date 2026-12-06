@@ -11,6 +11,7 @@
     VTimeline
   } from '#lib/components/ui';
   import { toast } from '#lib/stores/toast.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import {
     Briefcase,
     Calendar,
@@ -135,12 +136,18 @@
     }
   ]);
 
-  const revokeSession = (id: string) => {
+  const revokeSession = async (id: string) => {
     const target = sessions.find((s) => s.id === id);
+    if (!target) return;
+    const ok = await dialog.confirm({
+      title: 'Revoke Active Session?',
+      description: `Sign out ${target.device} immediately?`,
+      tone: 'danger',
+      confirmText: 'Revoke Session'
+    });
+    if (!ok) return;
     sessions = sessions.filter((s) => s.id !== id);
-    if (target) {
-      toast.success('Session revoked', { description: `Signed out ${target.device}.` });
-    }
+    toast.success('Session revoked', { description: `Signed out ${target.device}.` });
   };
 </script>
 

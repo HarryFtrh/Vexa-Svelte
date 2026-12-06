@@ -2,6 +2,7 @@
   import type { FailedQueueJob, HealthProbeItem, QueueStatsSummary } from '#lib/data';
   import { vexaClient } from '#lib/sdk/instance';
   import { toast } from '#lib/stores/toast.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import {
     VBadge,
     VButton,
@@ -55,6 +56,15 @@
   });
 
   const handleRetry = async (idOrAll: string) => {
+    if (idOrAll === 'all') {
+      const ok = await dialog.confirm({
+        title: 'Retry All Failed Jobs?',
+        description: 'Re-queue every job in the Dead-Letter Queue back to pending workers.',
+        tone: 'warning',
+        confirmText: 'Retry All'
+      });
+      if (!ok) return;
+    }
     try {
       await vexaClient.system.retryFailedJob(idOrAll);
       await refreshAll();

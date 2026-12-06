@@ -259,17 +259,33 @@
     </div>
   {:else if activeTab === 'overlays'}
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <VCard title="Toast & Promise Dialogs" subtitle="Imperative toast() and await dialog.*() APIs">
+      <VCard
+        title="Lightweight SweetAlert Dialogs & Toasts"
+        subtitle="Zero-dependency await dialog.*() modals + toast() notifications"
+      >
         <div class="space-y-4">
           <div class="flex flex-wrap gap-2">
-            <VButton variant="secondary" size="sm" onclick={() => toast.success('Changes saved')}>
-              Success Toast
+            <VButton
+              variant="secondary"
+              size="sm"
+              onclick={() => dialog.success('Deployment Complete', 'All services are live and healthy.')}
+            >
+              Success Dialog
             </VButton>
-            <VButton variant="secondary" size="sm" onclick={() => toast.warning('Quota at 90%')}>
-              Warning
+            <VButton
+              variant="secondary"
+              size="sm"
+              onclick={() =>
+                dialog.warning('Storage Quota at 90%', 'Upgrade your plan or archive old assets.')}
+            >
+              Warning Dialog
             </VButton>
-            <VButton variant="secondary" size="sm" onclick={() => toast.error('Request failed')}>
-              Error
+            <VButton
+              variant="secondary"
+              size="sm"
+              onclick={() => dialog.error('Request Failed', 'The upstream gateway timed out after 30s.')}
+            >
+              Error Dialog
             </VButton>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -278,6 +294,9 @@
             </VButton>
             <VButton variant="secondary" size="sm" onclick={runPromptDialog}>Prompt Dialog</VButton>
             <VButton variant="danger" size="sm" onclick={runDangerDialog}>Typed Guard</VButton>
+            <VButton variant="ghost" size="sm" onclick={() => toast.success('Changes saved')}>
+              Quick Toast
+            </VButton>
           </div>
           <div class="space-y-2.5 pt-1">
             <VAlert variant="info" title="Info Alert" description="Clean restrained inline banner." />
