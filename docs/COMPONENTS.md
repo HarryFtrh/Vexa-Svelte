@@ -191,10 +191,10 @@ Supports sorting, search, density switcher, column visibility, saved views, cust
 
 ## Component Layers Overview
 
-| Layer | Directory | Examples |
-| :--- | :--- | :--- |
-| **Primitives** | `src/lib/components/ui/primitives/` | `VButton`, `VInput`, `VBadge`, `VCard`, `VCheckbox`, `VSwitch`, `VProgress`, `VCurrencyInput`, `VOtpInput`, `VCopyButton` |
-| **Navigation** | `src/lib/components/ui/navigation/` | `VPageHeader`, `VBreadcrumb`, `VTabs`, `VSegmented`, `VPagination`, `VStepper`, `VDocStatusBar`, `VStickyActionBar` |
-| **Overlays** | `src/lib/components/ui/overlays/` | `VDialogHost`, `VConfirmDialog`, `VModal`, `VDrawer`, `VPopover`, `VDropdown`, `VTooltip`, `VAlert`, `VStatusBar`, `VToaster` |
-| **Widgets** | `src/lib/components/ui/widgets/` | `VDataTable`, `VSelect`, `VMultiSelect`, `VDatePicker`, `VDateRangePicker`, `VEChart`, `VRichEditor`, `VLineItemsGrid`, `VPdfViewer`, `VBarcode`, `VDataMatrix`, `VSignaturePad` |
-| **Shells** | `src/lib/components/ui/shells/` | `VAuthShell`, `VErrorPage` |
+| Layer          | Directory                           | Examples                                                                                                                                                                         |
+| :------------- | :---------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Primitives** | `src/lib/components/ui/primitives/` | `VButton`, `VInput`, `VBadge`, `VCard`, `VCheckbox`, `VSwitch`, `VProgress`, `VCurrencyInput`, `VOtpInput`, `VCopyButton`                                                        |
+| **Navigation** | `src/lib/components/ui/navigation/` | `VPageHeader`, `VBreadcrumb`, `VTabs`, `VSegmented`, `VPagination`, `VStepper`, `VDocStatusBar`, `VStickyActionBar`                                                              |
+| **Overlays**   | `src/lib/components/ui/overlays/`   | `VDialogHost`, `VConfirmDialog`, `VModal`, `VDrawer`, `VPopover`, `VDropdown`, `VTooltip`, `VAlert`, `VStatusBar`, `VToaster`                                                    |
+| **Widgets**    | `src/lib/components/ui/widgets/`    | `VDataTable`, `VSelect`, `VMultiSelect`, `VDatePicker`, `VDateRangePicker`, `VEChart`, `VRichEditor`, `VLineItemsGrid`, `VPdfViewer`, `VBarcode`, `VDataMatrix`, `VSignaturePad` |
+| **Shells**     | `src/lib/components/ui/shells/`     | `VAuthShell`, `VErrorPage`                                                                                                                                                       |
