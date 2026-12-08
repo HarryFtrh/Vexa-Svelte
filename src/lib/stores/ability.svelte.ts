@@ -13,6 +13,10 @@ class AbilityStore {
   permissions = $state<string[]>(permissionsFromRole(initialRole));
   private ability = $derived(createAbility(this.permissions));
 
+  get casl() {
+    return this.ability.casl;
+  }
+
   can(actionOrPerm: string, subject?: string): boolean {
     return this.ability.can(actionOrPerm, subject);
   }
