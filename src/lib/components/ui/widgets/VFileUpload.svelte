@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import { UploadCloud, FileText, CheckCircle2, AlertCircle, X, RotateCcw, Loader2 } from '@lucide/svelte';
-  import { toast } from '#lib/stores/toast.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import { compressImageFile } from '#lib/utils/image';
   import { validateUploadFile } from '#lib/utils/uploadValidation';
 
@@ -64,11 +64,16 @@
         entry.progress = 100;
         entry.status = 'done';
         onUploaded?.(entry.file);
-        toast.success('Upload complete', { description: entry.name });
+        dialog.alert({
+          title: 'Upload Complete',
+          description: entry.name,
+          tone: 'success',
+          timer: 1600
+        });
       } catch (err) {
         entry.status = 'error';
         entry.error = err instanceof Error ? err.message : 'Upload failed';
-        toast.error('Upload failed', { description: entry.name });
+        dialog.error('Upload failed', entry.name);
       }
       return;
     }
@@ -87,7 +92,12 @@
         delete timers[id];
         target.status = 'done';
         onUploaded?.(target.file);
-        toast.success('File uploaded', { description: `${target.name} (${formatBytes(target.size)})` });
+        dialog.alert({
+          title: 'File Uploaded',
+          description: `${target.name} (${formatBytes(target.size)})`,
+          tone: 'success',
+          timer: 1600
+        });
       }
     }, 180);
     timers[id] = timer;
@@ -101,7 +111,7 @@
       if (maxFiles !== undefined && activeCount >= maxFiles) {
         const reason = `Maximum ${maxFiles} file${maxFiles > 1 ? 's' : ''} allowed`;
         onRejected?.({ file: rawFile, reason });
-        toast.error('File limit reached', { description: `${rawFile.name}: ${reason}.` });
+        dialog.error('File limit reached', `${rawFile.name}: ${reason}.`);
         continue;
       }
 
@@ -128,7 +138,7 @@
           ...entries
         ];
         onRejected?.({ file: rawFile, reason });
-        toast.error('File rejected', { description: `${rawFile.name} — ${reason}.` });
+        dialog.error('File rejected', `${rawFile.name} — ${reason}.`);
         continue;
       }
 

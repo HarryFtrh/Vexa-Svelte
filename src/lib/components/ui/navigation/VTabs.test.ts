@@ -60,4 +60,41 @@ describe('VTabs', () => {
     expect(disabledTab.getAttribute('aria-selected')).toBe('false');
     expect(onchange).not.toHaveBeenCalled();
   });
+
+  it('supports ArrowRight keyboard navigation and skips disabled tabs', async () => {
+    const onchange = vi.fn();
+    render(VTabs, {
+      props: {
+        value: 'overview',
+        items: ITEMS,
+        onchange
+      }
+    });
+
+    const firstTab = screen.getByRole('tab', { name: /Overview/ });
+    await fireEvent.keyDown(firstTab, { key: 'ArrowRight' });
+    expect(onchange).toHaveBeenCalledWith('billing');
+  });
+
+  it('supports vertical orientation with ArrowDown navigation and grow mode', async () => {
+    const onchange = vi.fn();
+    const { unmount } = render(VTabs, {
+      props: {
+        value: 'overview',
+        items: ITEMS,
+        orientation: 'vertical',
+        variant: 'underline',
+        onchange
+      }
+    });
+    expect(screen.getByRole('tablist').getAttribute('aria-orientation')).toBe('vertical');
+    await fireEvent.keyDown(screen.getByRole('tab', { name: /Overview/ }), { key: 'ArrowDown' });
+    expect(onchange).toHaveBeenCalledWith('billing');
+    unmount();
+
+    render(VTabs, {
+      props: { value: 'overview', items: ITEMS, grow: true }
+    });
+    expect(screen.getByRole('tab', { name: /Overview/ }).className).toContain('flex-1');
+  });
 });

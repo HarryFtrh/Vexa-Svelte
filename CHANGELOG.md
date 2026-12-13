@@ -5,6 +5,63 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.25.0] - 2026-12-13
+
+### Added
+
+- **CASL 7 RBAC & `navigationStore`**: Powered `abilityStore` with `@casl/ability` 7 (`createMongoAbility`, inverted `!subject:action` rules) and extracted `navigationStore` (`src/lib/stores/navigation.svelte.ts`) for CASL-filtered menus and shell state (1:1 parity with `vexa-vue`).
+- **AI-Ready Template Docs**: Added `AGENTS.md` and `.agents/skills/vexa-template/SKILL.md` so AI coding agents immediately discover all 65 `V*` components, Svelte 5 rune stores, subpath routing helpers, and semantic CSS tokens.
+- **Expanded Showcase & Tests (36/36 Suites)**: Added interactive `VTabs` (`pill` + `icon`, `grow`, `vertical`) showcase card in `/ui/components`, plus 5 new Vitest suites (`VCurrencyInput`, `VOtpInput`, `VCopyButton`, `VDocStatusBar`, and `navigation.test.ts`).
+
+### Changed
+
+- **SweetAlert-First Feedback Across All Routes**: Eliminated noisy corner `toast.*` calls across all 27 app routes, `VFileUpload`, and `TopbarMenus` in favor of centered SweetAlert `dialog.alert({ tone: 'success', timer })` / `dialog.error` / `dialog.confirm` and inline `VButton state` feedback (keeping `VToaster` in `UiOverlaysTab` showcase).
+- **CI Format Gate & Docs Sync**: Added `npm run format:check` to `.github/workflows/ci.yml`, fixed `VITE_API_URL` env var name in `README.md`, and added `VTabs` & CASL 7 recipes to `docs/COMPONENTS.md`.
+
+### Fixed
+
+- **Subpath Routing (`withBase` / `stripBase`) & VTabs Pill Alignment**: Added `#lib/utils/paths` + `paths.relative: false` for clean GitHub Pages subpath navigation and aligned `VTabs` pill indicator with `offsetLeft` and `offsetTop`.
+
+## [2.24.0] - 2026-12-07
+
+### Added
+
+- **Vuetify-Style `VTabs` Polish**: Added smooth sliding active indicator (`translate3d` + `ResizeObserver`), optional `item.icon`, `grow` full-width mode, `orientation="vertical"` support, single-row horizontal scroll strip (`.vexa-no-scrollbar`), bordered tray for `variant="pill"`, and full WAI-ARIA keyboard navigation (`ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`/`Home`/`End`, skipping disabled tabs) with expanded Vitest coverage.
+
+### Changed
+
+- **Modular CSS Architecture**: Split monolithic stylesheets into focused modules — `tokens.css` + `presets.css`, `keyframes.css` + `motion.css`, and `components.css` + `leaflet.css`.
+- **Modular Data, Utils, SDK & Routes**: Decomposed `data/apps.ts` into domain modules (`users`, `invoices`, `workspace`, `schedule`), split `utils/theme.ts` (`tokens`, `presets`), extracted `sdk/http.ts` from `sdk/client.ts`, extracted `VDataTable` popovers (`Views`, `Export`, `Columns`) and `tableTypes.ts`, and split `/pages/settings` & `/ui/components` into dedicated tab sub-components.
+
+## [2.23.0] - 2026-12-06
+
+### Added
+
+- **Inline Button Feedback States (`VButton`)**: Added optional `state` (`'idle' | 'loading' | 'success' | 'error'`) and `stateLabel` props to `VButton` for zero-toast inline save/error feedback, plus unit tests in `VButton.test.ts`.
+- **Inline Save & Sync Status Strip (`VStatusBar`)**: Added new `VStatusBar` component (`idle` / `saving` / `saved` / `error` / `offline` with timestamp & `actions` snippet) with Vitest coverage (`VStatusBar.test.ts`, 31/31 test files passing).
+- **Non-Toast Feedback Showcase & Settings Integration**: Added interactive Inline & Non-Toast Feedback showcase card in `/ui/components` and wired `VButton` inline state + `VStatusBar` into `/pages/settings` Account save flow.
+
+### Changed
+
+- **WebP Editorial Illustrations (-2.09 MB)**: Converted all 4 editorial JPG illustrations (`auth-showcase`, `error-403`, `error-404`, `error-500`) to crisp WebP (`2.15 MB` → `60 kB`, -97%).
+- **65 UI Components Sync**: Updated component count badges and `README.md` to reflect all 65 reusable `V*` components.
+
+## [2.22.0] - 2026-12-06
+
+### Added
+
+- **Auto-Close Timer & Showcase Demo (`dialog.alert({ timer })`)**: Added optional `timer` auto-close support to `dialogStore` and `VDialogHost`, plus an interactive Auto-Close (2.5s) demo button in `/ui/components`.
+- **Overlay Unit Test Coverage (`VDialogHost` & `VConfirmDialog`)**: Added Vitest suites covering centered SweetAlert confirmations, typed `requireText` guards, prompts, `timer` auto-close, and keyboard `Escape` dismissal (30/30 test files passing).
+
+### Changed
+
+- **True SweetAlert-Style `VDialogHost` & `VConfirmDialog`**: Redesigned both confirmation and imperative dialogs into centered `400px` SweetAlert-style modals with a `64px` circular ring-8 icon emblem, `@keyframes vexaSwalPop` entrance animation, centered typography/buttons, and `trapFocus`.
+- **Email Delete Guard & Clean Copy/i18n**: Protected email deletion in `/apps/email` with `dialog.confirm()`, removed remaining backend-specific jargon (`Argon2id`, `Pennant`, `Immutable`, `/readyz`, `PostgreSQL RLS`) across routes & mock data, synced Indonesian `dictionary.ts` keys, and replaced static inline banner gradients with `.vexa-banner-glow`.
+
+### Fixed
+
+- **Zero `svelte-check` Warnings (`VPopover`)**: Removed invalid `aria-expanded` / `aria-haspopup` on the `role="presentation"` trigger wrapper so `svelte-check` passes with `0 errors and 0 warnings`.
+
 ## [2.21.0] - 2026-12-06
 
 ### Added

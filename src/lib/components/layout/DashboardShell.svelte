@@ -2,11 +2,9 @@
   import type { Snippet } from 'svelte';
   import { afterNavigate, goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { NAVIGATION_GROUPS } from '#lib/data';
-  import { setAutoTranslateLocale } from '#lib/utils/theme';
-  import { loadLocale, saveLocale } from '#lib/sdk';
+  import { stripBase, withBase } from '#lib/utils/paths';
   import { themeStore } from '#lib/stores/theme.svelte';
-  import { abilityStore } from '#lib/stores/ability.svelte';
+  import { navigationStore } from '#lib/stores/navigation.svelte';
   import VBreadcrumb from '../ui/navigation/VBreadcrumb.svelte';
   import VShortcutsModal from '../ui/overlays/VShortcutsModal.svelte';
   import VTooltip from '../ui/overlays/VTooltip.svelte';
@@ -19,11 +17,6 @@
 
   let { children }: { children: Snippet } = $props();
 
-  let mobileMenuOpen = $state(false);
-  let searchOpen = $state(false);
-  let shortcutsOpen = $state(false);
-  let expandedGroups = $state<Record<string, boolean>>({ Dashboards: true });
-  let locale = $state<'id' | 'en'>(loadLocale());
   let navTick = $state(0);
   let showRouteBar = $state(false);
 
@@ -35,22 +28,20 @@
     if (typeof window !== 'undefined') window.scrollTo(0, 0);
   });
 
-  const toggleLocale = () => {
-    const next = locale === 'id' ? 'en' : 'id';
-    locale = next;
-    saveLocale(next);
-    setAutoTranslateLocale(next);
-  };
-
   let theme = $derived(themeStore.config);
 
   const SECTION_ROOT: Record<string, string> = {
-    dashboard: '/dashboard',
-    settings: '/settings'
+    dashboards: '/dashboards/analytics',
+    apps: '/apps/users',
+    system: '/system/audit-logs',
+    ui: '/ui/components',
+    pages: '/pages/profile'
   };
 
+  let currentPath = $derived(stripBase(page.url.pathname));
+
   let breadcrumbItems = $derived.by(() => {
-    const parts = page.url.pathname.split('/').filter(Boolean);
+    const parts = currentPath.split('/').filter(Boolean);
     if (parts.length === 0) return [{ label: 'Dashboards' }, { label: 'Overview' }];
     return parts.map((p, idx) => ({
       label: p
@@ -61,55 +52,21 @@
     }));
   });
 
-  let visibleNavGroups = $derived(
-    NAVIGATION_GROUPS.map((g) => ({
-      ...g,
-      items: g.items
-        .filter((item) => !item.permission || abilityStore.can(item.permission))
-        .map((item) =>
-          item.children
-            ? {
-                ...item,
-                children: item.children.filter((c) => !c.permission || abilityStore.can(c.permission))
-              }
-            : item
-        )
-        .filter((item) => !item.children || item.children.length > 0)
-    })).filter((g) => g.items.length > 0)
-  );
-
-  let allRoutes = $derived.by(() => {
-    const list: Array<{ title: string; to: string; group: string }> = [];
-    for (const g of visibleNavGroups) {
-      const label = g.heading ?? 'Dashboards';
-      for (const item of g.items) {
-        if (item.to) list.push({ title: item.title, to: item.to, group: label });
-        if (item.children) {
-          for (const c of item.children) {
-            list.push({ title: `${item.title} / ${c.title}`, to: c.to, group: label });
-          }
-        }
-      }
-    }
-    return list;
-  });
-
-  const isRouteActive = (to?: string) => (to ? page.url.pathname === to : false);
+  const isRouteActive = (to?: string) => (to ? currentPath === to : false);
 
   const navigateTo = (to: string) => {
-    goto(to);
-    mobileMenuOpen = false;
-    searchOpen = false;
+    goto(withBase(to));
+    navigationStore.closeOverlays();
   };
 
   const handleKeydown = (e: KeyboardEvent) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      searchOpen = !searchOpen;
+      navigationStore.searchOpen = !navigationStore.searchOpen;
       return;
     }
     if (e.key === 'Escape') {
-      searchOpen = false;
+      navigationStore.searchOpen = false;
       return;
     }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -134,11 +91,11 @@
   };
 
   $effect(() => {
-    const path = page.url.pathname;
-    for (const group of visibleNavGroups) {
+    const path = currentPath;
+    for (const group of navigationStore.visibleNavGroups) {
       for (const item of group.items) {
         if (item.children?.some((c) => c.to === path)) {
-          expandedGroups[item.title] = true;
+          navigationStore.expandedGroups[item.title] = true;
         }
       }
     }
@@ -154,28 +111,28 @@
 {/if}
 
 <div class="text-foreground flex min-h-screen">
-  {#if mobileMenuOpen}
+  {#if navigationStore.mobileMenuOpen}
     <button
       type="button"
       aria-label="Close menu"
       class="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] lg:hidden"
-      onclick={() => (mobileMenuOpen = false)}
+      onclick={() => (navigationStore.mobileMenuOpen = false)}
     ></button>
   {/if}
 
   {#if theme.layout === 'vertical'}
     <SidebarNav
-      groups={visibleNavGroups}
-      currentPath={page.url.pathname}
-      {expandedGroups}
-      mobileOpen={mobileMenuOpen}
-      onToggleGroup={(title) => (expandedGroups[title] = !expandedGroups[title])}
-      onCloseMobile={() => (mobileMenuOpen = false)}
+      groups={navigationStore.visibleNavGroups}
+      {currentPath}
+      expandedGroups={navigationStore.expandedGroups}
+      mobileOpen={navigationStore.mobileMenuOpen}
+      onToggleGroup={(title) => navigationStore.toggleGroup(title)}
+      onCloseMobile={() => (navigationStore.mobileMenuOpen = false)}
     />
   {/if}
 
   <div class="flex min-w-0 flex-1 flex-col">
-    <header data-vexa-topbar class="border-border bg-card sticky top-0 z-30 border-b">
+    <header data-vexa-topbar class="bg-card border-border sticky top-0 z-30 border-b">
       <div
         class="flex h-[55px] items-center justify-between gap-2 px-4 lg:px-6 {theme.contentWidth === 'boxed'
           ? 'mx-auto max-w-[1360px]'
@@ -185,15 +142,18 @@
           <button
             type="button"
             class="border-border cursor-pointer rounded-md border p-1.5 lg:hidden"
-            onclick={() => (mobileMenuOpen = true)}
+            onclick={() => (navigationStore.mobileMenuOpen = true)}
           >
             <Menu size={17} />
           </button>
 
           {#if theme.layout === 'horizontal'}
-            <a href="/dashboard" class="mr-2 flex items-center gap-2 text-sm font-bold">
+            <a
+              href={withBase('/dashboards/analytics')}
+              class="mr-2 flex items-center gap-2 text-sm font-bold"
+            >
               <span
-                class="bg-primary-gradient text-primary-foreground flex h-7 w-7 items-center justify-center rounded-md"
+                class="text-primary-foreground bg-primary-gradient flex h-7 w-7 items-center justify-center rounded-md"
               >
                 <Command size={14} />
               </span>
@@ -211,7 +171,7 @@
             type="button"
             class="vexa-focus-ring border-border bg-subtle text-muted flex h-8 w-9 cursor-pointer items-center justify-center gap-2.5 rounded-full border px-2 text-xs transition-all hover:opacity-95 sm:w-64 sm:justify-between sm:px-3.5 md:w-80 lg:w-96"
             aria-label="Open Spotlight Search"
-            onclick={() => (searchOpen = true)}
+            onclick={() => (navigationStore.searchOpen = true)}
           >
             <span class="flex min-w-0 items-center gap-2">
               <Search size={13} class="text-secondary shrink-0" />
@@ -226,13 +186,13 @@
             <TenantSwitcher variant="topbar" />
           {/if}
 
-          <VTooltip text="Locale: {locale.toUpperCase()} (click to switch)" side="bottom">
+          <VTooltip text="Locale: {navigationStore.locale.toUpperCase()} (click to switch)" side="bottom">
             <button
               type="button"
-              class="border-border bg-card text-secondary cursor-pointer rounded-md border px-2 py-1.5 font-mono text-[11px] font-semibold uppercase transition hover:opacity-80"
-              onclick={toggleLocale}
+              class="border-border text-secondary bg-card cursor-pointer rounded-md border px-2 py-1.5 font-mono text-[11px] font-semibold uppercase transition hover:opacity-80"
+              onclick={() => navigationStore.toggleLocale()}
             >
-              {locale}
+              {navigationStore.locale}
             </button>
           </VTooltip>
 
@@ -248,12 +208,12 @@
               ? 'mx-auto max-w-[1360px]'
               : ''}"
           >
-            {#each allRoutes.slice(0, 12) as r}
+            {#each navigationStore.allRoutes.slice(0, 12) as r}
               <a
-                href={r.to}
-                class="shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition {isRouteActive(r.to)
+                href={withBase(r.to)}
+                class="shrink-0 rounded-md px-2.5 py-1 text-xs transition {isRouteActive(r.to)
                   ? 'bg-primary-soft text-primary font-semibold'
-                  : 'text-secondary'}"
+                  : 'text-secondary font-medium'}"
               >
                 {r.title}
               </a>
@@ -273,12 +233,12 @@
   </div>
 
   <CommandPalette
-    bind:open={searchOpen}
-    routes={allRoutes}
-    {locale}
+    bind:open={navigationStore.searchOpen}
+    routes={navigationStore.allRoutes}
+    locale={navigationStore.locale}
     onNavigate={navigateTo}
-    onToggleLocale={toggleLocale}
-    onOpenCustomizer={() => navigateTo('/settings')}
+    onToggleLocale={() => navigationStore.toggleLocale()}
+    onOpenCustomizer={() => navigateTo('/pages/settings?tab=appearance')}
   />
-  <VShortcutsModal bind:open={shortcutsOpen} />
+  <VShortcutsModal bind:open={navigationStore.shortcutsOpen} />
 </div>

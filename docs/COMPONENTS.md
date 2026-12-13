@@ -189,12 +189,51 @@ Supports sorting, search, density switcher, column visibility, saved views, cust
 
 ---
 
+## 6. Vuetify-Style Tabs (`VTabs`)
+
+Supports smooth GPU-animated sliding indicators (`variant="pill"` or `variant="underline"`), optional `icon`, `grow` full-width layout, `orientation="vertical"`, and WAI-ARIA keyboard navigation (`ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`/`Home`/`End`).
+
+```svelte
+<script lang="ts">
+  import { Bell, Shield, User } from '@lucide/svelte';
+  import { VTabs } from '#lib/components/ui';
+
+  let tab = $state('profile');
+  const items = [
+    { value: 'profile', label: 'Profile', icon: User },
+    { value: 'security', label: 'Security', icon: Shield, badge: 2 },
+    { value: 'alerts', label: 'Alerts', icon: Bell }
+  ];
+</script>
+
+<VTabs bind:value={tab} {items} variant="pill" />
+<VTabs bind:value={tab} {items} variant="underline" grow />
+<VTabs bind:value={tab} {items} variant="underline" orientation="vertical" />
+```
+
+---
+
+## 7. RBAC / ABAC Permissions (`@casl/ability` 7)
+
+```svelte
+<script lang="ts">
+  import { abilityStore } from '#lib/stores/ability.svelte';
+  // Supports both CASL syntax abilityStore.can('delete', 'users') and RBAC syntax abilityStore.can('users:delete')
+</script>
+
+{#if abilityStore.can('create', 'invoices')}
+  <VButton>New Invoice</VButton>
+{/if}
+```
+
+---
+
 ## Component Layers Overview
 
-| Layer | Directory | Examples |
-| :--- | :--- | :--- |
-| **Primitives** | `src/lib/components/ui/primitives/` | `VButton`, `VInput`, `VBadge`, `VCard`, `VCheckbox`, `VSwitch`, `VProgress`, `VCurrencyInput`, `VOtpInput`, `VCopyButton` |
-| **Navigation** | `src/lib/components/ui/navigation/` | `VPageHeader`, `VBreadcrumb`, `VTabs`, `VSegmented`, `VPagination`, `VStepper`, `VDocStatusBar`, `VStickyActionBar` |
-| **Overlays** | `src/lib/components/ui/overlays/` | `VDialogHost`, `VConfirmDialog`, `VModal`, `VDrawer`, `VPopover`, `VDropdown`, `VTooltip`, `VAlert`, `VStatusBar`, `VToaster` |
-| **Widgets** | `src/lib/components/ui/widgets/` | `VDataTable`, `VSelect`, `VMultiSelect`, `VDatePicker`, `VDateRangePicker`, `VEChart`, `VRichEditor`, `VLineItemsGrid`, `VPdfViewer`, `VBarcode`, `VDataMatrix`, `VSignaturePad` |
-| **Shells** | `src/lib/components/ui/shells/` | `VAuthShell`, `VErrorPage` |
+| Layer          | Directory                           | Examples                                                                                                                                                                         |
+| :------------- | :---------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Primitives** | `src/lib/components/ui/primitives/` | `VButton`, `VInput`, `VBadge`, `VCard`, `VCheckbox`, `VSwitch`, `VProgress`, `VCurrencyInput`, `VOtpInput`, `VCopyButton`                                                        |
+| **Navigation** | `src/lib/components/ui/navigation/` | `VPageHeader`, `VBreadcrumb`, `VTabs`, `VSegmented`, `VPagination`, `VStepper`, `VDocStatusBar`, `VStickyActionBar`                                                              |
+| **Overlays**   | `src/lib/components/ui/overlays/`   | `VDialogHost`, `VConfirmDialog`, `VModal`, `VDrawer`, `VPopover`, `VDropdown`, `VTooltip`, `VAlert`, `VStatusBar`, `VToaster`                                                    |
+| **Widgets**    | `src/lib/components/ui/widgets/`    | `VDataTable`, `VSelect`, `VMultiSelect`, `VDatePicker`, `VDateRangePicker`, `VEChart`, `VRichEditor`, `VLineItemsGrid`, `VPdfViewer`, `VBarcode`, `VDataMatrix`, `VSignaturePad` |
+| **Shells**     | `src/lib/components/ui/shells/`     | `VAuthShell`, `VErrorPage`                                                                                                                                                       |
