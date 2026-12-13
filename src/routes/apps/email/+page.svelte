@@ -1,6 +1,5 @@
 <script lang="ts">
   import { INITIAL_EMAILS, type EmailItem } from '#lib/data';
-  import { toast } from '#lib/stores/toast.svelte';
   import { dialog } from '#lib/stores/dialog.svelte';
   import { validateComposeEmail } from '#lib/utils/validation';
   import {
@@ -65,7 +64,12 @@
     compose = { to: '', subject: '', body: '' };
     composeOpen = false;
     folder = 'sent';
-    toast.success('Mail sent', { description: `Delivered to ${res.data.to}` });
+    dialog.alert({
+      title: 'Email Sent',
+      description: `Message sent to ${res.data.to}.`,
+      tone: 'success',
+      timer: 1800
+    });
   };
 
   const deleteEmail = async (id: string) => {
@@ -80,7 +84,12 @@
     if (!ok) return;
     emails = emails.filter((e) => e.id !== id);
     if (selected?.id === id) selected = null;
-    toast.success('Email deleted', { description: target.subject });
+    dialog.alert({
+      title: 'Email Deleted',
+      description: `"${target.subject}" has been moved to trash.`,
+      tone: 'success',
+      timer: 1800
+    });
   };
 
   const folders = [

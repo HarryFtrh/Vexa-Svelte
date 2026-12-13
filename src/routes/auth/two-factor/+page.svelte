@@ -4,7 +4,6 @@
   import { VexaValidationError } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
   import { validateTwoFactor } from '#lib/utils/validation';
-  import { toast } from '#lib/stores/toast.svelte';
   import { ShieldCheck } from '@lucide/svelte';
   import { VAlert, VAuthShell, VButton, VInput, VOtpInput, VQrCode } from '#lib/components/ui';
 
@@ -34,7 +33,6 @@
       await vexaClient.auth.verifyTwoFactor(
         useRecovery ? { recovery_code: recoveryCode } : { code: otpCode }
       );
-      toast.success('2FA verified', { description: 'TOTP challenge verified successfully.' });
       goto(withBase('/dashboards/analytics'));
     } catch (err) {
       errorMsg = err instanceof VexaValidationError ? err.message : 'Verification failed.';

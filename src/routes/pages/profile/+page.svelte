@@ -11,7 +11,6 @@
     VTabs,
     VTimeline
   } from '#lib/components/ui';
-  import { toast } from '#lib/stores/toast.svelte';
   import { dialog } from '#lib/stores/dialog.svelte';
   import {
     Briefcase,
@@ -148,7 +147,12 @@
     });
     if (!ok) return;
     sessions = sessions.filter((s) => s.id !== id);
-    toast.success('Session revoked', { description: `Signed out ${target.device}.` });
+    dialog.alert({
+      title: 'Session Revoked',
+      description: `${target.device} has been signed out.`,
+      tone: 'success',
+      timer: 1800
+    });
   };
 </script>
 

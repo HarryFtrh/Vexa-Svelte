@@ -2,7 +2,7 @@
   import type { FeatureFlagItem } from '#lib/data';
   import { vexaClient } from '#lib/sdk/instance';
   import { tenantStore } from '#lib/stores/tenant.svelte';
-  import { toast } from '#lib/stores/toast.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import { VBadge, VEmptyState, VPageHeader, VSearchInput, VSwitch } from '#lib/components/ui';
   import { ToggleRight, Sliders } from '@lucide/svelte';
 
@@ -46,11 +46,8 @@
     try {
       const res = await vexaClient.features.update(flag.key, { enabled: !flag.enabled });
       flags = flags.map((f) => (f.key === flag.key ? res.data : f));
-      toast.success(`Feature ${res.data.enabled ? 'enabled' : 'disabled'}`, {
-        description: `${res.data.key} updated for ${tenantStore.context.tenantName}.`
-      });
     } catch {
-      toast.error('Failed to update feature flag');
+      dialog.error('Failed to update feature flag');
     }
   };
 
@@ -59,11 +56,8 @@
     try {
       const res = await vexaClient.features.update(flag.key, { rolloutPct: pct });
       flags = flags.map((f) => (f.key === flag.key ? res.data : f));
-      toast.success('Rollout percentage updated', {
-        description: `${res.data.key} set to ${res.data.rolloutPct}% progressive rollout.`
-      });
     } catch {
-      toast.error('Failed to update rollout percentage');
+      dialog.error('Failed to update rollout percentage');
     }
   };
 </script>

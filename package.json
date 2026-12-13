@@ -1,6 +1,6 @@
 {
   "name": "vexa-svelte",
-  "version": "2.24.0",
+  "version": "2.25.0",
   "private": true,
   "type": "module",
   "description": "Standalone SvelteKit + Svelte 5 + Tailwind CSS v4 Enterprise SaaS Admin Dashboard Template",
@@ -21,7 +21,11 @@
     "tailwindcss",
     "admin-dashboard",
     "typescript",
-    "tanstack-table"
+    "tanstack-table",
+    "echarts",
+    "casl",
+    "erp",
+    "ui-components"
   ],
   "imports": {
     "#lib/*": "./src/lib/*"

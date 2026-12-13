@@ -1,8 +1,9 @@
 <script lang="ts">
+  import { Bell, Shield, User } from '@lucide/svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import ErpToolkitShowcase from './ErpToolkitShowcase.svelte';
   import UiOverlaysTab from './UiOverlaysTab.svelte';
   import UiDataMediaTab from './UiDataMediaTab.svelte';
-  import { toast } from '#lib/stores/toast.svelte';
   import {
     VAvatar,
     VBadge,
@@ -54,6 +55,24 @@
   let demoMarkdown = $state(
     '## Release Notes\n- Split **65 UI components** into 5 layers\n- Pinned all deps'
   );
+  let demoTabPill = $state('profile');
+  let demoTabGrow = $state('overview');
+  let demoTabVert = $state('general');
+  const demoIconTabs = [
+    { value: 'profile', label: 'Profile', icon: User },
+    { value: 'security', label: 'Security', icon: Shield, badge: 2 },
+    { value: 'alerts', label: 'Alerts', icon: Bell }
+  ];
+  const demoGrowTabs = [
+    { value: 'overview', label: 'Overview' },
+    { value: 'activity', label: 'Activity', badge: 8 },
+    { value: 'settings', label: 'Settings' }
+  ];
+  const demoVertTabs = [
+    { value: 'general', label: 'General', icon: User },
+    { value: 'permissions', label: 'Permissions', icon: Shield, badge: 4 },
+    { value: 'notifications', label: 'Notifications', icon: Bell }
+  ];
 </script>
 
 <div class="vexa-page-enter space-y-5">
@@ -121,6 +140,27 @@
           <div class="space-y-1.5 pt-1">
             <VSkeleton variant="rect" height="12px" width="60%" />
             <VSkeleton variant="rect" height="12px" width="85%" />
+          </div>
+        </div>
+      </VCard>
+
+      <VCard
+        class="lg:col-span-2"
+        title="VTabs — Sliding Indicator, Icons, Grow & Vertical"
+        subtitle="Vuetify-style GPU sliding indicator with WAI-ARIA keyboard navigation"
+      >
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <div class="space-y-2">
+            <p class="text-muted text-[11px] font-semibold tracking-wider uppercase">Pill + Icons + Badge</p>
+            <VTabs bind:value={demoTabPill} items={demoIconTabs} variant="pill" />
+          </div>
+          <div class="space-y-2">
+            <p class="text-muted text-[11px] font-semibold tracking-wider uppercase">Underline + Grow</p>
+            <VTabs bind:value={demoTabGrow} items={demoGrowTabs} variant="underline" grow />
+          </div>
+          <div class="space-y-2">
+            <p class="text-muted text-[11px] font-semibold tracking-wider uppercase">Vertical Orientation</p>
+            <VTabs bind:value={demoTabVert} items={demoVertTabs} variant="underline" orientation="vertical" />
           </div>
         </div>
       </VCard>
@@ -201,7 +241,20 @@
     </p>
     {#snippet footer()}
       <VButton variant="secondary" size="sm" onclick={() => (modalOpen = false)}>Cancel</VButton>
-      <VButton size="sm" onclick={() => (modalOpen = false)}>Confirm</VButton>
+      <VButton
+        size="sm"
+        onclick={() => {
+          modalOpen = false;
+          dialog.alert({
+            title: 'Saved',
+            description: 'Changes have been saved.',
+            tone: 'success',
+            timer: 1800
+          });
+        }}
+      >
+        Confirm
+      </VButton>
     {/snippet}
   </VModal>
 
@@ -216,7 +269,12 @@
         size="sm"
         onclick={() => {
           drawerOpen = false;
-          toast.success('Drawer saved');
+          dialog.alert({
+            title: 'Saved',
+            description: 'Changes have been saved.',
+            tone: 'success',
+            timer: 1800
+          });
         }}
       >
         Save

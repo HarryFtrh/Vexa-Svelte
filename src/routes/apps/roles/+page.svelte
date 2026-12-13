@@ -3,7 +3,7 @@
   import { vexaClient } from '#lib/sdk/instance';
   import { tenantStore } from '#lib/stores/tenant.svelte';
   import { abilityStore } from '#lib/stores/ability.svelte';
-  import { toast } from '#lib/stores/toast.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import { VBadge, VPageHeader } from '#lib/components/ui';
   import { ShieldCheck, Users, KeyRound, Check } from '@lucide/svelte';
 
@@ -44,13 +44,8 @@
       if (roleId === abilityStore.activeRoleId) {
         abilityStore.applyRole(res.data);
       }
-      const updatedRow = res.data.permissions.find((p) => p.module === row.module);
-      const enabled = updatedRow ? updatedRow[perm] : !row[perm];
-      toast.success('RBAC policy updated', {
-        description: `${res.data.name} · ${row.module} [${perm.toUpperCase()}] → ${enabled ? 'Allowed' : 'Denied'}`
-      });
     } catch {
-      toast.error('Failed to update role permission');
+      dialog.error('Failed to update role permission');
     }
   };
 </script>
@@ -119,8 +114,11 @@
               onclick={() => {
                 if (!selectedRole) return;
                 abilityStore.applyRole(selectedRole);
-                toast.info(`Previewing UI as ${selectedRole.name}`, {
-                  description: 'Sidebar menus, route guards, and action buttons updated live.'
+                dialog.alert({
+                  title: 'Role Applied',
+                  description: `Active ACL preview switched to ${selectedRole.name}.`,
+                  tone: 'success',
+                  timer: 1800
                 });
               }}
             >

@@ -3,6 +3,7 @@
   import AppearanceStudio from '#lib/components/layout/AppearanceStudio.svelte';
   import SettingsSecurityTab from './SettingsSecurityTab.svelte';
   import SettingsApiKeysTab from './SettingsApiKeysTab.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import { VButton, VInput, VPageHeader, VStatusBar, VSwitch, VTabs } from '#lib/components/ui';
 
   type SettingsTab = 'account' | 'appearance' | 'security' | 'api-keys' | 'notifications';
@@ -45,6 +46,12 @@
       saveBtnState = 'success';
       saveStatus = 'saved';
       lastSavedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      dialog.alert({
+        title: 'Changes Saved',
+        description: 'Your account profile has been updated.',
+        tone: 'success',
+        timer: 1800
+      });
       setTimeout(() => {
         saveBtnState = 'idle';
       }, 1800);

@@ -16,7 +16,7 @@
     VTabs,
     VTextarea
   } from '#lib/components/ui';
-  import { toast } from '#lib/stores/toast.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import { CheckCircle2, FileSpreadsheet, Play, Upload } from '@lucide/svelte';
 
   type PreviewRow = {
@@ -92,7 +92,7 @@ Rina Kusuma,rina@jakarta.id,Viewer`);
 
   const runBatchImport = async () => {
     if (validCount === 0) {
-      toast.error('No valid rows to import');
+      dialog.error('No valid rows to import');
       return;
     }
     importing = true;
@@ -104,15 +104,20 @@ Rina Kusuma,rina@jakarta.id,Viewer`);
     }
     importing = false;
     importDone = true;
-    toast.success(`Imported ${validCount} records`, {
-      description: errorCount > 0 ? `${errorCount} invalid row(s) skipped.` : 'All rows committed.'
-    });
   };
 
   let workspaceName = $state('Vexa Labs Inc.');
   let region = $state('ap-southeast-3');
   let maxSeats = $state(25);
   let enforceSso = $state(true);
+  let schemaState = $state<'idle' | 'success'>('idle');
+
+  const validateSchema = () => {
+    schemaState = 'success';
+    window.setTimeout(() => {
+      schemaState = 'idle';
+    }, 2000);
+  };
 
   let outputJson = $derived(JSON.stringify({ workspaceName, region, maxSeats, enforceSso }, null, 2));
 </script>
@@ -245,8 +250,9 @@ Rina Kusuma,rina@jakarta.id,Viewer`);
             <VButton
               variant="primary"
               size="sm"
-              onclick={() =>
-                toast.success('Schema payload validated', { description: 'Ready for API submission.' })}
+              state={schemaState}
+              stateLabel="Validated"
+              onclick={validateSchema}
             >
               <Play size={13} /> Validate &amp; Submit
             </VButton>

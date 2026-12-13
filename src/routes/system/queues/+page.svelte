@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { FailedQueueJob, HealthProbeItem, QueueStatsSummary } from '#lib/data';
   import { vexaClient } from '#lib/sdk/instance';
-  import { toast } from '#lib/stores/toast.svelte';
   import { dialog } from '#lib/stores/dialog.svelte';
   import {
     VBadge,
@@ -68,14 +67,17 @@
     try {
       await vexaClient.system.retryFailedJob(idOrAll);
       await refreshAll();
-      toast.success(idOrAll === 'all' ? 'All DLQ jobs re-queued' : 'Job re-queued', {
+      dialog.alert({
+        title: idOrAll === 'all' ? 'All DLQ jobs re-queued' : 'Job re-queued',
         description:
           idOrAll === 'all'
             ? 'Dispatched back to background worker pool.'
-            : `Job ${idOrAll} moved from failed_jobs to pending.`
+            : `Job ${idOrAll} moved from failed_jobs to pending.`,
+        tone: 'success',
+        timer: 2000
       });
     } catch {
-      toast.error('Failed to retry queue job');
+      dialog.error('Failed to retry queue job');
     }
   };
 
@@ -84,11 +86,14 @@
     try {
       await vexaClient.system.flushFailedJobs();
       await refreshAll();
-      toast.success('Dead-letter queue flushed', {
-        description: 'All failed job payloads cleared from worker queue.'
+      dialog.alert({
+        title: 'Dead-letter queue flushed',
+        description: 'All failed job payloads cleared from worker queue.',
+        tone: 'success',
+        timer: 2000
       });
     } catch {
-      toast.error('Failed to flush dead-letter queue');
+      dialog.error('Failed to flush dead-letter queue');
     }
   };
 </script>

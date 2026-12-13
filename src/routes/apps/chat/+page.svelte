@@ -1,7 +1,7 @@
 <script lang="ts">
   import { INITIAL_CHATS, type ChatContact } from '#lib/data';
   import { VAvatar, VBadge, VButton, VDescriptionList, VSearchInput } from '#lib/components/ui';
-  import { toast } from '#lib/stores/toast.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import { Info, Phone, Send, Video } from '@lucide/svelte';
 
   let contacts = $state<ChatContact[]>(
@@ -106,15 +106,14 @@
         <VButton
           variant="ghost"
           size="xs"
-          onclick={() =>
-            toast.info(`Calling ${activeChat.name}...`, { description: 'WebRTC voice channel ready.' })}
+          onclick={() => dialog.info(`Calling ${activeChat.name}...`, 'WebRTC voice channel ready.')}
         >
           <Phone size={14} />
         </VButton>
         <VButton
           variant="ghost"
           size="xs"
-          onclick={() => toast.info(`Starting video huddle with ${activeChat.name}...`)}
+          onclick={() => dialog.info(`Starting video huddle with ${activeChat.name}...`)}
         >
           <Video size={14} />
         </VButton>

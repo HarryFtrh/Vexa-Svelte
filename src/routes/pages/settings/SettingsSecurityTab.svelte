@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { toast } from '#lib/stores/toast.svelte';
   import { withBase } from '#lib/utils/paths';
   import { dialog } from '#lib/stores/dialog.svelte';
   import { VBadge, VButton, VCopyButton, VInput } from '#lib/components/ui';
@@ -7,6 +6,7 @@
 
   let currentPassword = $state('');
   let newPassword = $state('');
+  let pwState = $state<'idle' | 'success'>('idle');
   let totpEnabled = $state(true);
   const totpSecret = 'JBSW Y3DP EHPK 3PXP';
   let passkeys = $state([
@@ -18,7 +18,16 @@
     e.preventDefault();
     currentPassword = '';
     newPassword = '';
-    toast.success('Password updated', { description: 'Security credentials persisted.' });
+    pwState = 'success';
+    dialog.alert({
+      title: 'Password Updated',
+      description: 'Your account password has been changed.',
+      tone: 'success',
+      timer: 1800
+    });
+    window.setTimeout(() => {
+      pwState = 'idle';
+    }, 2000);
   };
 
   const toggleTotp = async () => {
@@ -32,9 +41,6 @@
       if (!ok) return;
     }
     totpEnabled = !totpEnabled;
-    toast.success(totpEnabled ? 'TOTP 2FA enabled' : 'TOTP 2FA disabled', {
-      description: 'Updated TOTP Authenticator configuration.'
-    });
   };
 
   const registerPasskey = () => {
@@ -44,9 +50,6 @@
       addedAt: new Date().toISOString().slice(0, 10)
     };
     passkeys = [item, ...passkeys];
-    toast.success('Passkey registered', {
-      description: `${item.name} registered via WebAuthn Passkey.`
-    });
   };
 </script>
 
@@ -71,7 +74,9 @@
         type="password"
         placeholder="Minimum 8 chars"
       />
-      <VButton type="submit" variant="primary" size="md">Update Password</VButton>
+      <VButton type="submit" variant="primary" size="md" state={pwState} stateLabel="Updated">
+        Update Password
+      </VButton>
     </form>
   </div>
 
@@ -91,13 +96,7 @@
       </p>
       <div class="bg-subtle border-border flex items-center justify-between rounded-lg border px-3 py-2">
         <code class="font-mono text-xs font-semibold">{totpSecret}</code>
-        <VCopyButton
-          value={totpSecret}
-          label="Copy Key"
-          size="xs"
-          variant="ghost"
-          oncopied={() => toast.success('TOTP secret copied')}
-        />
+        <VCopyButton value={totpSecret} label="Copy Key" size="xs" variant="ghost" />
       </div>
       <div class="flex items-center gap-3 pt-1">
         <VButton variant="secondary" size="sm" onclick={toggleTotp}>

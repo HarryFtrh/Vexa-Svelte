@@ -29,7 +29,6 @@
   import { VexaValidationError } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
   import { dialog } from '#lib/stores/dialog.svelte';
-  import { toast } from '#lib/stores/toast.svelte';
   import { KeyRound, Plus, Send, Trash2, Webhook } from '@lucide/svelte';
 
   let activeTab = $state('keys');
@@ -93,7 +92,7 @@
         lastDelivery: w.active ? 'Ready' : 'Paused'
       }));
     } catch {
-      toast.error('Failed to load API credentials from backend');
+      dialog.error('Failed to load API credentials from backend');
     }
   };
 
@@ -102,21 +101,25 @@
   });
 
   const createKey = async () => {
-    if (!keyName.trim()) {
-      toast.error('Please enter a name for the API key');
+    const createdName = keyName.trim();
+    if (!createdName) {
+      dialog.error('Please enter a name for the API key');
       return;
     }
     if (vexaClient.mode === 'live') {
       try {
-        const res = await vexaClient.tokens.create(keyName.trim(), keyScopes);
+        const res = await vexaClient.tokens.create(createdName, keyScopes);
         newlyCreatedSecret = res.data.plainTextToken;
         keyName = '';
         await loadData();
-        toast.success('API Key generated', {
-          description: 'Copy the secret token now — it will not be shown again.'
+        dialog.alert({
+          title: 'API Key Created',
+          description: `"${createdName}" has been generated. Copy the secret token now.`,
+          tone: 'success',
+          timer: 1800
         });
       } catch (err) {
-        toast.error(err instanceof VexaValidationError ? err.message : 'Failed to create API key');
+        dialog.error(err instanceof VexaValidationError ? err.message : 'Failed to create API key');
       }
       return;
     }
@@ -127,7 +130,7 @@
     apiKeys = [
       {
         id: `key_${Date.now()}`,
-        name: keyName.trim(),
+        name: createdName,
         prefix: `${envPrefix}${rand.slice(0, 4)}...${rand.slice(-4)}`,
         env: keyEnv as 'Production' | 'Sandbox',
         scopes: [...keyScopes],
@@ -137,8 +140,11 @@
       ...apiKeys
     ];
     keyName = '';
-    toast.success('API Key generated', {
-      description: 'Copy the secret token now — it will not be shown again.'
+    dialog.alert({
+      title: 'API Key Created',
+      description: `"${createdName}" (${keyEnv}) has been generated.`,
+      tone: 'success',
+      timer: 1800
     });
   };
 
@@ -157,12 +163,17 @@
     } else {
       apiKeys = apiKeys.map((k) => (k.id === row.id ? { ...k, status: 'Revoked' } : k));
     }
-    toast.warning(`Revoked ${row.name}`);
+    dialog.alert({
+      title: 'API Key Revoked',
+      description: `"${row.name}" has been revoked and can no longer authenticate.`,
+      tone: 'success',
+      timer: 1800
+    });
   };
 
   const addWebhook = async () => {
     if (!webhookUrl.trim().startsWith('https://')) {
-      toast.error('Webhook URL must start with https://');
+      dialog.error('Invalid webhook URL', 'Webhook URL must start with https://');
       return;
     }
     if (vexaClient.mode === 'live') {
@@ -171,9 +182,8 @@
         webhookUrl = '';
         webhookModalOpen = false;
         await loadData();
-        toast.success('Webhook endpoint registered');
       } catch (err) {
-        toast.error(err instanceof VexaValidationError ? err.message : 'Failed to register webhook');
+        dialog.error(err instanceof VexaValidationError ? err.message : 'Failed to register webhook');
       }
       return;
     }
@@ -190,7 +200,6 @@
     ];
     webhookUrl = '';
     webhookModalOpen = false;
-    toast.success('Webhook endpoint registered');
   };
 
   const buildWebhookCurl = (wh: WebhookEndpoint) => {
@@ -214,8 +223,11 @@
       },
       ...deliveryLogs
     ];
-    toast.success('Test webhook delivered (200 OK)', {
-      description: `${wh.url} responded in ${latency}ms.`
+    dialog.alert({
+      title: 'Test webhook delivered (200 OK)',
+      description: `${wh.url} responded in ${latency}ms.`,
+      tone: 'success',
+      timer: 2000
     });
   };
 
@@ -233,7 +245,6 @@
     } else {
       webhooks = webhooks.filter((w) => w.id !== wh.id);
     }
-    toast.info('Webhook endpoint deleted');
   };
 </script>
 

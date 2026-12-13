@@ -5,7 +5,6 @@
   import { getChartPalette } from '#lib/utils/theme';
   import { withBase } from '#lib/utils/paths';
   import { themeStore } from '#lib/stores/theme.svelte';
-  import { toast } from '#lib/stores/toast.svelte';
   import { startDashboardTour } from '#lib/utils/tour';
   import VBadge from '#lib/components/ui/primitives/VBadge.svelte';
   import VButton from '#lib/components/ui/primitives/VButton.svelte';
@@ -86,7 +85,6 @@
 
   const exportReport = () => {
     exportToCsv(`vexa-telemetry-${range.toLowerCase()}.csv`, current.series);
-    toast.success(`Exported ${range} telemetry report`);
   };
 
   let velocityOption = $derived.by<EChartsCoreOption>(() => {

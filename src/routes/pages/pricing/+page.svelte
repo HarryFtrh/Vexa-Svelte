@@ -1,6 +1,6 @@
 <script lang="ts">
   import { PRICING_PLANS } from '#lib/data';
-  import { toast } from '#lib/stores/toast.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import VBadge from '#lib/components/ui/primitives/VBadge.svelte';
   import VButton from '#lib/components/ui/primitives/VButton.svelte';
   import VSwitch from '#lib/components/ui/primitives/VSwitch.svelte';
@@ -10,11 +10,14 @@
 
   const selectPlan = (name: string, price: number) => {
     if (price === 0) {
-      toast.info('Current plan active', { description: `You are currently on the ${name} tier.` });
+      dialog.info('Current plan active', `You are currently on the ${name} tier.`);
       return;
     }
-    toast.success(`Switched to ${name} plan`, {
-      description: `Billed ${annual ? 'annually' : 'monthly'} ($${price}/mo).`
+    dialog.alert({
+      title: `Switched to ${name} plan`,
+      description: `Billed ${annual ? 'annually' : 'monthly'} ($${price}/mo).`,
+      tone: 'success',
+      timer: 2000
     });
   };
 </script>

@@ -41,7 +41,7 @@ src/
     │   │   └── shells/          # 2 page shells (VAuthShell, VErrorPage)
     │   ├── map/                 # IndonesiaMapCanvas (Leaflet)
     │   └── tables/              # MemberInspectDrawer, VirtualEventFeed
-    ├── stores/                  # ability.svelte.ts, dialog.svelte.ts, toast.svelte.ts, theme.svelte.ts, tenant.svelte.ts, sessionGuard.svelte.ts, unsavedGuard.svelte.ts
+    ├── stores/                  # ability.svelte.ts, navigation.svelte.ts, dialog.svelte.ts, toast.svelte.ts, theme.svelte.ts, tenant.svelte.ts, sessionGuard.svelte.ts, unsavedGuard.svelte.ts
     ├── sdk/                     # vexaClient (http.ts + client.ts), ability.ts, cache.ts, export.ts, schemas.ts, tenant.ts, enterprise.ts
     ├── data/                    # navigation.ts, dashboards.ts, apps/{users,invoices,workspace,schedule}.ts, enterprise.ts, saas.ts, wilayah.ts
     └── utils/                   # paths.ts (withBase/stripBase), cn, validation, indoValidation, decimal, datetime, auditDiff, offlineQueue, uploadValidation, pdf, image, xmlZip, echarts, floating, focusTrap, tour, telemetry, theme/{tokens,presets}

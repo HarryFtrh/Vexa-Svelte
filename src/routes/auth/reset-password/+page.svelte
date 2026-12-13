@@ -4,7 +4,6 @@
   import { VexaValidationError } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
   import { validateResetPassword } from '#lib/utils/validation';
-  import { toast } from '#lib/stores/toast.svelte';
   import { KeyRound } from '@lucide/svelte';
   import { VAlert, VAuthShell, VButton, VInput } from '#lib/components/ui';
 
@@ -36,7 +35,6 @@
         password: check.data.password,
         password_confirmation: check.data.confirm
       });
-      toast.success('Password updated', { description: 'You can now sign in with your new password.' });
       goto(withBase('/auth/login'));
     } catch (err) {
       if (err instanceof VexaValidationError) {

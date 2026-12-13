@@ -2,7 +2,6 @@
   import { goto } from '$app/navigation';
   import { withBase } from '#lib/utils/paths';
   import { validateRegister } from '#lib/utils/validation';
-  import { toast } from '#lib/stores/toast.svelte';
   import { VAuthShell, VButton, VInput } from '#lib/components/ui';
 
   let name = $state('');
@@ -18,7 +17,6 @@
       fieldErrors = check.errors;
       return;
     }
-    toast.success('Workspace created', { description: `Welcome aboard, ${check.data.name}.` });
     goto(withBase('/dashboards/analytics'));
   };
 </script>

@@ -1,7 +1,6 @@
 <script lang="ts">
   import autoAnimate from '@formkit/auto-animate';
   import { INITIAL_KANBAN, type KanbanColumn, type KanbanTask } from '#lib/data';
-  import { toast } from '#lib/stores/toast.svelte';
   import { dialog } from '#lib/stores/dialog.svelte';
   import { VBadge, VButton, VDrawer, VInput, VPageHeader, VSelect, VTextarea } from '#lib/components/ui';
   import { Plus, MessageSquare, Paperclip, ArrowRight, Trash2, Calendar } from '@lucide/svelte';
@@ -29,7 +28,6 @@
     columns[colIdx].tasks = columns[colIdx].tasks.filter((t) => t.id !== task.id);
     columns[targetIdx].tasks.push(task);
     activeTask = { colIdx: targetIdx, task };
-    toast.info(`Moved to ${targetColTitle}`);
   };
 
   const addTask = (e: Event, colId: string) => {
@@ -50,14 +48,29 @@
       description: ''
     });
     newTaskTitle[colId] = '';
-    toast.success('Task added', { description: `Added "${title}" to ${col.title}.` });
+    dialog.alert({
+      title: 'Card Created',
+      description: `"${title}" added to ${col.title}.`,
+      tone: 'success',
+      timer: 1800
+    });
+  };
+
+  const saveTask = () => {
+    const title = activeTask?.task.title.trim() || 'Task';
+    detailOpen = false;
+    dialog.alert({
+      title: 'Card Updated',
+      description: `"${title}" changes have been saved.`,
+      tone: 'success',
+      timer: 1800
+    });
   };
 
   const moveTask = (fromColIdx: number, task: KanbanTask) => {
     const nextColIdx = (fromColIdx + 1) % columns.length;
     columns[fromColIdx].tasks = columns[fromColIdx].tasks.filter((t) => t.id !== task.id);
     columns[nextColIdx].tasks.push(task);
-    toast.info(`Moved to ${columns[nextColIdx].title}`, { description: task.title });
   };
 
   const deleteTask = async (colIdx: number, taskId: string) => {
@@ -71,7 +84,6 @@
     if (!ok) return;
     columns[colIdx].tasks = columns[colIdx].tasks.filter((t) => t.id !== taskId);
     detailOpen = false;
-    toast.success('Task removed');
   };
 
   const onDragStart = (fromColIdx: number, taskId: string, e: DragEvent) => {
@@ -93,7 +105,6 @@
     if (!task || !targetCol) return;
     sourceCol.tasks = sourceCol.tasks.filter((t) => t.id !== task.id);
     targetCol.tasks.push(task);
-    toast.info(`Moved to ${targetCol.title}`, { description: task.title });
   };
 </script>
 
@@ -270,16 +281,7 @@
         <VButton variant="danger" size="sm" onclick={() => deleteTask(current.colIdx, current.task.id)}>
           Delete
         </VButton>
-        <VButton
-          variant="primary"
-          size="sm"
-          onclick={() => {
-            detailOpen = false;
-            toast.success('Task updated');
-          }}
-        >
-          Save Changes
-        </VButton>
+        <VButton variant="primary" size="sm" onclick={saveTask}>Save Changes</VButton>
       {/if}
     {/snippet}
   </VDrawer>

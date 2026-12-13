@@ -12,7 +12,7 @@
     VSelect,
     VStatCard
   } from '#lib/components/ui';
-  import { toast } from '#lib/stores/toast.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import {
     AlertCircle,
     ArrowLeft,
@@ -81,7 +81,6 @@
   const markPaid = (inv: InvoiceRecord) => {
     inv.status = 'Paid';
     inv.balance = 0;
-    toast.success(`${inv.id} marked as Paid`, { description: `${inv.company} settled in full.` });
   };
 
   const addLineItem = () => {
@@ -95,7 +94,7 @@
 
   const createInvoice = () => {
     if (!draftClient.trim() || !draftCompany.trim()) {
-      toast.warning('Client & company name are required');
+      dialog.warning('Missing required fields', 'Client & company name are required.');
       return;
     }
     const nextNum = 5040 + invoices.length;
@@ -124,8 +123,11 @@
     draftItems = [
       { name: 'Enterprise SaaS License', description: 'Annual workspace seat pack', qty: 1, price: 1200 }
     ];
-    toast.success(`Invoice ${newInv.id} created`, {
-      description: `Total $${newInv.total.toLocaleString()} (incl. 11% tax).`
+    dialog.alert({
+      title: `Invoice ${newInv.id} created`,
+      description: `Total $${newInv.total.toLocaleString()} (incl. 11% tax).`,
+      tone: 'success',
+      timer: 2000
     });
   };
 </script>

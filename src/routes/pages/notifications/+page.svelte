@@ -2,7 +2,6 @@
   import { INITIAL_NOTIFICATIONS } from '#lib/data';
   import { VBadge, VButton, VCard, VEmptyState, VPageHeader, VSearchInput, VTabs } from '#lib/components/ui';
   import { dialog } from '#lib/stores/dialog.svelte';
-  import { toast } from '#lib/stores/toast.svelte';
   import { Bell, Check, CheckCheck, Trash2 } from '@lucide/svelte';
 
   interface InboxNotification {
@@ -77,15 +76,11 @@
 
   const markAllRead = () => {
     items = items.map((i) => ({ ...i, read: true }));
-    toast.success('All notifications marked as read');
   };
 
   const clearRead = async () => {
     const readCount = items.filter((i) => i.read).length;
-    if (readCount === 0) {
-      toast.info('No read notifications to archive');
-      return;
-    }
+    if (readCount === 0) return;
     const ok = await dialog.confirm({
       title: `Archive ${readCount} read notifications?`,
       description: 'Archived alerts will be cleared from your inbox view.',
@@ -94,7 +89,12 @@
     });
     if (!ok) return;
     items = items.filter((i) => !i.read);
-    toast.success(`Archived ${readCount} notifications`);
+    dialog.alert({
+      title: 'Notifications Cleared',
+      description: 'All notifications have been archived.',
+      tone: 'success',
+      timer: 1600
+    });
   };
 </script>
 

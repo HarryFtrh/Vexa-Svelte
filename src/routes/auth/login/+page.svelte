@@ -5,7 +5,6 @@
   import { vexaClient } from '#lib/sdk/instance';
   import { validateLogin } from '#lib/utils/validation';
   import { abilityStore } from '#lib/stores/ability.svelte';
-  import { toast } from '#lib/stores/toast.svelte';
   import { Command, Fingerprint, ShieldCheck } from '@lucide/svelte';
   import { VAlert, VButton, VCheckbox, VInput } from '#lib/components/ui';
 
@@ -53,17 +52,11 @@
       return;
     }
     window.localStorage.setItem('vexa-auth-token', `mock-oauth-${provider}-token`);
-    toast.success(`Signed in with ${provider === 'google' ? 'Google' : 'GitHub'}`, {
-      description: 'OAuth2 PKCE authentication flow simulated.'
-    });
     goto(withBase('/dashboards/analytics'));
   };
 
   const loginPasskey = () => {
     window.localStorage.setItem('vexa-auth-token', 'mock-webauthn-passkey-token');
-    toast.success('Passkey assertion verified', {
-      description: 'Authenticated passwordlessly via WebAuthn Passkey.'
-    });
     goto(withBase('/dashboards/analytics'));
   };
 </script>

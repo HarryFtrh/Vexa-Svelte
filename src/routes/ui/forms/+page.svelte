@@ -17,6 +17,7 @@
   } from '#lib/components/ui';
   import type { DateRangeValue } from '#lib/utils/theme';
   import { vexaClient } from '#lib/sdk/instance';
+  import { dialog } from '#lib/stores/dialog.svelte';
 
   const handleUpload = async (file: File, onProgress: (pct: number) => void) => {
     await vexaClient.storage.presignAndUpload(file, onProgress);
@@ -77,6 +78,16 @@
       return;
     }
     step++;
+  };
+
+  const finish = () => {
+    submitted = true;
+    dialog.alert({
+      title: 'Onboarding Complete',
+      description: 'Your workspace is ready to use.',
+      tone: 'success',
+      timer: 1800
+    });
   };
 </script>
 
@@ -174,7 +185,7 @@
         {#if step < 3}
           <VButton variant="primary" size="md" onclick={nextStep}>Next Step</VButton>
         {:else}
-          <VButton variant="primary" size="md" onclick={() => (submitted = true)}>Submit</VButton>
+          <VButton variant="primary" size="md" onclick={finish}>Submit</VButton>
         {/if}
       </div>
     {/if}

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { INITIAL_USERS, type UserRecord } from '#lib/data';
   import { exportToCsv, exportToExcel, type ExportColumn } from '#lib/sdk';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import { formatDate } from '#lib/utils/validation';
-  import { toast } from '#lib/stores/toast.svelte';
   import { VAvatar, VBadge, VButton, VDataTable, VPageHeader, VSegmented, VSelect } from '#lib/components/ui';
   import MemberInspectDrawer from '#lib/components/tables/MemberInspectDrawer.svelte';
   import VirtualEventFeed from '#lib/components/tables/VirtualEventFeed.svelte';
@@ -94,7 +94,6 @@
       // clipboard unavailable
     }
     copiedId = u.id;
-    toast.success(`Copied ${u.email}`);
     window.setTimeout(() => {
       if (copiedId === u.id) copiedId = null;
     }, 1500);
@@ -102,37 +101,29 @@
 
   const cycleStatus = (u: RosterRow) => {
     const order: UserRecord['status'][] = ['Active', 'Pending', 'Inactive'];
-    const prevStatus = u.status;
     u.status = order[(order.indexOf(u.status) + 1) % order.length];
-    toast.info(`${u.name} marked as ${u.status}`, {
-      duration: 5000,
-      action: {
-        label: 'Undo',
-        onClick: () => {
-          u.status = prevStatus;
-          toast.success(`Restored ${u.name} to ${prevStatus}`);
-        }
-      }
-    });
   };
 
   const setInspectedStatus = (status: UserRecord['status']) => {
     if (!inspectedUser) return;
     inspectedUser.status = status;
-    toast.success(`Updated ${inspectedUser.name} to ${status}`);
   };
 
   const bulkActivate = (clear: () => void) => {
+    const count = selectedIds.length;
     const set = new Set(selectedIds);
-    let count = 0;
     for (const u of users) {
       if (set.has(u.id)) {
         u.status = 'Active';
-        count += 1;
       }
     }
-    toast.success(`Activated ${count} selected member${count > 1 ? 's' : ''}`);
     clear();
+    dialog.alert({
+      title: 'Updated',
+      description: `Marked ${count} ${count === 1 ? 'member' : 'members'} as Active.`,
+      tone: 'success',
+      timer: 1600
+    });
   };
 
   const exportColumns: ExportColumn<UserRecord>[] = [
@@ -148,7 +139,6 @@
   const exportCsv = (onlySelected = false) => {
     const target = onlySelected ? filtered.filter((u) => selectedIds.includes(u.id)) : filtered;
     exportToCsv(onlySelected ? 'vexa-users-selected.csv' : 'vexa-users.csv', target, exportColumns);
-    toast.success(`Exported ${target.length} records to CSV`);
   };
 
   const exportExcel = (onlySelected = false) => {
@@ -159,7 +149,6 @@
       'Users',
       exportColumns
     );
-    toast.success(`Exported ${target.length} records to Excel`);
   };
 
   const triggerSkeleton = () => {

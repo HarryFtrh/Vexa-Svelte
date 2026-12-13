@@ -1,5 +1,6 @@
 <script lang="ts">
   import { INITIAL_CALENDAR_EVENTS, type CalendarEvent } from '#lib/data';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import type { DateRangeValue } from '#lib/utils/theme';
   import {
     VBadge,
@@ -15,7 +16,6 @@
     VSegmented,
     VSelect
   } from '#lib/components/ui';
-  import { toast } from '#lib/stores/toast.svelte';
   import { validateCalendarEvent } from '#lib/utils/validation';
   import { ChevronLeft, ChevronRight, Plus, Trash2 } from '@lucide/svelte';
 
@@ -147,33 +147,32 @@
     }
     formErrors = {};
     const dateStr = typeof formDate === 'string' ? formDate : formDate.start;
+    const createdTitle = formTitle.trim();
     events = [
       ...events,
       {
         id: `ev-${Date.now()}`,
-        title: formTitle.trim(),
+        title: createdTitle,
         date: dateStr,
         time: formTime,
         category: formCategory,
         location: formLocation
       }
     ];
-    toast.success('Event scheduled', { description: `${formTitle} · ${dateStr}` });
     modalOpen = false;
+    dialog.alert({
+      title: 'Event Created',
+      description: `"${createdTitle}" scheduled for ${dateStr} at ${formTime}.`,
+      tone: 'success',
+      timer: 1800
+    });
   };
 
   const deleteEvent = (id: string) => {
-    const removed = events.find((e) => e.id === id);
     events = events.filter((e) => e.id !== id);
     if (selectedEvent?.id === id) {
       detailOpen = false;
       selectedEvent = null;
-    }
-    if (removed) {
-      toast.show('Event deleted', {
-        description: removed.title,
-        action: { label: 'Undo', onClick: () => (events = [...events, removed]) }
-      });
     }
   };
 </script>

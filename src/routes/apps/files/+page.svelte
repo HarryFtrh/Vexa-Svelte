@@ -14,7 +14,6 @@
     VSegmented
   } from '#lib/components/ui';
   import { dialog } from '#lib/stores/dialog.svelte';
-  import { toast } from '#lib/stores/toast.svelte';
   import { vexaClient } from '#lib/sdk/instance';
   import {
     FileCode2,
@@ -59,9 +58,16 @@
       confirmText: 'Rename'
     });
     if (!next) return;
-    files = files.map((item) => (item.id === f.id ? { ...item, name: next.trim() } : item));
-    if (selectedFile?.id === f.id) selectedFile = { ...f, name: next.trim() };
-    toast.success('File renamed', { description: next.trim() });
+    const trimmed = next.trim();
+    if (!trimmed) return;
+    files = files.map((item) => (item.id === f.id ? { ...item, name: trimmed } : item));
+    if (selectedFile?.id === f.id) selectedFile = { ...f, name: trimmed };
+    dialog.alert({
+      title: 'File Renamed',
+      description: `Renamed to "${trimmed}".`,
+      tone: 'success',
+      timer: 1800
+    });
   };
 
   const deleteFile = async (f: StorageFile) => {
@@ -74,7 +80,12 @@
     if (!ok) return;
     files = files.filter((item) => item.id !== f.id);
     previewOpen = false;
-    toast.info('Object removed from bucket');
+    dialog.alert({
+      title: 'File Deleted',
+      description: `"${f.name}" has been removed from storage.`,
+      tone: 'success',
+      timer: 1800
+    });
   };
 
   const handleUpload = async (file: File, onProgress: (pct: number) => void) => {

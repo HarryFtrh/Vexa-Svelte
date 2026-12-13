@@ -2,7 +2,6 @@
   import type { ApiTokenItem, WebhookEndpointItem } from '#lib/data';
   import { VexaValidationError } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
-  import { toast } from '#lib/stores/toast.svelte';
   import { dialog } from '#lib/stores/dialog.svelte';
   import { VBadge, VButton, VCodeBlock, VCopyButton, VInput } from '#lib/components/ui';
   import { Trash2, Webhook } from '@lucide/svelte';
@@ -43,17 +42,22 @@
   const createToken = async (e: Event) => {
     e.preventDefault();
     try {
+      const tokenName = newTokenName.trim();
       const res = await vexaClient.tokens.create(newTokenName, selectedScopes);
       plainTextToken = res.data.plainTextToken;
       newTokenName = '';
       await loadDeveloperSettings();
-      toast.success('Bearer API token generated', {
-        description: 'Copy your secret token now — it will not be shown again.'
+      dialog.alert({
+        title: 'API Token Created',
+        description: `Bearer token "${tokenName}" has been generated. Copy it now — it is shown once.`,
+        tone: 'success',
+        timer: 1800
       });
     } catch (err) {
-      toast.error('Failed to create API token', {
-        description: err instanceof VexaValidationError ? err.message : undefined
-      });
+      dialog.error(
+        'Failed to create API token',
+        err instanceof VexaValidationError ? err.message : undefined
+      );
     }
   };
 
@@ -67,7 +71,12 @@
     if (!ok) return;
     await vexaClient.tokens.revoke(id);
     await loadDeveloperSettings();
-    toast.success('API token revoked');
+    dialog.alert({
+      title: 'API Token Revoked',
+      description: 'The bearer token has been permanently revoked.',
+      tone: 'success',
+      timer: 1800
+    });
   };
 
   const addWebhook = async (e: Event) => {
@@ -76,13 +85,14 @@
       await vexaClient.tokens.createWebhook(newWebhookUrl, webhookEvents);
       newWebhookUrl = '';
       await loadDeveloperSettings();
-      toast.success('Webhook endpoint registered', {
-        description: 'Payloads will be signed with HMAC-SHA256 (`X-Vexa-Signature`).'
+      dialog.alert({
+        title: 'Webhook Endpoint Registered',
+        description: 'Payloads will be signed with HMAC-SHA256 (X-Vexa-Signature).',
+        tone: 'success',
+        timer: 1800
       });
     } catch (err) {
-      toast.error('Invalid webhook URL', {
-        description: err instanceof VexaValidationError ? err.message : undefined
-      });
+      dialog.error('Invalid webhook URL', err instanceof VexaValidationError ? err.message : undefined);
     }
   };
 </script>

@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.25.0] - 2026-12-13
+
+### Added
+
+- **CASL 7 RBAC & `navigationStore`**: Powered `abilityStore` with `@casl/ability` 7 (`createMongoAbility`, inverted `!subject:action` rules) and extracted `navigationStore` (`src/lib/stores/navigation.svelte.ts`) for CASL-filtered menus and shell state (1:1 parity with `vexa-vue`).
+- **AI-Ready Template Docs**: Added `AGENTS.md` and `.agents/skills/vexa-template/SKILL.md` so AI coding agents immediately discover all 65 `V*` components, Svelte 5 rune stores, subpath routing helpers, and semantic CSS tokens.
+- **Expanded Showcase & Tests (36/36 Suites)**: Added interactive `VTabs` (`pill` + `icon`, `grow`, `vertical`) showcase card in `/ui/components`, plus 5 new Vitest suites (`VCurrencyInput`, `VOtpInput`, `VCopyButton`, `VDocStatusBar`, and `navigation.test.ts`).
+
+### Changed
+
+- **SweetAlert-First Feedback Across All Routes**: Eliminated noisy corner `toast.*` calls across all 27 app routes, `VFileUpload`, and `TopbarMenus` in favor of centered SweetAlert `dialog.alert({ tone: 'success', timer })` / `dialog.error` / `dialog.confirm` and inline `VButton state` feedback (keeping `VToaster` in `UiOverlaysTab` showcase).
+- **CI Format Gate & Docs Sync**: Added `npm run format:check` to `.github/workflows/ci.yml`, fixed `VITE_API_URL` env var name in `README.md`, and added `VTabs` & CASL 7 recipes to `docs/COMPONENTS.md`.
+
+### Fixed
+
+- **Subpath Routing (`withBase` / `stripBase`) & VTabs Pill Alignment**: Added `#lib/utils/paths` + `paths.relative: false` for clean GitHub Pages subpath navigation and aligned `VTabs` pill indicator with `offsetLeft` and `offsetTop`.
+
 ## [2.24.0] - 2026-12-07
 
 ### Added

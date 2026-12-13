@@ -25,7 +25,6 @@
     VStatCard,
     VSwitch
   } from '#lib/components/ui';
-  import { toast } from '#lib/stores/toast.svelte';
   import { dialog } from '#lib/stores/dialog.svelte';
   import {
     CheckCircle2,
@@ -89,16 +88,13 @@
 
   const setDefaultCard = (id: string) => {
     cards = cards.map((c) => ({ ...c, isDefault: c.id === id }));
-    toast.success('Default payment method updated');
   };
 
   const removeCard = async (id: string) => {
     const target = cards.find((c) => c.id === id);
     if (!target) return;
     if (target.isDefault) {
-      toast.warning('Cannot remove default card', {
-        description: 'Set another card as default first.'
-      });
+      dialog.warning('Cannot remove default card', 'Set another card as default first.');
       return;
     }
     const ok = await dialog.confirm({
@@ -109,13 +105,12 @@
     });
     if (!ok) return;
     cards = cards.filter((c) => c.id !== id);
-    toast.info(`Removed ${target.brand} •••• ${target.last4}`);
   };
 
   const saveNewCard = () => {
     const digits = newNumber.replace(/\D/g, '');
     if (!newHolder.trim() || digits.length < 4) {
-      toast.error('Please enter cardholder name and valid card digits');
+      dialog.error('Invalid card details', 'Please enter cardholder name and valid card digits.');
       return;
     }
     const last4 = digits.slice(-4);
@@ -138,7 +133,12 @@
     newCvc = '';
     newBrand = 'Visa';
     newSetDefault = true;
-    toast.success('Payment method added', { description: `Card ending in ${last4} is ready for billing.` });
+    dialog.alert({
+      title: 'Payment method added',
+      description: `Card ending in ${last4} is ready for billing.`,
+      tone: 'success',
+      timer: 2000
+    });
   };
 
   const exportHistory = () => {
@@ -153,13 +153,9 @@
         Status: i.status
       }))
     );
-    toast.success('Billing history exported as CSV');
   };
 
-  const downloadReceipt = (inv: BillingInvoice) => {
-    toast.info(`Opening print / PDF view for ${inv.id}`, {
-      description: `${inv.description} · $${inv.amount}.00`
-    });
+  const downloadReceipt = () => {
     window.print();
   };
 </script>
@@ -223,16 +219,7 @@
         </div>
 
         <div class="mt-4 flex flex-wrap items-center justify-between gap-3 pt-2">
-          <VSwitch
-            bind:checked={autoRenew}
-            label="Automatic renewal on 1st of month"
-            onchange={(v) =>
-              toast.info(v ? 'Auto-renewal enabled' : 'Auto-renewal paused', {
-                description: v
-                  ? 'Your subscription will renew on Dec 01, 2026.'
-                  : 'Workspace will downgrade at cycle end.'
-              })}
-          />
+          <VSwitch bind:checked={autoRenew} label="Automatic renewal on 1st of month" />
           <div class="flex items-center gap-2">
             <VButton variant="secondary" size="sm" onclick={() => goto(withBase('/pages/pricing'))}>
               Change Plan
@@ -240,7 +227,11 @@
             <VButton
               variant="ghost"
               size="sm"
-              onclick={() => toast.info('Enterprise add-on calculator opened')}
+              onclick={() =>
+                dialog.info(
+                  'Enterprise Add-on Seats',
+                  'Contact sales or adjust seat allocation in your Enterprise agreement.'
+                )}
             >
               Add Seats
             </VButton>
@@ -356,7 +347,7 @@
     {/snippet}
 
     <VDataTable columns={invoiceCols} rows={filteredInvoices} columnToggle>
-      {#snippet cell({ column, value, row })}
+      {#snippet cell({ column, value })}
         {#if column.key === 'id'}
           <span class="flex items-center gap-1.5 font-mono text-xs font-semibold">
             <Receipt class="text-primary" size={13} />
@@ -367,7 +358,7 @@
         {:else if column.key === 'status'}
           <VBadge variant={value === 'Paid' ? 'success' : 'info'}>{value}</VBadge>
         {:else if column.key === 'actions'}
-          <VButton variant="ghost" size="xs" onclick={() => downloadReceipt(row)}>
+          <VButton variant="ghost" size="xs" onclick={downloadReceipt}>
             <Download size={13} /> PDF
           </VButton>
         {:else}

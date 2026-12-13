@@ -17,7 +17,6 @@
   import type { AsyncSelectOption } from '#lib/components/ui/widgets/VAsyncSelect.svelte';
   import type { ErpLineItem } from '#lib/components/ui/widgets/VLineItemsGrid.svelte';
   import type { TreeNode } from '#lib/components/ui/widgets/VTreeView.svelte';
-  import { toast } from '#lib/stores/toast.svelte';
 
   let docStep = $state('approved');
   const docSteps = [
@@ -152,7 +151,6 @@
         selectedId={selectedAccount}
         onselect={(node) => {
           selectedAccount = node.id;
-          toast.info(`Selected ${node.code} ${node.label}`);
         }}
       />
       <VAuditDiffViewer
@@ -175,10 +173,7 @@
         <span class="text-foreground text-xs font-semibold">GS1 DataMatrix 2D</span>
         <VDataMatrix value="(01)08991234567891(17)271231(10)B2608" label="GTIN · EXP 2027-12 · LOT B2608" />
       </div>
-      <VBarcodeScanner
-        label="Camera & USB Scanner"
-        onscan={(code) => toast.success('Barcode scanned', { description: code })}
-      />
+      <VBarcodeScanner label="Camera & USB Scanner" />
     </div>
   </div>
 </VCard>

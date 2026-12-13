@@ -2,7 +2,6 @@
   import { PRIMITIVE_PALETTE, THEME_PRESETS, tokens } from '#lib/utils/theme';
   import { VBadge, VCard, VCopyButton, VPageHeader } from '#lib/components/ui';
   import { themeStore } from '#lib/stores/theme.svelte';
-  import { toast } from '#lib/stores/toast.svelte';
 
   let theme = $derived(themeStore.config);
 
@@ -59,7 +58,6 @@
           onclick={() => {
             themeStore.set('customColor', '');
             themeStore.set('preset', p.id);
-            toast.success(`Palette switched to ${p.label}`);
           }}
         >
           <span class="h-7 w-7 shrink-0 rounded-lg" style="background: {p.gradient}"></span>

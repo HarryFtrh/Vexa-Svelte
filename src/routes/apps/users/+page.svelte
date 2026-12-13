@@ -3,7 +3,7 @@
   import { VexaValidationError } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
   import { tenantStore } from '#lib/stores/tenant.svelte';
-  import { toast } from '#lib/stores/toast.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
   import {
     VAlert,
     VAvatar,
@@ -75,20 +75,23 @@
     formErrors = {};
     formMessage = '';
     try {
-      const res = await vexaClient.users.create({ ...form });
+      const createdName = form.name.trim();
+      await vexaClient.users.create({ ...form });
       form = { name: '', email: '', role: 'Editor', plan: 'Team', status: 'Active', country: 'Indonesia' };
       modalOpen = false;
       await loadUsers();
-      toast.success('User created', {
-        description: `${res.data.name} added to ${tenantStore.context.tenantName}.`
+      dialog.alert({
+        title: 'User Created',
+        description: `${createdName} has been added to ${tenantStore.context.tenantName}.`,
+        tone: 'success',
+        timer: 1800
       });
     } catch (err) {
       if (err instanceof VexaValidationError) {
         formErrors = err.errors;
         formMessage = err.message;
-        toast.error(`Validation failed (${err.status})`, { description: err.message });
       } else {
-        toast.error('Failed to create user', { description: 'Check your API connection.' });
+        dialog.error('Failed to create user', 'Check your API connection.');
       }
     }
   };
@@ -102,9 +105,14 @@
       confirmOpen = false;
       deleteTarget = null;
       await loadUsers();
-      toast.success('User removed', { description: `${target.name} (${target.email})` });
+      dialog.alert({
+        title: 'User Deleted',
+        description: `${target.name} has been removed from ${tenantStore.context.tenantName}.`,
+        tone: 'success',
+        timer: 1800
+      });
     } catch {
-      toast.error('Failed to remove user');
+      dialog.error('Failed to remove user');
     } finally {
       deleting = false;
     }
