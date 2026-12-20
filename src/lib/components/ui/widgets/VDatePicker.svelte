@@ -10,17 +10,27 @@
   let {
     mode = 'single',
     value = $bindable<string | DateRangeValue>(''),
-    placeholder = 'Select date...'
+    label = '',
+    placeholder = 'Select date...',
+    error = '',
+    required = false,
+    floating = true
   }: {
     mode?: PickerMode;
     value?: string | DateRangeValue;
+    label?: string;
     placeholder?: string;
+    error?: string;
+    required?: boolean;
+    floating?: boolean;
   } = $props();
 
+  const controlId = $props.id();
   let rootEl: HTMLDivElement | undefined = $state();
   let triggerEl: HTMLDivElement | undefined = $state();
   let panelEl: HTMLDivElement | undefined = $state();
   let open = $state(false);
+  let focused = $state(false);
 
   $effect(() => {
     if (!open || !triggerEl || !panelEl) return;
@@ -93,6 +103,10 @@
     if (start) return `${formatDisplay(start)} — ...`;
     return '';
   });
+
+  let useFloating = $derived(floating && Boolean(label));
+  let isFloated = $derived(open || Boolean(displayText));
+  let isFocused = $derived(open || focused);
 
   let yearDecadeStart = $derived(Math.floor(viewYear / 12) * 12);
   let yearGrid = $derived(Array.from({ length: 12 }, (_, i) => yearDecadeStart + i));
@@ -259,33 +273,68 @@
 </script>
 
 <div bind:this={rootEl} class="relative inline-block w-full">
-  <div
-    bind:this={triggerEl}
-    role="button"
-    tabindex="0"
-    class="vexa-input flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-xs"
-    onclick={toggleOpen}
-    onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && toggleOpen()}
-  >
-    <span class="flex items-center gap-2 truncate">
-      <Calendar class="text-muted" size={14} strokeWidth={1.75} />
+  {#if !useFloating && label}
+    <label for={controlId} class="mb-1.5 block text-xs font-semibold">
+      {label}
+      {#if required}<span class="text-danger">*</span>{/if}
+    </label>
+  {/if}
+  <div class="relative">
+    <div
+      bind:this={triggerEl}
+      id={controlId}
+      role="button"
+      tabindex="0"
+      class="vexa-input flex w-full cursor-pointer items-center justify-between gap-2 px-3 text-left text-xs {useFloating
+        ? 'py-2.5'
+        : 'py-2'} {error
+        ? 'border-danger ring-danger-soft ring-3'
+        : open
+          ? 'border-primary ring-primary/30 ring-3'
+          : ''}"
+      onclick={toggleOpen}
+      onfocus={() => (focused = true)}
+      onblur={() => (focused = false)}
+      onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && toggleOpen()}
+    >
+      <span class="flex items-center gap-2 truncate">
+        <Calendar class="text-muted shrink-0" size={14} strokeWidth={1.75} />
+        {#if displayText}
+          <span class="font-mono font-medium">{displayText}</span>
+        {:else if useFloating && !isFloated}
+          <span>&nbsp;</span>
+        {:else}
+          <span class="text-muted">{placeholder}</span>
+        {/if}
+      </span>
       {#if displayText}
-        <span class="font-mono font-medium">{displayText}</span>
-      {:else}
-        <span class="text-muted">{placeholder}</span>
+        <button
+          type="button"
+          aria-label="Clear date"
+          class="text-muted cursor-pointer rounded p-0.5 hover:opacity-80"
+          onclick={clearVal}
+        >
+          <X size={12} />
+        </button>
       {/if}
-    </span>
-    {#if displayText}
-      <button
-        type="button"
-        aria-label="Clear date"
-        class="text-muted cursor-pointer rounded p-0.5 hover:opacity-80"
-        onclick={clearVal}
+    </div>
+    {#if useFloating}
+      <label
+        for={controlId}
+        class="vexa-floating-label"
+        data-floated={isFloated ? 'true' : 'false'}
+        data-focused={isFocused ? 'true' : 'false'}
+        data-error={error ? 'true' : 'false'}
+        style={!isFloated ? 'left: 34px' : undefined}
       >
-        <X size={12} />
-      </button>
+        {label}
+        {#if required}<span class="text-danger">*</span>{/if}
+      </label>
     {/if}
   </div>
+  {#if error}
+    <p class="text-danger mt-1 text-[11px] font-medium">{error}</p>
+  {/if}
 
   {#if open}
     <div

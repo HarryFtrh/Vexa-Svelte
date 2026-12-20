@@ -10,8 +10,10 @@
     label = '',
     placeholder = 'Select option...',
     error = '',
+    required = false,
     disabled = false,
     searchable = false,
+    floating = true,
     id = '',
     onchange
   }: {
@@ -20,13 +22,18 @@
     label?: string;
     placeholder?: string;
     error?: string | string[];
+    required?: boolean;
     disabled?: boolean;
     searchable?: boolean;
+    floating?: boolean;
     id?: string;
     onchange?: (val: string) => void;
   } = $props();
 
+  const fallbackId = $props.id();
+  let controlId = $derived(id || fallbackId);
   let open = $state(false);
+  let focused = $state(false);
   let query = $state('');
   let rootEl = $state<HTMLElement | null>(null);
   let triggerEl = $state<HTMLElement | null>(null);
@@ -53,6 +60,9 @@
 
   let selectedOption = $derived(normalized.find((opt) => String(opt.value) === String(value)));
   let errorMessage = $derived(Array.isArray(error) ? (error[0] ?? '') : error);
+  let useFloating = $derived(floating && Boolean(label));
+  let isFloated = $derived(open || Boolean(selectedOption));
+  let isFocused = $derived(open || focused);
 
   const toggle = () => {
     if (disabled) return;
@@ -91,33 +101,60 @@
 </script>
 
 <div bind:this={rootEl} class="relative">
-  {#if label}
-    <label for={id || undefined} class="mb-1.5 block text-xs font-semibold">{label}</label>
+  {#if !useFloating && label}
+    <label for={controlId} class="mb-1.5 block text-xs font-semibold">
+      {label}
+      {#if required}<span class="text-danger">*</span>{/if}
+    </label>
   {/if}
-  <button
-    bind:this={triggerEl}
-    id={id || undefined}
-    type="button"
-    role="combobox"
-    aria-controls={id ? `${id}-listbox` : undefined}
-    aria-expanded={open}
-    aria-haspopup="listbox"
-    {disabled}
-    class="vexa-input vexa-focus-ring flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-xs disabled:cursor-not-allowed disabled:opacity-50 {errorMessage
-      ? 'border-danger ring-danger-soft ring-3'
-      : open
-        ? 'border-primary ring-primary/30 ring-3'
-        : ''}"
-    onclick={toggle}
-  >
-    <span class="truncate {selectedOption ? 'text-foreground' : 'text-muted'}">
-      {selectedOption ? selectedOption.label : placeholder}
-    </span>
-    <ChevronDown
-      size={14}
-      class="shrink-0 transition-transform duration-150 {open ? 'rotate-180' : ''} text-muted"
-    />
-  </button>
+  <div class="relative">
+    <button
+      bind:this={triggerEl}
+      id={controlId}
+      type="button"
+      role="combobox"
+      aria-controls={id ? `${id}-listbox` : undefined}
+      aria-expanded={open}
+      aria-haspopup="listbox"
+      {disabled}
+      class="vexa-input vexa-focus-ring flex w-full cursor-pointer items-center justify-between gap-2 px-3 text-left text-xs disabled:cursor-not-allowed disabled:opacity-50 {useFloating
+        ? 'py-2.5'
+        : 'py-2'} {errorMessage
+        ? 'border-danger ring-danger-soft ring-3'
+        : open
+          ? 'border-primary ring-primary/30 ring-3'
+          : ''}"
+      onclick={toggle}
+      onfocus={() => (focused = true)}
+      onblur={() => (focused = false)}
+    >
+      <span class="truncate {selectedOption ? 'text-foreground' : 'text-muted'}">
+        {#if selectedOption}
+          {selectedOption.label}
+        {:else if useFloating && !isFloated}
+          &nbsp;
+        {:else}
+          {placeholder}
+        {/if}
+      </span>
+      <ChevronDown
+        size={14}
+        class="shrink-0 transition-transform duration-150 {open ? 'rotate-180' : ''} text-muted"
+      />
+    </button>
+    {#if useFloating}
+      <label
+        for={controlId}
+        class="vexa-floating-label"
+        data-floated={isFloated ? 'true' : 'false'}
+        data-focused={isFocused ? 'true' : 'false'}
+        data-error={errorMessage ? 'true' : 'false'}
+      >
+        {label}
+        {#if required}<span class="text-danger">*</span>{/if}
+      </label>
+    {/if}
+  </div>
 
   {#if open}
     <div

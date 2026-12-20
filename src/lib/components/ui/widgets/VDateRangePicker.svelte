@@ -13,13 +13,21 @@
     value = $bindable<DateRangeValue>({ start: '', end: '' }),
     label = '',
     showPresets = true,
+    required = false,
+    error = '',
+    floating = true,
     onchange
   }: {
     value?: DateRangeValue;
     label?: string;
     showPresets?: boolean;
+    required?: boolean;
+    error?: string;
+    floating?: boolean;
     onchange?: (range: DateRangeValue) => void;
   } = $props();
+
+  let useFloating = $derived(floating && Boolean(label));
 
   type PresetKey = 'today' | '7d' | 'this_month' | 'last_month' | 'quarter' | 'ytd';
 
@@ -73,12 +81,19 @@
 </script>
 
 <div class="flex flex-col gap-2">
-  {#if label}
-    <span class="text-foreground text-xs font-medium">{label}</span>
+  {#if !useFloating && label}
+    <span class="text-foreground text-xs font-medium">
+      {label}
+      {#if required}<span class="text-danger">*</span>{/if}
+    </span>
   {/if}
   <div class="flex flex-wrap items-center gap-2">
     <VDatePicker
       mode="range"
+      label={useFloating ? label : ''}
+      {floating}
+      {required}
+      {error}
       bind:value={
         () => value,
         (next) => {

@@ -9,7 +9,7 @@
     maxlength,
     disabled = false,
     required = false,
-    floating = false,
+    floating = true,
     id
   }: {
     value: string;

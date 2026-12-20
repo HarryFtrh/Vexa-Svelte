@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import VInput from './VInput.svelte';
 
 describe('VInput', () => {
-  it('renders label associated with input and updates value on input event', async () => {
-    render(VInput, {
+  it('renders floating label by default and updates value on input event', async () => {
+    const { container } = render(VInput, {
       props: {
         id: 'email-field',
         label: 'Email Address',
@@ -14,7 +14,8 @@ describe('VInput', () => {
     });
 
     const input = screen.getByLabelText('Email Address') as HTMLInputElement;
-    expect(input.placeholder).toBe('you@example.com');
+    expect(container.querySelector('.vexa-floating-label')).toBeTruthy();
+    expect(input.placeholder).toBe(' ');
 
     await fireEvent.input(input, { target: { value: 'harry@vexa.dev' } });
     expect(input.value).toBe('harry@vexa.dev');
