@@ -549,7 +549,7 @@
     </div>
   {/if}
 
-  <div class="overflow-x-auto">
+  <div class="vexa-scroll-shadow overflow-x-auto">
     <table class="w-full text-left text-xs {striped ? 'vexa-table-striped' : ''}">
       <thead class="vexa-table-thead text-2xs sticky top-0 z-10 uppercase">
         <tr>
@@ -694,7 +694,7 @@
   </div>
 
   {#if pageSize > 0 && sortedRows.length > 0}
-    <div class="border-border bg-subtle/35 border-t px-4 py-3">
+    <div aria-live="polite" class="border-border bg-subtle/35 border-t px-4 py-3">
       <VPagination bind:page {totalPages} showing={displayedRows.length} totalItems={sortedRows.length} />
     </div>
   {:else if footer}

@@ -57,7 +57,7 @@
       {disabled}
       {required}
       data-error={errorText ? 'true' : undefined}
-      class="vexa-input w-full resize-y px-3 text-xs leading-relaxed disabled:cursor-not-allowed disabled:opacity-55 {useFloating
+      class="vexa-input vexa-autogrow w-full resize-y px-3 text-xs leading-relaxed disabled:cursor-not-allowed disabled:opacity-55 {useFloating
         ? 'py-2.5'
         : 'py-2'} {errorText ? 'border-danger ring-danger-soft ring-3' : ''}"></textarea>
     {#if useFloating}
