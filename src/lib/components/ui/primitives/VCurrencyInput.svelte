@@ -6,7 +6,10 @@
     label = '',
     placeholder = '0',
     error = '',
+    required = false,
     disabled = false,
+    floating = true,
+    id = '',
     onchange
   }: {
     value?: string;
@@ -15,9 +18,16 @@
     label?: string;
     placeholder?: string;
     error?: string;
+    required?: boolean;
     disabled?: boolean;
+    floating?: boolean;
+    id?: string;
     onchange?: (canonical: string) => void;
   } = $props();
+
+  const fallbackId = $props.id();
+  let inputId = $derived(id || fallbackId);
+  let useFloating = $derived(floating && Boolean(label));
 
   const prefixMap: Record<string, string> = { IDR: 'Rp', USD: '$', CNY: '¥', EUR: '€' };
   let isIdLocale = $derived(currency === 'IDR' || currency === 'EUR');
@@ -79,32 +89,57 @@
 </script>
 
 <div class="flex flex-col gap-1.5">
-  {#if label}
-    <span class="text-foreground text-xs font-medium">{label}</span>
+  {#if !useFloating && label}
+    <label for={inputId} class="text-foreground text-xs font-medium">
+      {label}
+      {#if required}<span class="text-danger">*</span>{/if}
+    </label>
   {/if}
-  <div
-    class="bg-input rounded-control flex items-center overflow-hidden border transition-colors {error
-      ? 'border-danger'
-      : 'border-border focus-within:border-primary'}"
-  >
-    <span
-      class="border-border bg-subtle text-muted border-r px-3 py-2 font-mono text-xs font-semibold select-none"
+  <div class="relative">
+    <div
+      class="bg-input rounded-control flex items-center overflow-hidden border transition-colors {error
+        ? 'border-danger ring-danger-soft ring-3'
+        : focused
+          ? 'border-primary ring-primary/30 ring-3'
+          : 'border-border focus-within:border-primary'}"
     >
-      {prefix}
-    </span>
-    <input
-      value={displayValue}
-      type="text"
-      inputmode="decimal"
-      {placeholder}
-      {disabled}
-      class="text-foreground w-full bg-transparent px-3 py-2 text-right font-mono text-sm outline-none disabled:cursor-not-allowed disabled:opacity-50"
-      oninput={onInput}
-      onfocus={onFocus}
-      onblur={onBlur}
-    />
+      <span
+        class="border-border bg-subtle text-muted border-r px-3 font-mono text-xs font-semibold select-none {useFloating
+          ? 'py-2.5'
+          : 'py-2'}"
+      >
+        {prefix}
+      </span>
+      <input
+        id={inputId}
+        value={displayValue}
+        type="text"
+        inputmode="decimal"
+        {placeholder}
+        {required}
+        {disabled}
+        class="text-foreground w-full bg-transparent px-3 text-right font-mono text-xs outline-none disabled:cursor-not-allowed disabled:opacity-50 {useFloating
+          ? 'py-2.5'
+          : 'py-2'}"
+        oninput={onInput}
+        onfocus={onFocus}
+        onblur={onBlur}
+      />
+    </div>
+    {#if useFloating}
+      <label
+        for={inputId}
+        class="vexa-floating-label"
+        data-floated="true"
+        data-focused={focused ? 'true' : 'false'}
+        data-error={error ? 'true' : 'false'}
+      >
+        {label}
+        {#if required}<span class="text-danger">*</span>{/if}
+      </label>
+    {/if}
   </div>
   {#if error}
-    <p class="text-danger text-xs">{error}</p>
+    <p class="text-danger text-[11px] font-medium">{error}</p>
   {/if}
 </div>

@@ -15,7 +15,9 @@
     label = '',
     placeholder = 'Select items...',
     searchable = true,
+    required = false,
     disabled = false,
+    floating = true,
     error = ''
   }: {
     value?: string[];
@@ -23,11 +25,15 @@
     label?: string;
     placeholder?: string;
     searchable?: boolean;
+    required?: boolean;
     disabled?: boolean;
+    floating?: boolean;
     error?: string;
   } = $props();
 
+  const controlId = $props.id();
   let open = $state(false);
+  let focused = $state(false);
   let query = $state('');
   let rootEl: HTMLDivElement | null = $state(null);
   let triggerEl: HTMLDivElement | null = $state(null);
@@ -58,6 +64,9 @@
   });
 
   let selectedOptions = $derived(normalized.filter((o) => value.includes(o.value)));
+  let useFloating = $derived(floating && Boolean(label));
+  let isFloated = $derived(open || selectedOptions.length > 0);
+  let isFocused = $derived(open || focused);
 
   const toggleOption = (val: string) => {
     if (value.includes(val)) {
@@ -89,57 +98,81 @@
 </script>
 
 <div bind:this={rootEl} class="relative space-y-1.5">
-  {#if label}
-    <span class="text-secondary block text-xs font-medium">{label}</span>
+  {#if !useFloating && label}
+    <span class="text-secondary block text-xs font-medium">
+      {label}
+      {#if required}<span class="text-danger">*</span>{/if}
+    </span>
   {/if}
 
-  <div
-    bind:this={triggerEl}
-    role="combobox"
-    aria-expanded={open}
-    aria-controls="vexa-multiselect-list"
-    aria-haspopup="listbox"
-    tabindex={disabled ? -1 : 0}
-    class="vexa-focus-ring bg-card text-foreground flex min-h-[36px] w-full cursor-pointer items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition {error
-      ? 'border-danger'
-      : open
-        ? 'border-primary'
-        : 'border-border'} {disabled ? 'opacity-50' : 'opacity-100'}"
-    onclick={() => {
-      if (!disabled) open = !open;
-    }}
-    onkeydown={(e) => {
-      if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        open = !open;
-      }
-    }}
-  >
-    <div class="flex flex-1 flex-wrap items-center gap-1">
-      {#if selectedOptions.length > 0}
-        {#each selectedOptions as item (item.value)}
-          <span
-            class="bg-primary-soft text-primary inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium"
-          >
-            {item.label}
-            <button
-              type="button"
-              class="cursor-pointer rounded hover:opacity-70"
-              aria-label="Remove {item.label}"
-              onclick={(e) => {
-                e.stopPropagation();
-                removeTag(item.value);
-              }}
+  <div class="relative">
+    <div
+      bind:this={triggerEl}
+      id={controlId}
+      role="combobox"
+      aria-expanded={open}
+      aria-controls="vexa-multiselect-list"
+      aria-haspopup="listbox"
+      tabindex={disabled ? -1 : 0}
+      class="vexa-focus-ring bg-card text-foreground flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border px-2.5 text-left text-xs transition {useFloating
+        ? 'min-h-[40px] py-2'
+        : 'min-h-[36px] py-1.5'} {error
+        ? 'border-danger ring-danger-soft ring-3'
+        : open
+          ? 'border-primary ring-primary/30 ring-3'
+          : 'border-border'} {disabled ? 'opacity-50' : 'opacity-100'}"
+      onclick={() => {
+        if (!disabled) open = !open;
+      }}
+      onfocus={() => (focused = true)}
+      onblur={() => (focused = false)}
+      onkeydown={(e) => {
+        if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          open = !open;
+        }
+      }}
+    >
+      <div class="flex flex-1 flex-wrap items-center gap-1">
+        {#if selectedOptions.length > 0}
+          {#each selectedOptions as item (item.value)}
+            <span
+              class="bg-primary-soft text-primary inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium"
             >
-              <X size={11} />
-            </button>
-          </span>
-        {/each}
-      {:else}
-        <span class="text-muted px-0.5">{placeholder}</span>
-      {/if}
+              {item.label}
+              <button
+                type="button"
+                class="cursor-pointer rounded hover:opacity-70"
+                aria-label="Remove {item.label}"
+                onclick={(e) => {
+                  e.stopPropagation();
+                  removeTag(item.value);
+                }}
+              >
+                <X size={11} />
+              </button>
+            </span>
+          {/each}
+        {:else if useFloating && !isFloated}
+          <span class="px-0.5">&nbsp;</span>
+        {:else}
+          <span class="text-muted px-0.5">{placeholder}</span>
+        {/if}
+      </div>
+      <ChevronDown size={14} class="shrink-0 transition-transform {open ? 'rotate-180' : ''} text-muted" />
     </div>
-    <ChevronDown size={14} class="shrink-0 transition-transform {open ? 'rotate-180' : ''} text-muted" />
+    {#if useFloating}
+      <label
+        for={controlId}
+        class="vexa-floating-label"
+        data-floated={isFloated ? 'true' : 'false'}
+        data-focused={isFocused ? 'true' : 'false'}
+        data-error={error ? 'true' : 'false'}
+      >
+        {label}
+        {#if required}<span class="text-danger">*</span>{/if}
+      </label>
+    {/if}
   </div>
 
   {#if open}

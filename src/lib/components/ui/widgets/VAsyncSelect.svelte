@@ -18,7 +18,9 @@
     initialLabel = '',
     debounceMs = 250,
     error = '',
+    required = false,
     disabled = false,
+    floating = true,
     onselect
   }: {
     value?: string | null;
@@ -28,12 +30,16 @@
     initialLabel?: string;
     debounceMs?: number;
     error?: string;
+    required?: boolean;
     disabled?: boolean;
+    floating?: boolean;
     onselect?: (option: AsyncSelectOption | null) => void;
   } = $props();
 
+  const controlId = $props.id();
   let rootEl = $state<HTMLDivElement | null>(null);
   let open = $state(false);
+  let focused = $state(false);
   let query = $state('');
   let selectedLabel = $state('');
   let cleared = $state(false);
@@ -43,6 +49,9 @@
   let timer: ReturnType<typeof setTimeout> | null = null;
 
   let shownLabel = $derived(cleared ? selectedLabel : selectedLabel || initialLabel);
+  let useFloating = $derived(floating && Boolean(label));
+  let isFloated = $derived(open || Boolean(shownLabel || value));
+  let isFocused = $derived(open || focused);
 
   async function runSearch(term: string) {
     loading = true;
@@ -130,38 +139,68 @@
   tabindex="-1"
   onkeydown={onKeydown}
 >
-  {#if label}
-    <span class="text-foreground text-xs font-medium">{label}</span>
+  {#if !useFloating && label}
+    <span class="text-foreground text-xs font-medium">
+      {label}
+      {#if required}<span class="text-danger">*</span>{/if}
+    </span>
   {/if}
-  <div
-    class="bg-input rounded-control flex items-center justify-between gap-2 border px-3 py-2 text-sm transition-colors {error
-      ? 'border-danger'
-      : 'border-border focus-within:border-primary'}"
-  >
-    <button
-      type="button"
-      {disabled}
-      class="flex flex-1 items-center justify-between text-left outline-none disabled:opacity-50"
-      onclick={() => (open ? (open = false) : openMenu())}
+  <div class="relative">
+    <div
+      class="bg-input rounded-control flex items-center justify-between gap-2 border px-3 text-xs transition-colors {useFloating
+        ? 'py-2.5'
+        : 'py-2'} {error
+        ? 'border-danger ring-danger-soft ring-3'
+        : isFocused
+          ? 'border-primary ring-primary/30 ring-3'
+          : 'border-border focus-within:border-primary'}"
     >
-      <span class={shownLabel ? 'text-foreground' : 'text-muted'}>
-        {shownLabel || placeholder}
-      </span>
-    </button>
-    {#if value && !disabled}
       <button
+        id={controlId}
         type="button"
-        aria-label="Clear selection"
-        class="text-muted hover:text-foreground"
-        onclick={(e) => {
-          e.stopPropagation();
-          clearSelection();
-        }}
+        {disabled}
+        class="flex flex-1 items-center justify-between text-left outline-none disabled:opacity-50"
+        onclick={() => (open ? (open = false) : openMenu())}
+        onfocus={() => (focused = true)}
+        onblur={() => (focused = false)}
       >
-        <X class="h-3.5 w-3.5" />
+        <span class={shownLabel ? 'text-foreground' : 'text-muted'}>
+          {#if shownLabel}
+            {shownLabel}
+          {:else if useFloating && !isFloated}
+            &nbsp;
+          {:else}
+            {placeholder}
+          {/if}
+        </span>
       </button>
+      {#if value && !disabled}
+        <button
+          type="button"
+          aria-label="Clear selection"
+          class="text-muted hover:text-foreground"
+          onclick={(e) => {
+            e.stopPropagation();
+            clearSelection();
+          }}
+        >
+          <X class="h-3.5 w-3.5" />
+        </button>
+      {/if}
+      <ChevronDown class="text-muted h-4 w-4" />
+    </div>
+    {#if useFloating}
+      <label
+        for={controlId}
+        class="vexa-floating-label"
+        data-floated={isFloated ? 'true' : 'false'}
+        data-focused={isFocused ? 'true' : 'false'}
+        data-error={error ? 'true' : 'false'}
+      >
+        {label}
+        {#if required}<span class="text-danger">*</span>{/if}
+      </label>
     {/if}
-    <ChevronDown class="text-muted h-4 w-4" />
   </div>
 
   {#if open}

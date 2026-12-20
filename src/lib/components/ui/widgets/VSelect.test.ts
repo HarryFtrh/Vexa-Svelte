@@ -9,8 +9,8 @@ const OPTIONS = [
 ];
 
 describe('VSelect', () => {
-  it('renders label and placeholder when no value is selected', () => {
-    render(VSelect, {
+  it('renders floating label by default when no value is selected and supports floating={false} opt-out', () => {
+    const { container, unmount } = render(VSelect, {
       props: {
         id: 'plan-select',
         label: 'Subscription Plan',
@@ -20,11 +20,30 @@ describe('VSelect', () => {
       }
     });
 
-    expect(screen.getByText('Subscription Plan')).toBeTruthy();
+    const floatingLabel = container.querySelector('.vexa-floating-label');
+    expect(floatingLabel).toBeTruthy();
+    expect(floatingLabel?.textContent?.trim()).toBe('Subscription Plan');
+    expect(floatingLabel?.getAttribute('data-floated')).toBe('false');
     const trigger = screen.getByRole('combobox');
-    expect(trigger.textContent).toContain('Choose a plan');
+    expect(trigger.textContent?.trim()).toBe('');
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
     expect(screen.queryByRole('listbox')).toBeNull();
+    unmount();
+
+    const { container: staticContainer } = render(VSelect, {
+      props: {
+        id: 'plan-select-static',
+        label: 'Subscription Plan',
+        placeholder: 'Choose a plan',
+        value: '',
+        floating: false,
+        options: OPTIONS
+      }
+    });
+
+    expect(staticContainer.querySelector('.vexa-floating-label')).toBeNull();
+    expect(screen.getByText('Subscription Plan')).toBeTruthy();
+    expect(screen.getByRole('combobox').textContent).toContain('Choose a plan');
   });
 
   it('opens options menu on trigger click, selects option, and fires onchange', async () => {
