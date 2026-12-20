@@ -118,7 +118,7 @@
   {#if indicatorReady}
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute transition-all duration-200 ease-out {variant === 'underline'
+      class="vexa-morph-pill pointer-events-none absolute {variant === 'underline'
         ? orientation === 'vertical'
           ? 'bg-primary top-0 -left-px rounded-full'
           : 'bg-primary bottom-0 left-0 rounded-full'

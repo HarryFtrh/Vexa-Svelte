@@ -104,6 +104,8 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
+<a href="#vexa-main-content" class="vexa-skip-link">Skip to main content</a>
+
 {#if showRouteBar}
   {#key navTick}
     <div class="vexa-route-bar" onanimationend={() => (showRouteBar = false)}></div>
@@ -223,7 +225,7 @@
       {/if}
     </header>
 
-    <main class="@container flex-1 p-4 lg:p-6">
+    <main id="vexa-main-content" tabindex="-1" class="@container flex-1 p-4 focus:outline-none lg:p-6">
       {#key page.url.pathname}
         <div class="vexa-route-enter {theme.contentWidth === 'boxed' ? 'mx-auto max-w-[1360px]' : ''}">
           {@render children()}

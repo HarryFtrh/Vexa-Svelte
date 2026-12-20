@@ -69,7 +69,10 @@
 
   <TenantSwitcher variant="sidebar" collapsed={theme.sidebarCollapsed} />
 
-  <nav class="flex-1 space-y-4 overflow-y-auto px-2.5 py-3" data-sveltekit-preload-code="hover">
+  <nav
+    class="flex-1 space-y-4 overflow-y-auto overscroll-contain px-2.5 py-3"
+    data-sveltekit-preload-code="hover"
+  >
     {#each groups as group}
       <div class="space-y-0.5">
         {#if group.heading && !theme.sidebarCollapsed}

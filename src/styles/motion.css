@@ -139,6 +139,15 @@
     animation-delay: 335ms;
   }
 
+  /* Shared GPU-Composited Spring Morph Indicator (VTabs & VSegmented) */
+  .vexa-morph-pill {
+    transition:
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, width, height;
+  }
+
   .vexa-modal-in {
     animation: vexaModalIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -203,10 +212,18 @@
     .vexa-drawer-in,
     .vexa-drawer-in-left,
     .vexa-dropdown-in,
+    .vexa-backdrop-in,
     .vexa-toast-in,
+    .vexa-swal-icon,
+    .vexa-morph-pill,
+    .vexa-skeleton,
     .vexa-progress-fill::after {
       animation: none !important;
       transition: none !important;
+    }
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none !important;
     }
   }
 
@@ -268,4 +285,11 @@
   .vexa-swal-icon {
     animation: vexaSwalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+}
+
+/* Native View Transitions API Theme Morph (Light <-> Dark) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }

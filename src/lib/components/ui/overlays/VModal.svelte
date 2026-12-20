@@ -49,18 +49,18 @@
     aria-labelledby={titleId}
     aria-describedby={description ? descId : undefined}
     tabindex="-1"
-    class="vexa-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
+    class="vexa-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 backdrop-blur-[2px] sm:p-4"
     onclick={(e) => e.target === e.currentTarget && close()}
     onkeydown={(e) => e.key === 'Escape' && close()}
   >
     <div
       bind:this={panelEl}
       tabindex="-1"
-      class="vexa-modal-in bg-card text-foreground border-border shadow-popover w-[92vw] overflow-hidden rounded-xl border focus:outline-none"
+      class="vexa-modal-in bg-card text-foreground border-border shadow-popover flex max-h-[90dvh] w-[92vw] flex-col overflow-hidden rounded-xl border focus:outline-none"
       style="max-width: {resolvedWidth}"
     >
-      <div class="border-border flex items-start justify-between gap-4 border-b px-5 py-4">
-        <div>
+      <div class="border-border flex shrink-0 items-start justify-between gap-4 border-b px-5 py-4">
+        <div class="min-w-0">
           <h3 id={titleId} class="text-sm font-semibold tracking-tight">{title}</h3>
           {#if description}
             <p id={descId} class="text-muted mt-0.5 text-xs">{description}</p>
@@ -75,11 +75,13 @@
           <X size={15} />
         </button>
       </div>
-      <div class="px-5 py-4">
+      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
         {@render children()}
       </div>
       {#if footer}
-        <div class="border-border bg-subtle flex items-center justify-end gap-2 border-t px-5 py-3.5">
+        <div
+          class="border-border bg-subtle flex shrink-0 flex-wrap items-center justify-end gap-2 border-t px-5 py-3.5"
+        >
           {@render footer()}
         </div>
       {/if}

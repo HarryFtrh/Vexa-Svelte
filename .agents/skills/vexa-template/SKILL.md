@@ -27,7 +27,7 @@ Always reuse existing `V*` components, Svelte 5 rune stores, SDK helpers, and se
 src/
 ├── app.html                     # Root HTML (uses %sveltekit.assets% for favicon/manifest)
 ├── app.css                      # CSS entrypoint importing src/styles/*
-├── styles/                      # tokens.css, presets.css, keyframes.css, motion.css, components.css, leaflet.css, print.css
+├── styles/                      # tokens.css, presets.css, components.css, ergonomics.css, leaflet.css, keyframes.css, motion.css, print.css
 ├── routes/                      # SvelteKit file-based routes (+layout.svelte, dashboards/, apps/, system/, pages/, ui/, auth/, errors/)
 └── lib/
     ├── components/
@@ -96,7 +96,10 @@ Import from `#lib/components/ui` (or directly from subfolder for minimal bundle 
   - Text: `text-foreground`, `text-secondary`, `text-muted`, `text-primary`, `text-primary-foreground`
   - Borders & Brand: `border-border`, `bg-primary-gradient`, `bg-primary-soft`, `shadow-brand`, `shadow-subtle`
   - Status: `text-success`, `text-warning`, `text-danger`, `border-warning`, `bg-success/10`
-- **Utility classes** (`src/styles/components.css` & `motion.css`): `.vexa-focus-ring`, `.vexa-btn-press`, `.vexa-no-scrollbar`, `.vexa-kbd`, `.vexa-no-print`, `.vexa-route-enter`, `.vexa-banner-glow`.
+- **Ergonomic Shorthands & Utilities** (`src/styles/ergonomics.css`, `components.css`, `motion.css`):
+  - **Layout**: `.vexa-page`, `.vexa-stack`, `.vexa-row`, `.vexa-between`, `.vexa-kpi-grid`, `.vexa-grid-2`, `.vexa-grid-3`, `.vexa-toolbar`, `.vexa-row-item`, `.vexa-surface-subtle`, `.vexa-divider`, `.vexa-subgrid-card`, `.vexa-cq`
+  - **Typography & Controls**: `.vexa-label`, `.vexa-kpi-value`, `.vexa-icon-btn`, `.vexa-field` (smart `:has()` focus/error label), `.vexa-autogrow`, `.vexa-truncate-2`, `.vexa-break-anywhere`
+  - **Motion, Scroll & A11y**: `.vexa-morph-pill`, `.vexa-scroll-shadow`, `.vexa-safe-bottom`, `.vexa-cv-auto`, `.vexa-reveal-on-scroll`, `.vexa-focus-ring`, `.vexa-btn-press`, `.vexa-no-scrollbar`, `.vexa-kbd`, `.vexa-no-print`, `.vexa-skip-link`
 
 ## 8. Recipe: Adding a New CRUD Page
 

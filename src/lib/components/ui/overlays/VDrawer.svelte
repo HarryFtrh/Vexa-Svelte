@@ -62,7 +62,7 @@
     <aside
       bind:this={panelEl}
       tabindex="-1"
-      class="relative z-10 flex h-full w-full flex-col shadow-2xl focus:outline-none {widthClass} {side ===
+      class="relative z-10 flex h-dvh w-full max-w-[92vw] flex-col shadow-2xl focus:outline-none {widthClass} {side ===
       'left'
         ? 'vexa-drawer-in-left border-r'
         : 'vexa-drawer-in border-l'} bg-card border-border text-foreground"
@@ -84,12 +84,14 @@
         </button>
       </div>
 
-      <div class="flex-1 overflow-y-auto px-5 py-4">
+      <div class="flex-1 overflow-y-auto overscroll-contain px-5 py-4">
         {@render children()}
       </div>
 
       {#if footer}
-        <div class="border-border bg-subtle flex items-center justify-end gap-2 border-t px-5 py-3.5">
+        <div
+          class="vexa-safe-bottom border-border bg-subtle flex shrink-0 flex-wrap items-center justify-end gap-2 border-t px-5 py-3.5"
+        >
           {@render footer()}
         </div>
       {/if}
