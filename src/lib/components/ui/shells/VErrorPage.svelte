@@ -40,9 +40,7 @@
   let toneClass = $derived(toneClassMap[tone]);
 </script>
 
-<div
-  class="vexa-auth-mesh text-foreground flex min-h-screen flex-col items-center justify-center p-6 sm:p-10"
->
+<div class="bg-body text-foreground flex min-h-screen flex-col items-center justify-center p-6 sm:p-10">
   <div class="vexa-page-enter w-full max-w-4xl space-y-5">
     <!-- Quiet Top Brand Bar -->
     <div class="flex items-center justify-between px-1">
