@@ -5,7 +5,9 @@
   import { vexaClient } from '#lib/sdk/instance';
   import { validateTwoFactor } from '#lib/utils/validation';
   import { ShieldCheck } from '@lucide/svelte';
-  import { VAlert, VAuthShell, VButton, VInput, VOtpInput, VQrCode } from '#lib/components/ui';
+  import { VAlert, VAuthShell, VButton, VCopyButton, VInput, VOtpInput, VQrCode } from '#lib/components/ui';
+
+  const TOTP_SECRET = 'JBSWY3DPEHPK3PXP';
 
   let useRecovery = $state(false);
   let otpCode = $state('');
@@ -50,7 +52,7 @@
   brandLabel="Vexa"
 >
   {#snippet logoIcon()}
-    <ShieldCheck size={16} />
+    <ShieldCheck size={17} />
   {/snippet}
 
   {#if errorMsg}
@@ -58,19 +60,24 @@
   {/if}
 
   {#if !useRecovery}
-    <div class="border-border bg-subtle flex flex-col items-center gap-2 rounded-xl border p-4">
-      <VQrCode
-        value="otpauth://totp/Vexa:harry@vexa.dev?secret=JBSWY3DPEHPK3PXP&issuer=Vexa"
-        size={124}
-        caption="Secret: JBSW Y3DP EHPK 3PXP"
-      />
+    <div class="border-border/80 bg-card flex flex-col items-center gap-3.5 rounded-2xl border p-5 shadow-xs">
+      <VQrCode value={`otpauth://totp/Vexa:harry@vexa.dev?secret=${TOTP_SECRET}&issuer=Vexa`} size={132} />
+      <div
+        class="border-border/70 bg-subtle/70 flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2"
+      >
+        <div class="min-w-0">
+          <p class="text-muted text-[10px] font-medium tracking-wider uppercase">Setup Secret Key</p>
+          <p class="text-foreground truncate font-mono text-xs font-semibold">JBSW Y3DP EHPK 3PXP</p>
+        </div>
+        <VCopyButton value={TOTP_SECRET} label="Copy" size="xs" />
+      </div>
     </div>
   {/if}
 
   <form class="space-y-4" novalidate onsubmit={verify}>
     {#if !useRecovery}
       <div class="flex flex-col items-center gap-2">
-        <span class="text-secondary text-xs font-medium"> 6-Digit Authenticator Code </span>
+        <span class="text-secondary text-xs font-medium">6-Digit Authenticator Code</span>
         <VOtpInput bind:value={otpCode} error={fieldErrors.code?.[0] ?? ''} />
       </div>
     {:else}
@@ -91,7 +98,7 @@
     <div class="flex items-center justify-between">
       <button
         type="button"
-        class="text-primary cursor-pointer font-semibold"
+        class="text-primary cursor-pointer font-semibold hover:underline"
         onclick={() => {
           useRecovery = !useRecovery;
           errorMsg = '';
@@ -100,7 +107,9 @@
       >
         {useRecovery ? 'Use 6-digit authenticator code' : 'Use a recovery code instead'}
       </button>
-      <a class="text-muted" href={withBase('/auth/login')}>Cancel</a>
+      <a class="text-muted hover:text-foreground transition-colors" href={withBase('/auth/login')}>
+        Cancel
+      </a>
     </div>
   {/snippet}
 </VAuthShell>

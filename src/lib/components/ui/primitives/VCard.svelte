@@ -23,15 +23,15 @@
   } = $props();
 
   let surfaceClass = $derived(hero ? 'vexa-card-hero' : interactive ? 'vexa-card-interactive' : 'vexa-card');
-  let padClass = $derived(padding === 'none' ? 'overflow-hidden' : padding === 'sm' ? 'p-4' : 'p-5');
+  let padClass = $derived(padding === 'none' ? 'overflow-hidden' : padding === 'sm' ? 'p-4' : 'p-5 sm:p-6');
 </script>
 
 <div class={cn(surfaceClass, padClass, className)}>
   {#if title || actions}
-    <div class="border-border/85 mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3.5">
+    <div class="border-border/60 mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3.5">
       <div>
         {#if title}
-          <h2 class="text-sm font-semibold tracking-tight">{title}</h2>
+          <h2 class="text-foreground text-[15px] font-semibold tracking-tight">{title}</h2>
         {/if}
         {#if subtitle}
           <p class="text-muted mt-0.5 text-xs">{subtitle}</p>

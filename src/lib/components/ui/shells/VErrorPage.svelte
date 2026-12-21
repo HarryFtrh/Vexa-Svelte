@@ -40,27 +40,33 @@
   let toneClass = $derived(toneClassMap[tone]);
 </script>
 
-<div class="bg-body text-foreground flex min-h-screen flex-col items-center justify-center p-6 sm:p-10">
+<div
+  class="vexa-auth-mesh text-foreground flex min-h-screen flex-col items-center justify-center p-6 sm:p-10"
+>
   <div class="vexa-page-enter w-full max-w-4xl space-y-5">
     <!-- Quiet Top Brand Bar -->
     <div class="flex items-center justify-between px-1">
-      <a href={withBase('/dashboards/analytics')} class="inline-flex items-center gap-2">
-        <span class="bg-primary text-primary-foreground flex h-7 w-7 items-center justify-center rounded-lg">
-          <Command size={14} />
+      <a href={withBase('/dashboards/analytics')} class="inline-flex items-center gap-2.5">
+        <span
+          class="bg-primary-gradient text-primary-foreground shadow-brand flex h-8 w-8 items-center justify-center rounded-xl"
+        >
+          <Command size={15} />
         </span>
         <span class="text-sm font-bold tracking-tight">Vexa</span>
       </a>
-      <span class="text-muted font-mono text-[11px]">
+      <span
+        class="border-border/80 bg-card/80 text-muted rounded-full border px-3 py-1 font-mono text-[11px] backdrop-blur-sm"
+      >
         HTTP {code}{#if badge}
           &middot; {badge}{/if}
       </span>
     </div>
 
     <!-- Editorial 2-Column Studio Card -->
-    <div class="vexa-card grid grid-cols-1 overflow-hidden md:grid-cols-12">
+    <div class="vexa-card grid grid-cols-1 overflow-hidden rounded-2xl shadow-xl md:grid-cols-12">
       <!-- Left Artwork Panel -->
       <div
-        class="border-border bg-subtle relative flex items-center justify-center border-b md:col-span-6 md:border-r md:border-b-0"
+        class="border-border/70 bg-subtle/70 relative flex items-center justify-center border-b md:col-span-6 md:border-r md:border-b-0"
       >
         {#if illustration}
           <img
@@ -81,7 +87,7 @@
       <div class="flex flex-col justify-center p-8 sm:p-10 md:col-span-6">
         {#if badge}
           <div
-            class="inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold {toneClass}"
+            class="inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold {toneClass}"
           >
             {#if icon}
               {@render icon()}
@@ -90,10 +96,12 @@
           </div>
         {/if}
 
-        <p class="font-mono-num mt-4 text-5xl leading-none font-bold tracking-tight">
+        <p
+          class="font-mono-num text-foreground mt-4 text-5xl leading-none font-extrabold tracking-tight sm:text-6xl"
+        >
           {code}
         </p>
-        <h1 class="mt-3 text-xl font-bold tracking-tight">{title}</h1>
+        <h1 class="text-foreground mt-3 text-xl font-bold tracking-tight">{title}</h1>
         <p class="text-secondary mt-2 text-sm leading-relaxed">
           {description}
         </p>
@@ -107,7 +115,7 @@
             {#if actionLabel}
               <a
                 href={withBase(actionTo)}
-                class="vexa-btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold"
+                class="vexa-btn-primary vexa-btn-press vexa-focus-ring inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-semibold"
               >
                 <ArrowLeft size={14} />
                 {actionLabel}

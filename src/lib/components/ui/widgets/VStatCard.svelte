@@ -48,30 +48,34 @@
   class={hero ? 'vexa-card-hero p-5' : 'vexa-card-interactive p-5'}
   onmousemove={onMove}
 >
-  <div class="flex items-center justify-between gap-2">
-    <div class="flex min-w-0 items-center gap-2">
-      {#if icon}
-        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md {iconClass}">
-          {@render icon()}
-        </span>
-      {/if}
-      <span class="text-secondary truncate text-xs font-medium">{label}</span>
-    </div>
-    {#if delta}
-      <VBadge variant={trend === 'down' ? 'danger' : 'success'}>
-        <span class="inline-flex items-center gap-0.5">
-          {#if trend === 'down'}
-            <ArrowDownRight size={11} />
-          {:else}
-            <ArrowUpRight size={11} />
-          {/if}
-          {delta}
-        </span>
-      </VBadge>
+  <div class="flex items-start justify-between gap-3">
+    <span class="text-secondary truncate text-xs font-medium">{label}</span>
+    {#if icon}
+      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl {iconClass}">
+        {@render icon()}
+      </span>
     {/if}
   </div>
-  <p class="font-mono-num mt-3.5 text-2xl font-bold tracking-tight">{value}</p>
-  {#if subtitle}
-    <p class="text-muted mt-1 text-[11px]">{subtitle}</p>
+  <p class="font-mono-num text-foreground mt-4 text-[26px] leading-none font-bold tracking-tight">
+    {value}
+  </p>
+  {#if delta || subtitle}
+    <div class="mt-3 flex items-center justify-between gap-2">
+      {#if delta}
+        <VBadge variant={trend === 'down' ? 'danger' : 'success'}>
+          <span class="inline-flex items-center gap-0.5">
+            {#if trend === 'down'}
+              <ArrowDownRight size={11} />
+            {:else}
+              <ArrowUpRight size={11} />
+            {/if}
+            {delta}
+          </span>
+        </VBadge>
+      {/if}
+      {#if subtitle}
+        <p class="text-muted truncate text-[11px]">{subtitle}</p>
+      {/if}
+    </div>
   {/if}
 </div>
