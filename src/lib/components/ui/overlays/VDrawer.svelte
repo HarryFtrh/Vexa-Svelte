@@ -2,6 +2,7 @@
   import type { Snippet } from 'svelte';
   import { X } from '@lucide/svelte';
   import { trapFocus } from '#lib/utils/focusTrap';
+  import { portal } from '#lib/utils/portal';
 
   let {
     open = $bindable(false),
@@ -49,11 +50,12 @@
 
 {#if open}
   <div
+    use:portal
     role="dialog"
     aria-modal="true"
     aria-labelledby={titleId}
     aria-describedby={description ? descId : undefined}
-    class="fixed inset-0 z-50 flex {side === 'right' ? 'justify-end' : 'justify-start'}"
+    class="fixed inset-0 z-[60] flex {side === 'right' ? 'justify-end' : 'justify-start'}"
   >
     <button
       type="button"

@@ -2,6 +2,7 @@
   import type { Snippet } from 'svelte';
   import { X } from '@lucide/svelte';
   import { trapFocus } from '#lib/utils/focusTrap';
+  import { portal } from '#lib/utils/portal';
 
   let {
     open = $bindable(false),
@@ -44,12 +45,13 @@
 
 {#if open}
   <div
+    use:portal
     role="dialog"
     aria-modal="true"
     aria-labelledby={titleId}
     aria-describedby={description ? descId : undefined}
     tabindex="-1"
-    class="vexa-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 backdrop-blur-[2px] sm:p-4"
+    class="vexa-backdrop-in fixed inset-0 z-[60] flex items-center justify-center bg-black/45 p-3 backdrop-blur-[2px] sm:p-4"
     onclick={(e) => e.target === e.currentTarget && close()}
     onkeydown={(e) => e.key === 'Escape' && close()}
   >
