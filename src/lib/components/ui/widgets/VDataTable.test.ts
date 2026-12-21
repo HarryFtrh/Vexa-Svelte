@@ -117,4 +117,35 @@ describe('VDataTable', () => {
     expect(screen.getByText('Columns to include')).toBeTruthy();
     expect(screen.getByText(/1 rows/)).toBeTruthy();
   });
+
+  it('displays pagination range and supports switching rows per page', async () => {
+    const manyRows: UserRow[] = Array.from({ length: 15 }, (_, i) => ({
+      id: String(i + 1),
+      name: `User ${i + 1}`,
+      role: 'Member',
+      score: 50 + i
+    }));
+
+    const { container } = render(VDataTable, {
+      props: {
+        columns: COLUMNS,
+        rows: manyRows,
+        pageSize: 5
+      }
+    });
+
+    expect(container.querySelectorAll('tbody tr')).toHaveLength(5);
+    expect(screen.getByText('1–5')).toBeTruthy();
+    expect(screen.getByText('15')).toBeTruthy();
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(screen.getByText('6–10')).toBeTruthy();
+
+    const select = screen.getByLabelText('Rows per page') as HTMLSelectElement;
+    expect(Array.from(select.options).map((o) => Number(o.value))).toEqual([5, 10, 25, 50]);
+
+    await fireEvent.change(select, { target: { value: '10' } });
+    expect(container.querySelectorAll('tbody tr')).toHaveLength(10);
+    expect(screen.getByText('1–10')).toBeTruthy();
+  });
 });
