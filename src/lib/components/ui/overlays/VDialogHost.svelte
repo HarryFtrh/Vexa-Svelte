@@ -1,6 +1,7 @@
 <script lang="ts">
   import { dialogStore } from '#lib/stores/dialog.svelte';
   import { trapFocus } from '#lib/utils/focusTrap';
+  import { portal } from '#lib/utils/portal';
   import VButton from '../primitives/VButton.svelte';
   import { AlertTriangle, Check, HelpCircle, Info, Loader2, X } from '@lucide/svelte';
 
@@ -66,6 +67,7 @@
 {#if active}
   {@const IconComp = iconMeta.icon}
   <div
+    use:portal
     class="vexa-backdrop-in fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4 backdrop-blur-[3px]"
     role="alertdialog"
     aria-modal="true"

@@ -1,6 +1,7 @@
 <script lang="ts">
   import VButton from '#lib/components/ui/primitives/VButton.svelte';
   import { trapFocus } from '#lib/utils/focusTrap';
+  import { portal } from '#lib/utils/portal';
   import { AlertTriangle, HelpCircle, X } from '@lucide/svelte';
 
   let {
@@ -50,6 +51,7 @@
 
 {#if open}
   <div
+    use:portal
     role="alertdialog"
     aria-modal="true"
     aria-labelledby={titleId}
