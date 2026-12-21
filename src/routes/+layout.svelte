@@ -28,7 +28,12 @@
     }
   });
 
-  onMount(() => startAutoTranslate(loadLocale()));
+  onMount(() => {
+    if (import.meta.env.PROD && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register(withBase('/sw.js')).catch(() => {});
+    }
+    return startAutoTranslate(loadLocale());
+  });
 
   $effect(() => {
     themeStore.sync();

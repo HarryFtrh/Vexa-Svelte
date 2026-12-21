@@ -32,7 +32,7 @@ src/
 └── lib/
     ├── components/
     │   ├── Icon.svelte          # Dynamic Lucide icon helper
-    │   ├── layout/              # DashboardShell, SidebarNav, TopbarMenus, CommandPalette, ThemePopover, AppearanceStudio, TenantSwitcher
+    │   ├── layout/              # DashboardShell, SidebarNav, TopbarMenus, SessionLockModal, CommandPalette, ThemePopover, AppearanceStudio, TenantSwitcher
     │   ├── ui/                  # 65 reusable V* components (barrel: #lib/components/ui)
     │   │   ├── primitives/      # 16 core controls
     │   │   ├── navigation/      # 8 nav/header/tab controls
@@ -59,6 +59,8 @@ Import from `#lib/components/ui` (or directly from subfolder for minimal bundle 
 | **Widgets (26)**    | `VAccordion`, `VAsyncSelect`, `VAuditDiffViewer`, `VBarcode`, `VBarcodeScanner`, `VCodeBlock`, `VDataMatrix` _(lazy `bwip-js`)_, `VDataTable` _(TanStack Table v9, sorting/filtering/pagination/column toggle/saved views/CSV+XLSX export)_, `VDatePicker`, `VDateRangePicker`, `VDescriptionList`, `VEChart` _(ECharts 6)_, `VEmptyState`, `VFileUpload`, `VImageGallery`, `VLineItemsGrid` _(ERP line items + `decimal.js`)_, `VMultiSelect`, `VPdfViewer` _(lazy `pdfjs-dist`)_, `VQrCode`, `VRichEditor`, `VSearchInput`, `VSelect`, `VSignaturePad`, `VStatCard`, `VTimeline`, `VTreeView` |
 | **Shells (2)**      | `VAuthShell`, `VErrorPage`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
+- **Floating Notched Labels**: All 9 form components (`VInput`, `VTextarea`, `VSelect`, `VMultiSelect`, `VAsyncSelect`, `VNumberInput`, `VCurrencyInput`, `VDatePicker`, `VDateRangePicker`) default to `floating = true` (opt-out with `floating={false}`).
+
 ## 4. Svelte 5 Rune Stores (`#lib/stores`)
 
 - **Imperative SweetAlert Dialogs (`#lib/stores/dialog.svelte`)**:
@@ -84,7 +86,9 @@ Import from `#lib/components/ui` (or directly from subfolder for minimal bundle 
 
 ## 6. SDK & Utilities (`#lib/sdk`, `#lib/utils`)
 
-- **HTTP Client (`#lib/sdk/instance`)**: `vexaClient` (configured via `VITE_API_URL`, `VITE_API_PREFIX`, `VITE_AUTH_PREFIX`, tenant headers, bearer token, locale, automatic 401/403/503 redirects). See `docs/BACKEND_INTEGRATION.md`.
+- **HTTP Client (`#lib/sdk/instance`)**: `vexaClient` (configured via `VITE_API_URL`, `VITE_API_PREFIX`, `VITE_AUTH_PREFIX`, tenant headers, bearer token, locale, single-flight `refreshToken` 401 queue, automatic 401/403/503 redirects). See `docs/BACKEND_INTEGRATION.md`.
+- **Auth & Session Lifecycle**: `/auth/login` supports safe internal `?redirect=` paths (blocking `//` and external origins); dispatch `window.dispatchEvent(new CustomEvent('vexa:session-lock'))` or click **Lock Screen** in `TopbarMenus` to open `SessionLockModal`.
+- **PWA Service Worker**: `static/sw.js` provides zero-dependency network-first navigation caching and stale-while-revalidate static asset caching (registered in `+layout.svelte` in production builds only).
 - **Exports (`#lib/sdk/export`)**: `exportToCsv`, `exportToXlsx`, `exportToJson`.
 - **ERP & Indonesia Utilities (`#lib/utils`)**: `decimal.ts`, `indoValidation.ts`, `validation.ts`, `offlineQueue.ts`, `uploadValidation.ts`, `image.ts`, `pdf.ts`, `xmlZip.ts`, `auditDiff.ts`, `datetime.ts`.
 
@@ -99,7 +103,7 @@ Import from `#lib/components/ui` (or directly from subfolder for minimal bundle 
 - **Ergonomic Shorthands & Utilities** (`src/styles/ergonomics.css`, `components.css`, `motion.css`):
   - **Layout**: `.vexa-page`, `.vexa-stack`, `.vexa-row`, `.vexa-between`, `.vexa-kpi-grid`, `.vexa-grid-2`, `.vexa-grid-3`, `.vexa-toolbar`, `.vexa-row-item`, `.vexa-surface-subtle`, `.vexa-divider`, `.vexa-subgrid-card`, `.vexa-cq`
   - **Typography & Controls**: `.vexa-label`, `.vexa-kpi-value`, `.vexa-icon-btn`, `.vexa-field` (smart `:has()` focus/error label), `.vexa-autogrow`, `.vexa-truncate-2`, `.vexa-break-anywhere`
-  - **Motion, Scroll & A11y**: `.vexa-morph-pill`, `.vexa-scroll-shadow`, `.vexa-safe-bottom`, `.vexa-cv-auto`, `.vexa-reveal-on-scroll`, `.vexa-focus-ring`, `.vexa-btn-press`, `.vexa-no-scrollbar`, `.vexa-kbd`, `.vexa-no-print`, `.vexa-skip-link`
+  - **Motion, Scroll, Print & A11y**: `.vexa-morph-pill`, `.vexa-scroll-shadow`, `.vexa-safe-bottom`, `.vexa-cv-auto`, `.vexa-reveal-on-scroll`, `.vexa-focus-ring`, `.vexa-btn-press`, `.vexa-no-scrollbar`, `.vexa-kbd`, `.vexa-no-print`, `.vexa-print-only`, `.vexa-print-sheet`, `.vexa-print-avoid-break`, `.vexa-skip-link` (`@media print` hides shell sidebar/topbar/dialogs/toasts and flattens cards)
 
 ## 8. Recipe: Adding a New CRUD Page
 
@@ -118,4 +122,5 @@ Run before finishing any change:
 npm run format        # Prettier write
 npm run check:all     # format:check + eslint + svelte-check + vitest
 npm run build         # SvelteKit static production build
+npx playwright test e2e/critical-flows.spec.ts  # E2E critical user flows
 ```

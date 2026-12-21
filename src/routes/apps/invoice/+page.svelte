@@ -134,7 +134,7 @@
 
 <div class="vexa-page-enter space-y-5">
   {#if selected}
-    <div class="no-print flex flex-wrap items-center justify-between gap-2">
+    <div class="no-print vexa-no-print flex flex-wrap items-center justify-between gap-2">
       <VButton variant="secondary" size="sm" onclick={() => (selected = null)}>
         <ArrowLeft size={14} /> Back to Invoices
       </VButton>
@@ -150,7 +150,7 @@
       </div>
     </div>
 
-    <div class="vexa-card space-y-6 p-4 sm:p-8">
+    <div class="vexa-card vexa-print-sheet space-y-6 p-4 sm:p-8">
       <div class="border-border flex flex-wrap justify-between gap-4 border-b pb-6">
         <div>
           <h2 class="text-primary text-xl font-bold tracking-tight">Vexa Studio</h2>
@@ -262,7 +262,7 @@
     </div>
 
     <div class="vexa-card overflow-hidden">
-      <div class="border-border flex flex-wrap items-center justify-between gap-3 border-b p-4">
+      <div class="vexa-no-print border-border flex flex-wrap items-center justify-between gap-3 border-b p-4">
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="w-full sm:w-64">
             <VSearchInput bind:value={search} placeholder="Search invoice #, client, company..." />

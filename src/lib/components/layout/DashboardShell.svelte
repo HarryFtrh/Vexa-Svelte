@@ -13,6 +13,7 @@
   import CommandPalette from './CommandPalette.svelte';
   import TopbarMenus from './TopbarMenus.svelte';
   import ThemePopover from './ThemePopover.svelte';
+  import SessionLockModal from './SessionLockModal.svelte';
   import { Command, Menu, Search } from '@lucide/svelte';
 
   let { children }: { children: Snippet } = $props();
@@ -134,7 +135,7 @@
   {/if}
 
   <div class="flex min-w-0 flex-1 flex-col">
-    <header data-vexa-topbar class="bg-card border-border sticky top-0 z-30 border-b">
+    <header data-vexa-topbar data-vexa-shell-topbar class="bg-card border-border sticky top-0 z-30 border-b">
       <div
         class="flex h-[55px] items-center justify-between gap-2 px-4 lg:px-6 {theme.contentWidth === 'boxed'
           ? 'mx-auto max-w-[1360px]'
@@ -243,4 +244,5 @@
     onOpenCustomizer={() => navigateTo('/pages/settings?tab=appearance')}
   />
   <VShortcutsModal bind:open={navigationStore.shortcutsOpen} />
+  <SessionLockModal />
 </div>

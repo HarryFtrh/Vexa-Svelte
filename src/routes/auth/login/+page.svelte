@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { page } from '$app/state';
   import { withBase } from '#lib/utils/paths';
   import { VexaValidationError } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
@@ -14,6 +15,16 @@
   let loading = $state(false);
   let errorMsg = $state('');
   let fieldErrors = $state<Record<string, string[]>>({});
+
+  const getSafeRedirect = (): string => {
+    const raw =
+      page.url.searchParams.get('redirect') ??
+      (typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('redirect') : null);
+    if (raw && /^\/(?!\/)/.test(raw)) {
+      return raw;
+    }
+    return '/dashboards/analytics';
+  };
 
   const login = async (e: Event) => {
     e.preventDefault();
@@ -33,7 +44,7 @@
       if (res.data.user.permissions) {
         abilityStore.setPermissions(res.data.user.permissions, res.data.user.role);
       }
-      goto(withBase('/dashboards/analytics'));
+      goto(withBase(getSafeRedirect()));
     } catch (err) {
       if (err instanceof VexaValidationError) {
         errorMsg = err.message;
@@ -52,12 +63,12 @@
       return;
     }
     window.localStorage.setItem('vexa-auth-token', `mock-oauth-${provider}-token`);
-    goto(withBase('/dashboards/analytics'));
+    goto(withBase(getSafeRedirect()));
   };
 
   const loginPasskey = () => {
     window.localStorage.setItem('vexa-auth-token', 'mock-webauthn-passkey-token');
-    goto(withBase('/dashboards/analytics'));
+    goto(withBase(getSafeRedirect()));
   };
 </script>
 

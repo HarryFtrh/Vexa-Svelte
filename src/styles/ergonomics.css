@@ -311,4 +311,63 @@
       }
     }
   }
+
+  .vexa-print-only {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   PRINT STYLESHEET (@media print)
+   ========================================================================== */
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  [data-vexa-shell-sidebar],
+  [data-vexa-shell-topbar],
+  .vexa-no-print,
+  [data-vexa-print-hide],
+  .vexa-skip-link,
+  [role='dialog'],
+  [aria-live='polite'].vexa-toast-stack {
+    display: none !important;
+  }
+
+  .vexa-print-only {
+    display: block !important;
+  }
+
+  main,
+  #vexa-main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-width: none !important;
+  }
+
+  .vexa-card,
+  .vexa-print-sheet {
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+  }
+
+  .vexa-print-avoid-break,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
