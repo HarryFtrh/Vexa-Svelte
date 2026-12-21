@@ -33,13 +33,15 @@
 
   let sizeClass = $derived(
     size === 'xs'
-      ? 'px-2.5 py-1 text-2xs gap-1'
+      ? 'h-7 px-2.5 text-2xs gap-1'
       : size === 'md'
-        ? 'px-4 py-2 text-xs gap-1.5'
+        ? 'h-9 px-4 text-xs gap-1.5'
         : size === 'lg'
-          ? 'px-4 py-2.5 text-sm gap-2'
-          : 'px-3.5 py-1.5 text-xs gap-1.5'
+          ? 'h-11 px-5 text-sm gap-2'
+          : 'h-8 px-3.5 text-xs gap-1.5'
   );
+
+  let radiusClass = $derived(size === 'lg' ? 'rounded-xl' : 'rounded-lg');
 
   let variantClass = $derived(
     state === 'success'
@@ -49,10 +51,10 @@
         : variant === 'primary'
           ? 'vexa-btn-primary'
           : variant === 'secondary'
-            ? 'vexa-table-row border border-border bg-card text-foreground shadow-subtle'
+            ? 'border border-border/90 bg-card text-foreground shadow-subtle hover:bg-subtle hover:border-border-strong'
             : variant === 'danger'
               ? 'border border-danger/28 bg-danger-soft text-danger hover:opacity-85'
-              : 'vexa-table-row text-secondary'
+              : 'text-secondary hover:bg-subtle hover:text-foreground'
   );
 </script>
 
@@ -60,7 +62,8 @@
   {type}
   disabled={disabled || isLoading}
   class={cn(
-    'vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center rounded-md font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+    'vexa-btn-press vexa-focus-ring inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+    radiusClass,
     sizeClass,
     variantClass,
     block && 'w-full',
