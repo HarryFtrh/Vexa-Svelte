@@ -1,6 +1,7 @@
 <script lang="ts">
   import { INITIAL_NOTIFICATIONS, type NotificationItem } from '#lib/data';
   import { vexaClient } from '#lib/sdk/instance';
+  import { abilityStore } from '#lib/stores/ability.svelte';
   import { tenantStore } from '#lib/stores/tenant.svelte';
   import { dialog } from '#lib/stores/dialog.svelte';
   import { Bell, CreditCard, Lock, LogOut, Palette, Settings, User } from '@lucide/svelte';
@@ -10,6 +11,7 @@
   let notifOpen = $state(false);
   let profileOpen = $state(false);
   let notifications = $state<NotificationItem[]>(INITIAL_NOTIFICATIONS.map((n) => ({ ...n })));
+  let activeRole = $derived(abilityStore.activeRoleName || 'Admin');
 
   const toneSoftClass: Record<NotificationItem['color'], string> = {
     primary: 'bg-primary-soft text-primary',
@@ -76,16 +78,19 @@
 <div class="relative">
   <button
     type="button"
-    class="border-border text-secondary relative cursor-pointer rounded-md border p-1.5 transition hover:opacity-80"
+    class="vexa-focus-ring relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition {notifOpen
+      ? 'bg-primary-soft text-primary'
+      : 'text-secondary hover:bg-subtle hover:text-foreground'}"
     aria-label="Notifications"
+    aria-expanded={notifOpen}
     onclick={() => {
       notifOpen = !notifOpen;
       profileOpen = false;
     }}
   >
-    <Bell size={15} />
+    <Bell size={18} />
     {#if unreadCount > 0}
-      <span class="bg-primary absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full"></span>
+      <span class="bg-danger ring-card absolute top-1.5 right-1.5 h-2 w-2 rounded-full ring-2"></span>
     {/if}
   </button>
 
@@ -137,21 +142,29 @@
   {/if}
 </div>
 
+<span class="bg-border/70 mx-1 hidden h-5 w-px sm:inline-block" aria-hidden="true"></span>
+
 <div class="relative">
   <button
     type="button"
-    class="border-border flex cursor-pointer items-center gap-2 rounded-md border px-2 py-1 text-xs font-medium transition"
+    class="vexa-focus-ring hover:bg-subtle flex cursor-pointer items-center gap-2.5 rounded-full py-1 pr-2 pl-1 transition"
+    aria-label="Account menu"
+    aria-expanded={profileOpen}
     onclick={() => {
       profileOpen = !profileOpen;
       notifOpen = false;
     }}
   >
     <span
-      class="bg-primary text-primary-foreground flex h-5 w-5 items-center justify-center rounded font-mono text-[10px] font-bold"
+      class="bg-primary-gradient text-primary-foreground relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold shadow-xs"
     >
       HA
+      <span class="bg-success ring-card absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full ring-2"></span>
     </span>
-    <span class="hidden md:inline">Harry</span>
+    <span class="hidden flex-col items-start text-left leading-tight md:flex">
+      <span class="text-foreground text-xs font-semibold">Harry</span>
+      <span class="text-muted text-[10px] font-medium">{activeRole}</span>
+    </span>
   </button>
 
   {#if profileOpen}

@@ -55,19 +55,19 @@
 <div bind:this={rootEl} class="relative">
   <button
     type="button"
-    class="flex cursor-pointer items-center gap-1.5 rounded-md border p-1.5 transition hover:opacity-85 {open
-      ? 'border-primary text-primary bg-primary-soft'
-      : 'border-border text-secondary bg-transparent'}"
+    class="vexa-focus-ring flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition {open
+      ? 'bg-primary-soft text-primary'
+      : 'text-secondary hover:bg-subtle hover:text-foreground'}"
     aria-label="Theme & Palette"
     aria-expanded={open}
     onclick={() => (open = !open)}
   >
     {#if theme.mode === 'light'}
-      <Sun size={15} />
+      <Sun size={18} />
     {:else if theme.mode === 'dark'}
-      <Moon size={15} />
+      <Moon size={18} />
     {:else}
-      <SunMoon size={15} />
+      <SunMoon size={18} />
     {/if}
   </button>
 

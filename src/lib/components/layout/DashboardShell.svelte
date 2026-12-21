@@ -135,98 +135,104 @@
   {/if}
 
   <div class="flex min-w-0 flex-1 flex-col">
-    <header data-vexa-topbar data-vexa-shell-topbar class="bg-card border-border sticky top-0 z-30 border-b">
-      <div
-        class="flex h-[55px] items-center justify-between gap-2 px-4 lg:px-6 {theme.contentWidth === 'boxed'
+    <div class="vexa-no-print sticky top-0 z-30 px-4 pt-3 lg:px-6">
+      <header
+        data-vexa-topbar
+        data-vexa-shell-topbar
+        class="bg-card/85 border-border/80 rounded-xl border shadow-sm backdrop-blur-md transition-shadow {theme.contentWidth ===
+        'boxed'
           ? 'mx-auto max-w-[1360px]'
           : ''}"
       >
-        <div class="flex min-w-0 flex-1 items-center gap-3">
-          <button
-            type="button"
-            class="border-border cursor-pointer rounded-md border p-1.5 lg:hidden"
-            onclick={() => (navigationStore.mobileMenuOpen = true)}
-          >
-            <Menu size={17} />
-          </button>
-
-          {#if theme.layout === 'horizontal'}
-            <a
-              href={withBase('/dashboards/analytics')}
-              class="mr-2 flex items-center gap-2 text-sm font-bold"
-            >
-              <span
-                class="text-primary-foreground bg-primary-gradient flex h-7 w-7 items-center justify-center rounded-md"
-              >
-                <Command size={14} />
-              </span>
-              <span>Vexa</span>
-            </a>
-          {/if}
-
-          <div class="hidden sm:flex">
-            <VBreadcrumb items={breadcrumbItems} />
-          </div>
-        </div>
-
-        <div class="flex shrink-0 items-center justify-center">
-          <button
-            type="button"
-            class="vexa-focus-ring border-border bg-subtle text-muted flex h-8 w-9 cursor-pointer items-center justify-center gap-2.5 rounded-full border px-2 text-xs transition-all hover:opacity-95 sm:w-64 sm:justify-between sm:px-3.5 md:w-80 lg:w-96"
-            aria-label="Open Spotlight Search"
-            onclick={() => (navigationStore.searchOpen = true)}
-          >
-            <span class="flex min-w-0 items-center gap-2">
-              <Search size={13} class="text-secondary shrink-0" />
-              <span class="hidden truncate sm:inline">Search or jump to...</span>
-            </span>
-            <kbd class="vexa-kbd hidden sm:inline-flex">⌘K</kbd>
-          </button>
-        </div>
-
-        <div class="flex flex-1 items-center justify-end gap-1.5">
-          {#if theme.layout === 'horizontal'}
-            <TenantSwitcher variant="topbar" />
-          {/if}
-
-          <VTooltip text="Locale: {navigationStore.locale.toUpperCase()} (click to switch)" side="bottom">
+        <div class="flex h-14 items-center justify-between gap-3 px-3.5 lg:px-4">
+          <div class="flex min-w-0 flex-1 items-center gap-2.5">
             <button
               type="button"
-              class="border-border text-secondary bg-card cursor-pointer rounded-md border px-2 py-1.5 font-mono text-[11px] font-semibold uppercase transition hover:opacity-80"
-              onclick={() => navigationStore.toggleLocale()}
+              class="vexa-focus-ring text-secondary hover:bg-subtle hover:text-foreground flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition lg:hidden"
+              aria-label="Open navigation menu"
+              onclick={() => (navigationStore.mobileMenuOpen = true)}
             >
-              {navigationStore.locale}
+              <Menu size={18} />
             </button>
-          </VTooltip>
 
-          <ThemePopover onNavigate={navigateTo} />
-          <TopbarMenus onNavigate={navigateTo} />
-        </div>
-      </div>
-
-      {#if theme.layout === 'horizontal'}
-        <div class="border-border border-t px-4 lg:px-6">
-          <div
-            class="flex items-center gap-1 overflow-x-auto py-2 {theme.contentWidth === 'boxed'
-              ? 'mx-auto max-w-[1360px]'
-              : ''}"
-          >
-            {#each navigationStore.allRoutes.slice(0, 12) as r}
+            {#if theme.layout === 'horizontal'}
               <a
-                href={withBase(r.to)}
-                class="shrink-0 rounded-md px-2.5 py-1 text-xs transition {isRouteActive(r.to)
-                  ? 'bg-primary-soft text-primary font-semibold'
-                  : 'text-secondary font-medium'}"
+                href={withBase('/dashboards/analytics')}
+                class="mr-1 flex shrink-0 items-center gap-2 text-sm font-bold"
               >
-                {r.title}
+                <span
+                  class="text-primary-foreground shadow-brand bg-primary-gradient flex h-7 w-7 items-center justify-center rounded-lg"
+                >
+                  <Command size={14} />
+                </span>
+                <span class="hidden sm:inline">Vexa</span>
               </a>
-            {/each}
+            {/if}
+
+            <button
+              type="button"
+              class="vexa-focus-ring text-muted hover:bg-subtle hover:border-border/70 sm:bg-subtle/70 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent bg-transparent text-xs transition sm:w-56 sm:justify-between sm:rounded-lg sm:px-3 md:w-64 lg:w-72"
+              aria-label="Open Spotlight Search"
+              onclick={() => (navigationStore.searchOpen = true)}
+            >
+              <span class="flex min-w-0 items-center gap-2">
+                <Search size={15} class="text-secondary shrink-0" />
+                <span class="hidden truncate sm:inline">Search...</span>
+              </span>
+              <kbd class="vexa-kbd hidden sm:inline-flex">⌘K</kbd>
+            </button>
+
+            <span class="bg-border/80 hidden h-4 w-px shrink-0 xl:inline-block" aria-hidden="true"></span>
+
+            <div class="hidden min-w-0 xl:flex">
+              <VBreadcrumb items={breadcrumbItems} />
+            </div>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-1">
+            {#if theme.layout === 'horizontal'}
+              <TenantSwitcher variant="topbar" />
+            {/if}
+
+            <VTooltip text="Locale: {navigationStore.locale.toUpperCase()} (click to switch)" side="bottom">
+              <button
+                type="button"
+                class="vexa-focus-ring text-secondary hover:bg-subtle hover:text-foreground flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-full px-2 font-mono text-[11px] font-semibold uppercase transition"
+                onclick={() => navigationStore.toggleLocale()}
+              >
+                {navigationStore.locale}
+              </button>
+            </VTooltip>
+
+            <ThemePopover onNavigate={navigateTo} />
+            <TopbarMenus onNavigate={navigateTo} />
           </div>
         </div>
-      {/if}
-    </header>
 
-    <main id="vexa-main-content" tabindex="-1" class="@container flex-1 p-4 focus:outline-none lg:p-6">
+        {#if theme.layout === 'horizontal'}
+          <div class="border-border/70 border-t px-3 py-1.5">
+            <div class="vexa-no-scrollbar flex items-center gap-1 overflow-x-auto">
+              {#each navigationStore.allRoutes.slice(0, 12) as r}
+                <a
+                  href={withBase(r.to)}
+                  class="shrink-0 rounded-lg px-2.5 py-1.5 text-xs transition {isRouteActive(r.to)
+                    ? 'bg-primary-soft text-primary font-semibold'
+                    : 'text-secondary hover:bg-subtle hover:text-foreground font-medium'}"
+                >
+                  {r.title}
+                </a>
+              {/each}
+            </div>
+          </div>
+        {/if}
+      </header>
+    </div>
+
+    <main
+      id="vexa-main-content"
+      tabindex="-1"
+      class="@container flex-1 px-4 pt-5 pb-6 focus:outline-none lg:px-6"
+    >
       {#key page.url.pathname}
         <div class="vexa-route-enter {theme.contentWidth === 'boxed' ? 'mx-auto max-w-[1360px]' : ''}">
           {@render children()}
