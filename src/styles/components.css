@@ -311,6 +311,38 @@
     display: none;
   }
 
+  /* Active Sidebar Navigation Pill (Vuexy / Materio soft tinted pill + subtle ring + left accent) */
+  .vexa-nav-active {
+    background-color: color-mix(in srgb, var(--primary-soft) 92%, transparent);
+    color: var(--primary);
+    font-weight: 600;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--primary) 18%, transparent),
+      0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  /* Thin Subtle Scrollbar for Sidebar Navigation */
+  .vexa-sidebar-nav {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .vexa-sidebar-nav:hover {
+    scrollbar-color: var(--sidebar-border) transparent;
+  }
+  .vexa-sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+  }
+  .vexa-sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .vexa-sidebar-nav::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 9999px;
+  }
+  .vexa-sidebar-nav:hover::-webkit-scrollbar-thumb {
+    background: var(--sidebar-border);
+  }
+
   /* Pure-CSS Horizontal Scroll Shadow Cue (adapts to light/dark card surface) */
   .vexa-scroll-shadow {
     background:
