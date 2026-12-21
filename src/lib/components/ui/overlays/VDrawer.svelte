@@ -25,7 +25,9 @@
   const titleId = `${instanceId}-title`;
   const descId = `${instanceId}-desc`;
   let panelEl = $state<HTMLElement | null>(null);
-  let widthClass = $derived(size === 'sm' ? 'max-w-xs' : size === 'lg' ? 'max-w-xl' : 'max-w-md');
+  let widthClass = $derived(
+    size === 'sm' ? 'w-[min(92vw,20rem)]' : size === 'lg' ? 'w-[min(92vw,36rem)]' : 'w-[min(92vw,28rem)]'
+  );
 
   const close = () => {
     open = false;
@@ -62,8 +64,7 @@
     <aside
       bind:this={panelEl}
       tabindex="-1"
-      class="relative z-10 flex h-dvh w-full max-w-[92vw] flex-col shadow-2xl focus:outline-none {widthClass} {side ===
-      'left'
+      class="relative z-10 flex h-dvh flex-col shadow-2xl focus:outline-none {widthClass} {side === 'left'
         ? 'vexa-drawer-in-left border-r'
         : 'vexa-drawer-in border-l'} bg-card border-border text-foreground"
     >
@@ -76,11 +77,11 @@
         </div>
         <button
           type="button"
-          class="vexa-table-row text-muted flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md"
+          class="text-muted hover:bg-subtle hover:text-foreground flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors"
           aria-label="Close drawer"
           onclick={close}
         >
-          <X size={15} />
+          <X size={16} />
         </button>
       </div>
 
