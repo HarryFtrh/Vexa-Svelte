@@ -129,6 +129,12 @@
   let query = $state('');
   let density = $derived<DensityMode>(compact ? 'compact' : 'comfortable');
   let page = $state(1);
+  let currentPageSize = $derived(pageSize);
+
+  let resolvedPageSizeOptions = $derived.by(() => {
+    if (pageSize <= 0) return [];
+    return Array.from(new Set([10, 25, 50, pageSize])).sort((a, b) => a - b);
+  });
 
   let hydratedStorage = false;
   $effect(() => {
@@ -155,7 +161,7 @@
     if (!serverSide) return;
     const payload = {
       page,
-      pageSize: pageSize || 25,
+      pageSize: currentPageSize || 25,
       sortBy: sorting[0]?.id ?? '',
       sortDir: (sorting[0]?.desc ? 'desc' : 'asc') as 'asc' | 'desc',
       query
@@ -180,8 +186,8 @@
   );
 
   let paginationState = $derived({
-    pageIndex: pageSize > 0 ? Math.max(0, page - 1) : 0,
-    pageSize: pageSize > 0 ? pageSize : Math.max(rows.length, 1)
+    pageIndex: currentPageSize > 0 ? Math.max(0, page - 1) : 0,
+    pageSize: currentPageSize > 0 ? currentPageSize : Math.max(rows.length, 1)
   });
 
   const table = createTable({
@@ -202,6 +208,7 @@
     get manualFiltering() {
       return serverSide;
     },
+    autoResetPageIndex: false,
     get rowCount() {
       return serverSide ? totalRows : undefined;
     },
@@ -262,9 +269,9 @@
   let sortedRows = $derived<T[]>(table.getSortedRowModel().rows.map((r) => r.original));
 
   let totalPages = $derived(
-    pageSize > 0
+    currentPageSize > 0
       ? serverSide
-        ? Math.max(1, Math.ceil((totalRows || 0) / pageSize))
+        ? Math.max(1, Math.ceil((totalRows || 0) / currentPageSize))
         : Math.max(1, table.getPageCount())
       : 1
   );
@@ -272,7 +279,9 @@
   let displayedRows = $derived<T[]>(
     serverSide
       ? rows
-      : (pageSize > 0 ? table.getRowModel().rows : table.getSortedRowModel().rows).map((r) => r.original)
+      : (currentPageSize > 0 ? table.getRowModel().rows : table.getSortedRowModel().rows).map(
+          (r) => r.original
+        )
   );
 
   const getRowId = (row: T, idx: number) => String(row[rowKey] ?? idx);
@@ -304,11 +313,11 @@
   };
 
   let headPadClass = $derived(
-    density === 'compact' ? 'px-3.5 py-2' : density === 'spacious' ? 'px-4 py-3.5' : 'px-4 py-2.5'
+    density === 'compact' ? 'px-3.5 py-2' : density === 'spacious' ? 'px-5 py-3.5' : 'px-4 py-3'
   );
 
   let cellPadClass = $derived(
-    density === 'compact' ? 'px-3.5 py-2' : density === 'spacious' ? 'px-4 py-4' : 'px-4 py-3'
+    density === 'compact' ? 'px-3.5 py-2' : density === 'spacious' ? 'px-5 py-4' : 'px-4 py-3.5'
   );
 
   const alignClass = (align?: 'left' | 'center' | 'right') =>
@@ -424,7 +433,7 @@
 
 <div class="vexa-table-wrap">
   {#if title || subtitle || searchable || densityToggle || columnToggle || savedViews || exportable || toolbar}
-    <div class="vexa-no-print border-border bg-subtle/45 space-y-2.5 border-b px-4 py-3">
+    <div class="vexa-no-print border-border/80 bg-card space-y-3 border-b px-5 py-4">
       {#if title || subtitle || searchable || densityToggle || columnToggle || savedViews || exportable}
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
@@ -432,16 +441,16 @@
               <div class="mr-1 min-w-0">
                 <div class="flex items-center gap-2">
                   {#if title}
-                    <h3 class="truncate text-xs font-semibold tracking-tight">{title}</h3>
+                    <h3 class="text-foreground truncate text-sm font-semibold tracking-tight">{title}</h3>
                   {/if}
                   <span
-                    class="font-mono-num border-border bg-card text-muted rounded-full border px-2 py-0.5 text-[10px] font-semibold"
+                    class="bg-primary-soft text-primary rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums"
                   >
                     {query ? `${sortedRows.length} / ${rows.length}` : rows.length}
                   </span>
                 </div>
                 {#if subtitle}
-                  <p class="text-muted mt-0.5 truncate text-[11px]">{subtitle}</p>
+                  <p class="text-muted mt-0.5 truncate text-xs">{subtitle}</p>
                 {/if}
               </div>
             {/if}
@@ -456,7 +465,7 @@
           <div class="flex flex-wrap items-center gap-1.5">
             {#if densityToggle}
               <div
-                class="border-border bg-card inline-flex items-center rounded-lg border p-0.5"
+                class="bg-subtle/80 border-border/70 inline-flex h-8 items-center rounded-lg border p-0.5"
                 role="group"
                 aria-label="Row density"
               >
@@ -465,13 +474,13 @@
                   <button
                     type="button"
                     title="{mode.label} density"
-                    class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md transition-all {density ===
+                    class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md transition-all {density ===
                     mode.id
-                      ? 'bg-primary-soft text-primary'
-                      : 'text-muted'}"
+                      ? 'bg-card text-primary shadow-xs'
+                      : 'text-muted hover:text-foreground'}"
                     onclick={() => (density = mode.id)}
                   >
-                    <Icon size={12} />
+                    <Icon size={13} />
                   </button>
                 {/each}
               </div>
@@ -524,7 +533,7 @@
 
   {#if selectable && selectedKeys.length > 0}
     <div
-      class="vexa-table-bulk-bar vexa-no-print flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs"
+      class="vexa-table-bulk-bar vexa-no-print flex flex-wrap items-center justify-between gap-2.5 px-5 py-2.5 text-xs"
     >
       <div class="flex items-center gap-2">
         <span
@@ -550,8 +559,10 @@
   {/if}
 
   <div class="vexa-scroll-shadow overflow-x-auto">
-    <table class="w-full text-left text-xs {striped ? 'vexa-table-striped' : ''}">
-      <thead class="vexa-table-thead text-2xs sticky top-0 z-10 uppercase">
+    <table class="w-full text-left text-[13px] {striped ? 'vexa-table-striped' : ''}">
+      <thead
+        class="vexa-table-thead bg-subtle/60 border-border/80 text-muted sticky top-0 z-10 border-y text-[11px] font-semibold tracking-wider uppercase"
+      >
         <tr>
           {#if selectable}
             <th class="w-11 {headPadClass}">
@@ -693,12 +704,20 @@
     </table>
   </div>
 
-  {#if pageSize > 0 && sortedRows.length > 0}
-    <div aria-live="polite" class="border-border bg-subtle/35 border-t px-4 py-3">
-      <VPagination bind:page {totalPages} showing={displayedRows.length} totalItems={sortedRows.length} />
+  {#if currentPageSize > 0 && (serverSide ? totalRows > 0 : sortedRows.length > 0)}
+    <div aria-live="polite" class="border-border/80 bg-card border-t px-5 py-3.5">
+      <VPagination
+        bind:page
+        bind:pageSize={currentPageSize}
+        pageSizeOptions={resolvedPageSizeOptions}
+        onPageSizeChange={() => (page = 1)}
+        {totalPages}
+        showing={displayedRows.length}
+        totalItems={serverSide ? totalRows : sortedRows.length}
+      />
     </div>
   {:else if footer}
-    <div class="border-border bg-subtle/35 border-t px-4 py-3">
+    <div class="border-border/80 bg-card border-t px-5 py-3.5">
       {@render footer()}
     </div>
   {/if}

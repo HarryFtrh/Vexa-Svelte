@@ -5,12 +5,18 @@
     page = $bindable(1),
     totalPages,
     showing,
-    totalItems
+    totalItems,
+    pageSize = $bindable<number | undefined>(undefined),
+    pageSizeOptions,
+    onPageSizeChange
   }: {
     page: number;
     totalPages: number;
     showing?: number;
     totalItems?: number;
+    pageSize?: number;
+    pageSizeOptions?: number[];
+    onPageSizeChange?: (size: number) => void;
   } = $props();
 
   let pageItems = $derived.by(() => {
@@ -26,54 +32,95 @@
     items.push(total);
     return items;
   });
+
+  let hasRange = $derived(
+    showing !== undefined && totalItems !== undefined && pageSize !== undefined && pageSize > 0
+  );
+
+  let rangeStart = $derived(
+    !hasRange || !totalItems || totalItems === 0 ? 0 : (page - 1) * (pageSize as number) + 1
+  );
+
+  let rangeEnd = $derived(
+    !hasRange || !totalItems || totalItems === 0 || !showing
+      ? 0
+      : Math.min(totalItems, rangeStart + showing - 1)
+  );
 </script>
 
-<div class="text-secondary flex flex-wrap items-center justify-between gap-2 text-xs">
-  <div class="flex items-center gap-2">
+<div class="text-secondary flex flex-wrap items-center justify-between gap-3 text-xs">
+  <div class="flex flex-wrap items-center gap-3">
     {#if showing !== undefined && totalItems !== undefined}
-      <span class="tabular-nums">
-        Showing <strong class="text-foreground">{showing}</strong> of
-        <strong class="text-foreground">{totalItems}</strong> entries
-      </span>
+      {#if hasRange}
+        <span class="tabular-nums">
+          Showing <strong class="text-foreground">{rangeStart}–{rangeEnd}</strong> of
+          <strong class="text-foreground">{totalItems}</strong> entries
+        </span>
+      {:else}
+        <span class="tabular-nums">
+          Showing <strong class="text-foreground">{showing}</strong> of
+          <strong class="text-foreground">{totalItems}</strong> entries
+        </span>
+      {/if}
     {:else}
       <span class="font-mono-num text-[11px]">Page {page} / {totalPages}</span>
     {/if}
+
+    {#if pageSize && pageSize > 0 && pageSizeOptions && pageSizeOptions.length > 0}
+      <select
+        aria-label="Rows per page"
+        value={pageSize}
+        onchange={(e) => {
+          const nextSize = Number((e.currentTarget as HTMLSelectElement).value);
+          if (!Number.isNaN(nextSize) && nextSize > 0) {
+            pageSize = nextSize;
+            onPageSizeChange?.(nextSize);
+          }
+        }}
+        class="vexa-focus-ring border-border/80 bg-card text-foreground h-8 cursor-pointer rounded-lg border px-2 text-xs font-medium"
+      >
+        {#each pageSizeOptions as opt (opt)}
+          <option value={opt}>{opt} / page</option>
+        {/each}
+      </select>
+    {/if}
   </div>
 
-  <div class="flex items-center gap-1.5">
+  <div class="flex items-center gap-1">
     <button
       type="button"
       aria-label="Previous page"
-      class="vexa-btn-press vexa-focus-ring hover:border-border-strong border-border bg-card shadow-subtle flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
+      class="vexa-btn-press vexa-focus-ring border-border/80 bg-card hover:bg-subtle flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
       disabled={page <= 1}
       onclick={() => (page -= 1)}
     >
       <ChevronLeft size={14} />
     </button>
 
-    <div class="border-border bg-subtle flex items-center gap-0.5 rounded-lg border p-0.5">
-      {#each pageItems as item, idx (`${item}-${idx}`)}
-        {#if item === '...'}
-          <span class="text-muted px-1.5 text-[11px] select-none">&hellip;</span>
-        {:else}
-          <button
-            type="button"
-            class="vexa-btn-press vexa-focus-ring font-mono-num h-6 min-w-6 cursor-pointer rounded-md px-2 text-[11px] font-semibold transition-all {page ===
-            item
-              ? 'bg-primary-gradient text-primary-foreground shadow-brand'
-              : 'text-secondary'}"
-            onclick={() => (page = item)}
-          >
-            {item}
-          </button>
-        {/if}
-      {/each}
-    </div>
+    {#each pageItems as item, idx (`${item}-${idx}`)}
+      {#if item === '...'}
+        <span class="text-muted flex h-8 min-w-6 items-center justify-center text-xs select-none">
+          &hellip;
+        </span>
+      {:else}
+        <button
+          type="button"
+          aria-current={page === item ? 'page' : undefined}
+          class="vexa-btn-press vexa-focus-ring font-mono-num flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-lg px-2.5 text-xs font-semibold transition-all {page ===
+          item
+            ? 'bg-primary-gradient text-primary-foreground shadow-brand'
+            : 'text-secondary hover:bg-subtle hover:text-foreground'}"
+          onclick={() => (page = item)}
+        >
+          {item}
+        </button>
+      {/if}
+    {/each}
 
     <button
       type="button"
       aria-label="Next page"
-      class="vexa-btn-press vexa-focus-ring hover:border-border-strong border-border bg-card shadow-subtle flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
+      class="vexa-btn-press vexa-focus-ring border-border/80 bg-card hover:bg-subtle flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
       disabled={page >= totalPages}
       onclick={() => (page += 1)}
     >
