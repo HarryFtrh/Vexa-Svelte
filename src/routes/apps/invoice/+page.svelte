@@ -3,14 +3,15 @@
   import {
     VBadge,
     VButton,
+    VDatePicker,
     VDescriptionList,
-    VDrawer,
     VEmptyState,
     VInput,
     VPageHeader,
     VSearchInput,
     VSelect,
-    VStatCard
+    VStatCard,
+    VTextarea
   } from '#lib/components/ui';
   import { dialog } from '#lib/stores/dialog.svelte';
   import {
@@ -20,8 +21,10 @@
     Clock,
     DollarSign,
     Eye,
+    FileText,
     Plus,
     Printer,
+    Send,
     Trash2
   } from '@lucide/svelte';
 
@@ -36,10 +39,14 @@
   let draftClient = $state('');
   let draftCompany = $state('');
   let draftEmail = $state('');
-  let draftDueDate = $state('2026-12-15');
+  let draftIssuedDate = $state('2026-12-21');
+  let draftDueDate = $state('2027-01-05');
+  let draftNotes = $state('Payment due within 14 days via bank transfer or corporate card.');
   let draftItems = $state([
     { name: 'Enterprise SaaS License', description: 'Annual workspace seat pack', qty: 1, price: 1200 }
   ]);
+
+  let nextInvoiceNumber = $derived(`#INV-${5040 + invoices.length}`);
 
   let draftSubtotal = $derived(
     draftItems.reduce((sum, item) => sum + Number(item.qty || 0) * Number(item.price || 0), 0)
@@ -92,22 +99,33 @@
     draftItems = draftItems.filter((_, i) => i !== idx);
   };
 
-  const createInvoice = () => {
+  const resetDraft = () => {
+    draftClient = '';
+    draftCompany = '';
+    draftEmail = '';
+    draftIssuedDate = '2026-12-21';
+    draftDueDate = '2027-01-05';
+    draftNotes = 'Payment due within 14 days via bank transfer or corporate card.';
+    draftItems = [
+      { name: 'Enterprise SaaS License', description: 'Annual workspace seat pack', qty: 1, price: 1200 }
+    ];
+  };
+
+  const saveInvoice = (status: 'Sent' | 'Draft') => {
     if (!draftClient.trim() || !draftCompany.trim()) {
       dialog.warning('Missing required fields', 'Client & company name are required.');
       return;
     }
-    const nextNum = 5040 + invoices.length;
     const newInv: InvoiceRecord = {
-      id: `#INV-${nextNum}`,
+      id: nextInvoiceNumber,
       client: draftClient.trim(),
       company: draftCompany.trim(),
       clientEmail: draftEmail.trim() || 'finance@client.io',
-      issuedDate: '2026-11-29',
-      dueDate: draftDueDate || '2026-12-15',
+      issuedDate: draftIssuedDate || '2026-12-21',
+      dueDate: draftDueDate || '2027-01-05',
       total: draftTotal,
       balance: draftTotal,
-      status: 'Sent',
+      status,
       items: draftItems.map((x) => ({
         name: x.name || 'Service Item',
         description: x.description || 'Workspace subscription',
@@ -117,14 +135,9 @@
     };
     invoices = [newInv, ...invoices];
     builderOpen = false;
-    draftClient = '';
-    draftCompany = '';
-    draftEmail = '';
-    draftItems = [
-      { name: 'Enterprise SaaS License', description: 'Annual workspace seat pack', qty: 1, price: 1200 }
-    ];
+    resetDraft();
     dialog.alert({
-      title: `Invoice ${newInv.id} created`,
+      title: status === 'Draft' ? `Draft ${newInv.id} saved` : `Invoice ${newInv.id} issued`,
       description: `Total $${newInv.total.toLocaleString()} (incl. 11% tax).`,
       tone: 'success',
       timer: 2000
@@ -133,7 +146,178 @@
 </script>
 
 <div class="vexa-page-enter space-y-5">
-  {#if selected}
+  {#if builderOpen}
+    <!-- Full-Page Invoice Builder -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <VButton variant="secondary" size="sm" onclick={() => (builderOpen = false)}>
+          <ArrowLeft size={14} /> Back to Invoices
+        </VButton>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-bold tracking-tight">Create New Invoice</h1>
+            <span
+              class="font-mono-num bg-primary-soft text-primary rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+            >
+              {nextInvoiceNumber}
+            </span>
+          </div>
+          <p class="text-muted text-xs">
+            Fill client billing details and dynamic line items with automatic 11% tax calculation.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
+      <!-- Left: Full-Width Invoice Form -->
+      <div class="space-y-5 xl:col-span-8">
+        <div class="vexa-card space-y-5 p-5 sm:p-6">
+          <div class="border-border/60 flex flex-wrap items-center justify-between gap-2 border-b pb-3.5">
+            <div>
+              <h2 class="text-[15px] font-semibold tracking-tight">Client &amp; Billing Details</h2>
+              <p class="text-muted mt-0.5 text-xs">Recipient information and payment schedule</p>
+            </div>
+            <span class="text-muted font-mono text-xs">Issuer: Vexa Studio</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <VInput
+              id="inv-client"
+              bind:value={draftClient}
+              label="Client Name"
+              placeholder="Nadia Putri"
+              required
+            />
+            <VInput
+              id="inv-company"
+              bind:value={draftCompany}
+              label="Company"
+              placeholder="Northstar Labs"
+              required
+            />
+            <VInput
+              id="inv-email"
+              bind:value={draftEmail}
+              label="Billing Email"
+              type="email"
+              placeholder="finance@northstar.id"
+            />
+            <div class="grid grid-cols-2 gap-3">
+              <VDatePicker bind:value={draftIssuedDate} label="Issue Date" />
+              <VDatePicker bind:value={draftDueDate} label="Due Date" />
+            </div>
+          </div>
+        </div>
+
+        <div class="vexa-card space-y-4 p-5 sm:p-6">
+          <div class="border-border/60 flex flex-wrap items-center justify-between gap-2 border-b pb-3.5">
+            <div>
+              <h2 class="text-[15px] font-semibold tracking-tight">Line Items</h2>
+              <p class="text-muted mt-0.5 text-xs">Products, licenses, or billable services</p>
+            </div>
+            <VButton variant="secondary" size="sm" onclick={addLineItem}>
+              <Plus size={14} /> Add Line Item
+            </VButton>
+          </div>
+
+          <div class="space-y-3">
+            {#each draftItems as item, idx (idx)}
+              <div class="border-border/80 bg-card rounded-xl border p-4 transition-colors">
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
+                  <div class="md:col-span-4">
+                    <VInput bind:value={item.name} label="Item Name" placeholder="Service or SKU" />
+                  </div>
+                  <div class="md:col-span-4">
+                    <VInput
+                      bind:value={item.description}
+                      label="Description"
+                      placeholder="Short scope note"
+                    />
+                  </div>
+                  <div class="md:col-span-2">
+                    <VInput bind:value={item.qty} label="Qty" type="number" />
+                  </div>
+                  <div class="md:col-span-2">
+                    <VInput bind:value={item.price} label="Price ($)" type="number" />
+                  </div>
+                </div>
+                <div class="border-border/50 mt-3 flex items-center justify-between border-t pt-2.5 text-xs">
+                  <span class="text-muted">
+                    Line Total:
+                    <strong class="font-mono-num text-foreground ml-1">
+                      ${(Number(item.qty || 0) * Number(item.price || 0)).toLocaleString()}
+                    </strong>
+                  </span>
+                  <VButton
+                    variant="ghost"
+                    size="xs"
+                    disabled={draftItems.length <= 1}
+                    onclick={() => removeLineItem(idx)}
+                  >
+                    <Trash2 size={13} /> Remove
+                  </VButton>
+                </div>
+              </div>
+            {/each}
+          </div>
+        </div>
+
+        <div class="vexa-card p-5 sm:p-6">
+          <VTextarea
+            id="inv-notes"
+            bind:value={draftNotes}
+            label="Payment Terms & Notes"
+            rows={3}
+            placeholder="Bank transfer instructions or invoice notes..."
+          />
+        </div>
+      </div>
+
+      <!-- Right: Sticky Live Summary & Actions -->
+      <div class="xl:col-span-4">
+        <div class="vexa-card sticky top-20 space-y-5 p-5 sm:p-6">
+          <div class="border-border/60 border-b pb-3.5">
+            <h2 class="text-[15px] font-semibold tracking-tight">Invoice Summary</h2>
+            <p class="text-muted mt-0.5 text-xs">Live calculation incl. 11% VAT</p>
+          </div>
+
+          <div class="space-y-2.5 text-[13px]">
+            <div class="flex items-center justify-between">
+              <span class="text-secondary">Invoice #</span>
+              <span class="font-mono-num font-semibold">{nextInvoiceNumber}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-secondary">Items</span>
+              <span class="font-mono-num font-medium">{draftItems.length}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-secondary">Subtotal</span>
+              <span class="font-mono-num font-semibold">${draftSubtotal.toLocaleString()}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-secondary">Tax (11%)</span>
+              <span class="font-mono-num font-semibold">${draftTax.toLocaleString()}</span>
+            </div>
+            <div class="border-border flex items-center justify-between border-t pt-3 text-base font-bold">
+              <span>Grand Total</span>
+              <span class="font-mono-num text-primary">${draftTotal.toLocaleString()}</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <VButton variant="primary" size="lg" block onclick={() => saveInvoice('Sent')}>
+              <Send size={15} /> Issue Invoice
+            </VButton>
+            <VButton variant="secondary" size="md" block onclick={() => saveInvoice('Draft')}>
+              <FileText size={14} /> Save as Draft
+            </VButton>
+            <VButton variant="ghost" size="sm" block onclick={() => (builderOpen = false)}>Cancel</VButton>
+          </div>
+        </div>
+      </div>
+    </div>
+  {:else if selected}
     <div class="no-print vexa-no-print flex flex-wrap items-center justify-between gap-2">
       <VButton variant="secondary" size="sm" onclick={() => (selected = null)}>
         <ArrowLeft size={14} /> Back to Invoices
@@ -175,22 +359,22 @@
       />
 
       <div class="border-border overflow-x-auto rounded-lg border">
-        <table class="w-full text-left text-xs">
+        <table class="w-full text-left text-[13px]">
           <thead class="border-border bg-subtle text-muted border-b text-[11px] tracking-wider uppercase">
             <tr>
-              <th class="px-4 py-2.5 font-semibold">Item</th>
-              <th class="px-4 py-2.5 font-semibold">Description</th>
-              <th class="px-4 py-2.5 text-right font-semibold">Qty</th>
-              <th class="px-4 py-2.5 text-right font-semibold">Amount</th>
+              <th class="px-4 py-3 font-semibold">Item</th>
+              <th class="px-4 py-3 font-semibold">Description</th>
+              <th class="px-4 py-3 text-right font-semibold">Qty</th>
+              <th class="px-4 py-3 text-right font-semibold">Amount</th>
             </tr>
           </thead>
           <tbody class="border-border divide-y">
             {#each selected.items as item (item.name)}
               <tr>
-                <td class="px-4 py-3 font-semibold">{item.name}</td>
-                <td class="text-secondary px-4 py-3">{item.description}</td>
-                <td class="font-mono-num px-4 py-3 text-right">{item.qty}</td>
-                <td class="font-mono-num px-4 py-3 text-right font-semibold">
+                <td class="px-4 py-3.5 font-semibold">{item.name}</td>
+                <td class="text-secondary px-4 py-3.5">{item.description}</td>
+                <td class="font-mono-num px-4 py-3.5 text-right">{item.qty}</td>
+                <td class="font-mono-num px-4 py-3.5 text-right font-semibold">
                   ${(item.qty * item.price).toLocaleString()}
                 </td>
               </tr>
@@ -200,7 +384,7 @@
       </div>
 
       <div class="border-border flex justify-end border-t pt-4">
-        <div class="w-full space-y-2 text-xs sm:w-64">
+        <div class="w-full space-y-2 text-[13px] sm:w-64">
           <div class="flex justify-between">
             <span class="text-secondary">Total (incl. tax)</span>
             <span class="font-mono-num font-bold">${selected.total.toLocaleString()}</span>
@@ -233,7 +417,7 @@
         value={`$${kpis.total.toLocaleString()}`}
         subtitle="All active invoices"
       >
-        {#snippet icon()}<DollarSign size={15} />{/snippet}
+        {#snippet icon()}<DollarSign size={16} />{/snippet}
       </VStatCard>
       <VStatCard
         label="Collected (Paid)"
@@ -241,7 +425,7 @@
         tone="success"
         subtitle="Settled receivables"
       >
-        {#snippet icon()}<CheckCircle2 size={15} />{/snippet}
+        {#snippet icon()}<CheckCircle2 size={16} />{/snippet}
       </VStatCard>
       <VStatCard
         label="Open Balance"
@@ -249,7 +433,7 @@
         tone="info"
         subtitle="Sent & partial invoices"
       >
-        {#snippet icon()}<Clock size={15} />{/snippet}
+        {#snippet icon()}<Clock size={16} />{/snippet}
       </VStatCard>
       <VStatCard
         label="Overdue"
@@ -257,12 +441,12 @@
         tone="danger"
         subtitle="Requires follow-up"
       >
-        {#snippet icon()}<AlertCircle size={15} />{/snippet}
+        {#snippet icon()}<AlertCircle size={16} />{/snippet}
       </VStatCard>
     </div>
 
     <div class="vexa-card overflow-hidden">
-      <div class="vexa-no-print border-border flex flex-wrap items-center justify-between gap-3 border-b p-4">
+      <div class="border-border/80 flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4">
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="w-full sm:w-64">
             <VSearchInput bind:value={search} placeholder="Search invoice #, client, company..." />
@@ -274,41 +458,45 @@
             />
           </div>
         </div>
-        <span class="font-mono-num text-muted text-xs">
+        <span
+          class="font-mono-num bg-primary-soft text-primary rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+        >
           {filtered.length} invoices
         </span>
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="border-border bg-subtle text-muted border-b text-[11px] tracking-wider uppercase">
+        <table class="w-full text-left text-[13px]">
+          <thead
+            class="border-border/80 bg-subtle/60 text-muted border-b text-[11px] tracking-wider uppercase"
+          >
             <tr>
-              <th class="px-4 py-2.5 font-semibold">Invoice</th>
-              <th class="px-4 py-2.5 font-semibold">Client</th>
-              <th class="px-4 py-2.5 font-semibold">Issued / Due</th>
-              <th class="px-4 py-2.5 text-right font-semibold">Total</th>
-              <th class="px-4 py-2.5 font-semibold">Status</th>
-              <th class="px-4 py-2.5 text-right font-semibold">Actions</th>
+              <th class="px-4 py-3 font-semibold">Invoice</th>
+              <th class="px-4 py-3 font-semibold">Client</th>
+              <th class="px-4 py-3 font-semibold">Issued / Due</th>
+              <th class="px-4 py-3 text-right font-semibold">Total</th>
+              <th class="px-4 py-3 font-semibold">Status</th>
+              <th class="px-4 py-3 text-right font-semibold">Actions</th>
             </tr>
           </thead>
           <tbody class="border-border divide-y">
             {#each filtered as inv (inv.id)}
-              <tr>
-                <td class="font-mono-num text-primary px-4 py-3 font-semibold">{inv.id}</td>
-                <td class="px-4 py-3">
+              <tr class="vexa-table-row">
+                <td class="font-mono-num text-primary px-4 py-3.5 font-semibold">{inv.id}</td>
+                <td class="px-4 py-3.5">
                   <p class="font-semibold">{inv.client}</p>
-                  <p class="text-muted text-[11px]">{inv.company}</p>
+                  <p class="text-muted text-xs">{inv.company}</p>
                 </td>
-                <td class="font-mono-num text-secondary px-4 py-3">
+                <td class="font-mono-num text-secondary px-4 py-3.5 text-xs">
                   {inv.issuedDate} → {inv.dueDate}
                 </td>
-                <td class="font-mono-num px-4 py-3 text-right font-semibold">
+                <td class="font-mono-num px-4 py-3.5 text-right font-semibold">
                   ${inv.total.toLocaleString()}
                 </td>
-                <td class="px-4 py-3">
+                <td class="px-4 py-3.5">
                   <VBadge variant={statusColor(inv.status)}>{inv.status}</VBadge>
                 </td>
-                <td class="px-4 py-3 text-right">
+                <td class="px-4 py-3.5 text-right">
                   <div class="inline-flex items-center gap-1.5">
                     {#if inv.status !== 'Paid'}
                       <VButton variant="ghost" size="xs" onclick={() => markPaid(inv)}>Mark Paid</VButton>
@@ -334,92 +522,4 @@
       </div>
     </div>
   {/if}
-
-  <VDrawer
-    bind:open={builderOpen}
-    title="Create New Invoice"
-    description="Add dynamic line items with automatic 11% tax calculation"
-    size="lg"
-  >
-    <div class="space-y-4">
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <VInput
-          id="inv-client"
-          bind:value={draftClient}
-          label="Client Name"
-          placeholder="Nadia Putri"
-          required
-        />
-        <VInput
-          id="inv-comp"
-          bind:value={draftCompany}
-          label="Company"
-          placeholder="Northstar Labs"
-          required
-        />
-        <VInput
-          id="inv-email"
-          bind:value={draftEmail}
-          label="Billing Email"
-          type="email"
-          placeholder="finance@nusantara.id"
-        />
-        <VInput id="inv-due" bind:value={draftDueDate} label="Due Date" placeholder="2026-12-15" />
-      </div>
-
-      <div class="border-border space-y-2.5 border-t pt-4">
-        <div class="flex items-center justify-between">
-          <h4 class="text-xs font-semibold">Line Items</h4>
-          <VButton variant="secondary" size="xs" onclick={addLineItem}>
-            <Plus size={12} /> Add Row
-          </VButton>
-        </div>
-        {#each draftItems as item, idx (idx)}
-          <div
-            class="border-border/80 bg-card grid grid-cols-1 items-center gap-2.5 rounded-xl border p-3 sm:grid-cols-12"
-          >
-            <div class="sm:col-span-5">
-              <VInput bind:value={item.name} label="Item" placeholder="Service or SKU" />
-            </div>
-            <div class="sm:col-span-2">
-              <VInput bind:value={item.qty} label="Qty" type="number" />
-            </div>
-            <div class="sm:col-span-4">
-              <VInput bind:value={item.price} label="Unit Price ($)" type="number" />
-            </div>
-            <div class="flex justify-end sm:col-span-1">
-              <VButton
-                variant="ghost"
-                size="xs"
-                disabled={draftItems.length <= 1}
-                onclick={() => removeLineItem(idx)}
-              >
-                <Trash2 size={14} />
-              </VButton>
-            </div>
-          </div>
-        {/each}
-      </div>
-
-      <div class="border-border bg-subtle space-y-1.5 rounded-lg border p-4 text-xs">
-        <div class="flex justify-between">
-          <span class="text-secondary">Subtotal</span>
-          <span class="font-mono-num font-semibold">${draftSubtotal.toLocaleString()}</span>
-        </div>
-        <div class="flex justify-between">
-          <span class="text-secondary">Tax (11%)</span>
-          <span class="font-mono-num font-semibold">${draftTax.toLocaleString()}</span>
-        </div>
-        <div class="border-border flex justify-between border-t pt-2 text-sm font-bold">
-          <span>Grand Total</span>
-          <span class="font-mono-num text-primary">${draftTotal.toLocaleString()}</span>
-        </div>
-      </div>
-    </div>
-
-    {#snippet footer()}
-      <VButton variant="secondary" onclick={() => (builderOpen = false)}>Cancel</VButton>
-      <VButton variant="primary" onclick={createInvoice}>Issue Invoice</VButton>
-    {/snippet}
-  </VDrawer>
 </div>
