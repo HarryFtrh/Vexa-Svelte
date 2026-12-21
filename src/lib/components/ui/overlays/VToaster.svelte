@@ -14,7 +14,8 @@
 
 <div
   use:autoAnimate={{ duration: 180 }}
-  class="pointer-events-none fixed right-4 bottom-4 left-4 z-[100] flex flex-col gap-2 sm:right-5 sm:bottom-5 sm:left-auto sm:w-[340px]"
+  aria-live="polite"
+  class="vexa-toast-stack pointer-events-none fixed right-4 bottom-4 left-4 z-[100] flex flex-col gap-2 sm:right-5 sm:bottom-5 sm:left-auto sm:w-[340px]"
 >
   {#each toastStore.items as item (item.id)}
     <div

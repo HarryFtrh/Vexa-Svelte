@@ -1,10 +1,11 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { page } from '$app/state';
+  import { withBase } from '#lib/utils/paths';
   import { VexaValidationError } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
   import { validateLogin } from '#lib/utils/validation';
   import { abilityStore } from '#lib/stores/ability.svelte';
-  import { toast } from '#lib/stores/toast.svelte';
   import { Command, Fingerprint, ShieldCheck } from '@lucide/svelte';
   import { VAlert, VButton, VCheckbox, VInput } from '#lib/components/ui';
 
@@ -14,6 +15,16 @@
   let loading = $state(false);
   let errorMsg = $state('');
   let fieldErrors = $state<Record<string, string[]>>({});
+
+  const getSafeRedirect = (): string => {
+    const raw =
+      page.url.searchParams.get('redirect') ??
+      (typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('redirect') : null);
+    if (raw && /^\/(?!\/)/.test(raw)) {
+      return raw;
+    }
+    return '/dashboards/analytics';
+  };
 
   const login = async (e: Event) => {
     e.preventDefault();
@@ -33,7 +44,7 @@
       if (res.data.user.permissions) {
         abilityStore.setPermissions(res.data.user.permissions, res.data.user.role);
       }
-      goto('/dashboards/analytics');
+      goto(withBase(getSafeRedirect()));
     } catch (err) {
       if (err instanceof VexaValidationError) {
         errorMsg = err.message;
@@ -52,18 +63,12 @@
       return;
     }
     window.localStorage.setItem('vexa-auth-token', `mock-oauth-${provider}-token`);
-    toast.success(`Signed in with ${provider === 'google' ? 'Google' : 'GitHub'}`, {
-      description: 'OAuth2 PKCE authentication flow simulated.'
-    });
-    goto('/dashboards/analytics');
+    goto(withBase(getSafeRedirect()));
   };
 
   const loginPasskey = () => {
     window.localStorage.setItem('vexa-auth-token', 'mock-webauthn-passkey-token');
-    toast.success('Passkey assertion verified', {
-      description: 'Authenticated passwordlessly via WebAuthn Passkey.'
-    });
-    goto('/dashboards/analytics');
+    goto(withBase(getSafeRedirect()));
   };
 </script>
 
@@ -90,7 +95,7 @@
     <div class="mx-auto my-auto w-full max-w-lg space-y-6 py-8">
       <div class="border-border bg-card overflow-hidden rounded-2xl border">
         <img
-          src="/illustrations/auth-showcase.webp"
+          src={withBase('/illustrations/auth-showcase.webp')}
           alt="Vexa architectural workspace sculpture"
           class="aspect-[4/3] w-full object-cover"
         />
@@ -184,7 +189,7 @@
           error={fieldErrors.password}
         >
           {#snippet labelRight()}
-            <a href="/auth/forgot-password" class="text-primary text-[11px] font-medium">
+            <a href={withBase('/auth/forgot-password')} class="text-primary text-[11px] font-medium">
               Forgot password?
             </a>
           {/snippet}
@@ -192,7 +197,10 @@
 
         <div class="flex items-center justify-between text-xs">
           <VCheckbox bind:checked={rememberMe} label="Remember session" />
-          <a href="/auth/two-factor" class="text-secondary inline-flex items-center gap-1 font-medium">
+          <a
+            href={withBase('/auth/two-factor')}
+            class="text-secondary inline-flex items-center gap-1 font-medium"
+          >
             <ShieldCheck class="text-primary" size={13} /> 2FA Challenge
           </a>
         </div>
@@ -204,7 +212,7 @@
 
       <p class="text-secondary text-center text-xs">
         New here?
-        <a href="/auth/register" class="text-primary font-semibold">Create an account</a>
+        <a href={withBase('/auth/register')} class="text-primary font-semibold">Create an account</a>
       </p>
     </div>
   </div>

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createVexaClient, VexaValidationError, DEFAULT_TENANT_CONTEXT } from './index';
 
 describe('Vexa SDK (mock mode)', () => {
@@ -67,5 +67,77 @@ describe('Vexa SDK (mock mode)', () => {
     expect(typeof laravel.http.put).toBe('function');
     expect(typeof laravel.http.patch).toBe('function');
     expect(typeof laravel.http.delete).toBe('function');
+  });
+});
+
+describe('Vexa SDK (single-flight 401 token refresh)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('coalesces concurrent 401 responses onto a single refreshToken call and retries both', async () => {
+    let currentToken = 'expired-token';
+    const refreshToken = vi.fn(async () => {
+      await new Promise((r) => setTimeout(r, 15));
+      currentToken = 'fresh-token';
+      return currentToken;
+    });
+
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+      const headers = (init?.headers ?? {}) as Record<string, string>;
+      if (headers.Authorization === 'Bearer fresh-token') {
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+      return new Response(JSON.stringify({ message: 'Token expired' }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const client = createVexaClient({
+      baseUrl: 'https://api.vexa.test',
+      getToken: () => currentToken,
+      refreshToken
+    });
+
+    const [a, b] = await Promise.all([
+      client.http.get<{ ok: boolean }>('/orders'),
+      client.http.get<{ ok: boolean }>('/invoices')
+    ]);
+
+    expect(refreshToken).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(a.ok).toBe(true);
+    expect(b.ok).toBe(true);
+  });
+
+  it('invokes onHttpError(401) and rejects when refreshToken returns null', async () => {
+    const refreshToken = vi.fn(async () => null);
+    const onHttpError = vi.fn();
+
+    const fetchMock = vi.fn(async () => {
+      return new Response(JSON.stringify({ message: 'Unauthorized' }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const client = createVexaClient({
+      baseUrl: 'https://api.vexa.test',
+      getToken: () => 'expired-token',
+      refreshToken,
+      onHttpError
+    });
+
+    await expect(client.http.get('/orders')).rejects.toBeInstanceOf(VexaValidationError);
+    expect(refreshToken).toHaveBeenCalledTimes(1);
+    expect(onHttpError).toHaveBeenCalledTimes(1);
+    expect(onHttpError).toHaveBeenCalledWith(401, 'Unauthorized', '/api/orders');
   });
 });

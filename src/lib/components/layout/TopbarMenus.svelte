@@ -3,7 +3,7 @@
   import { vexaClient } from '#lib/sdk/instance';
   import { tenantStore } from '#lib/stores/tenant.svelte';
   import { dialog } from '#lib/stores/dialog.svelte';
-  import { Bell, CreditCard, LogOut, Palette, Settings, User } from '@lucide/svelte';
+  import { Bell, CreditCard, Lock, LogOut, Palette, Settings, User } from '@lucide/svelte';
 
   let { onNavigate }: { onNavigate: (to: string) => void } = $props();
 
@@ -29,6 +29,14 @@
     notifOpen = false;
     profileOpen = false;
     onNavigate(to);
+  };
+
+  const lockSession = () => {
+    notifOpen = false;
+    profileOpen = false;
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('vexa:session-lock'));
+    }
   };
 
   $effect(() => {
@@ -182,6 +190,13 @@
         onclick={() => go('/pages/billing')}
       >
         <CreditCard size={14} /> Billing &amp; Usage
+      </button>
+      <button
+        type="button"
+        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
+        onclick={lockSession}
+      >
+        <Lock size={14} /> Lock Screen
       </button>
       <div class="border-border my-1 border-t"></div>
       <button
