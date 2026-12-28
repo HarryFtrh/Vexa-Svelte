@@ -1,31 +1,40 @@
 <script lang="ts">
-  import { ShieldAlert } from '@lucide/svelte';
-  import { VErrorPage } from '#lib/components/ui';
+  import { goto } from '$app/navigation';
+  import { withBase } from '#lib/utils/paths';
+  import { abilityStore } from '#lib/stores/ability.svelte';
+  import { dialog } from '#lib/stores/dialog.svelte';
+  import { VButton, VErrorPage } from '#lib/components/ui';
 
-  const goBack = () => {
-    window.history.back();
+  const requestAccess = () => {
+    dialog.alert({
+      title: 'Access request sent',
+      description: 'A workspace administrator has been notified to review your request.',
+      tone: 'success'
+    });
   };
 </script>
 
 <VErrorPage
   code="403"
-  badge="Forbidden"
-  tone="danger"
-  illustration="/illustrations/error-403.webp"
-  illustrationAlt="Restricted access illustration"
-  title="Access denied"
-  description="You don't have permission to view this page. Contact your administrator if you think this is a mistake."
+  actionLabel=""
+  title="You don't have access to this page"
+  description="This area is limited to Admin and Finance roles. Ask a workspace admin to grant access."
 >
-  {#snippet icon()}
-    <ShieldAlert size={13} strokeWidth={2} />
-  {/snippet}
+  <div
+    class="border-border text-secondary flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-xs"
+  >
+    <span>Signed in as <strong class="text-foreground">harry@vexa.dev</strong></span>
+    <span>Role: <strong class="text-foreground">{abilityStore.activeRoleName || 'Viewer'}</strong></span>
+  </div>
+
   {#snippet actions()}
-    <button
-      type="button"
-      class="vexa-table-row border-border cursor-pointer rounded-lg border px-4 py-2.5 text-xs font-semibold"
-      onclick={goBack}
-    >
-      Go back
-    </button>
+    <VButton variant="primary" size="md" onclick={requestAccess}>Request access</VButton>
+    <VButton variant="secondary" size="md" onclick={() => goto(withBase('/auth/login'))}>
+      Switch account
+    </VButton>
+  {/snippet}
+
+  {#snippet footer()}
+    <a href={withBase('/dashboard')} class="hover:underline">Back to dashboard</a>
   {/snippet}
 </VErrorPage>

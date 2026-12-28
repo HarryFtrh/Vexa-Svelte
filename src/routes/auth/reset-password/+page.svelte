@@ -4,7 +4,7 @@
   import { VexaValidationError } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
   import { validateResetPassword } from '#lib/utils/validation';
-  import { CheckCircle2, KeyRound } from '@lucide/svelte';
+  import { CheckCircle2 } from '@lucide/svelte';
   import { VAlert, VAuthShell, VButton, VInput } from '#lib/components/ui';
 
   let email = $state('harry@vexa.dev');
@@ -71,23 +71,19 @@
 
 <VAuthShell
   title="Set new password"
-  subtitle="Minimum 8 characters with uppercase, number, and symbol"
+  subtitle="Minimum 8 characters with uppercase, number, and symbol."
   brandLabel="Vexa"
 >
-  {#snippet logoIcon()}
-    <KeyRound size={17} />
-  {/snippet}
-
   {#if errorMsg}
     <VAlert variant="danger" description={errorMsg} />
   {/if}
 
   <form class="space-y-4" novalidate onsubmit={submitReset}>
-    <VInput bind:value={email} label="Account Email" type="email" floating required />
+    <VInput bind:value={email} label="Account Email" type="email" autocomplete="email" floating required />
 
     <div class="space-y-2.5">
       <div
-        class="border-border/80 bg-subtle/70 flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs"
+        class="border-border bg-subtle/60 flex items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-xs"
       >
         <div class="flex min-w-0 items-center gap-2">
           <CheckCircle2 size={14} class="text-success shrink-0" />
@@ -113,6 +109,8 @@
         bind:value={password}
         label="New Password (min. 8 chars)"
         type="password"
+        revealable
+        autocomplete="new-password"
         floating
         required
         error={fieldErrors.password}
@@ -140,16 +138,18 @@
       bind:value={passwordConfirmation}
       label="Confirm New Password"
       type="password"
+      revealable
+      autocomplete="new-password"
       floating
       required
       error={fieldErrors.password_confirmation}
     />
     <VButton type="submit" variant="primary" size="lg" block {loading}>
-      {loading ? 'Updating password...' : 'Reset Password'}
+      {loading ? 'Updating password...' : 'Reset password'}
     </VButton>
   </form>
 
   {#snippet footer()}
-    <a href={withBase('/auth/login')} class="text-primary font-semibold hover:underline">Back to sign in</a>
+    <a href={withBase('/auth/login')} class="text-primary font-medium hover:underline">Back to sign in</a>
   {/snippet}
 </VAuthShell>

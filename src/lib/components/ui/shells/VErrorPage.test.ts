@@ -7,28 +7,26 @@ const actionsSnippet = createRawSnippet(() => ({
   render: () => '<button type="button">Try again</button>'
 }));
 
+const footerSnippet = createRawSnippet(() => ({
+  render: () => '<a href="mailto:support@vexa.dev">Contact support</a>'
+}));
+
 describe('VErrorPage', () => {
-  it('renders status code, editorial illustration, copy, and action controls', () => {
+  it('renders status code, calm copy, action controls, and optional footer', () => {
     render(VErrorPage, {
       props: {
         code: '500',
-        badge: 'Server Error',
-        tone: 'danger',
-        illustration: '/illustrations/error-500.webp',
-        illustrationAlt: 'Server error illustration',
-        title: 'Internal server error',
-        description: 'Something went wrong on our end. Please try again in a moment.',
-        actions: actionsSnippet
+        title: 'Something went wrong',
+        description: 'An unexpected error happened on our side. It has been logged automatically.',
+        actions: actionsSnippet,
+        footer: footerSnippet
       }
     });
 
     expect(screen.getByText('500')).toBeTruthy();
-    expect(screen.getByText('Server Error')).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Internal server error');
-    expect(screen.getByAltText('Server error illustration').getAttribute('src')).toBe(
-      '/illustrations/error-500.webp'
-    );
-    expect(screen.getByRole('link', { name: /Back to Dashboard/ })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Something went wrong');
+    expect(screen.getByRole('link', { name: /Back to dashboard/ })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Contact support' })).toBeTruthy();
   });
 });

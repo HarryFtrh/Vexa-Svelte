@@ -1,21 +1,18 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { ArrowLeft, Command } from '@lucide/svelte';
+  import { Command, Moon, Sun } from '@lucide/svelte';
+  import { themeStore } from '#lib/stores/theme.svelte';
   import { withBase } from '#lib/utils/paths';
 
   let {
     code,
-    badge = '',
     title,
     description,
-    illustration = '',
-    illustrationAlt = '',
-    tone = 'primary',
-    actionLabel = 'Back to Dashboard',
+    actionLabel = 'Back to dashboard',
     actionTo = '/dashboard',
-    icon,
     children,
-    actions
+    actions,
+    footer
   }: {
     code: string;
     badge?: string;
@@ -29,102 +26,73 @@
     icon?: Snippet;
     children?: Snippet;
     actions?: Snippet;
+    footer?: Snippet;
   } = $props();
 
-  const toneClassMap: Record<'primary' | 'warning' | 'danger', string> = {
-    primary: 'bg-primary-soft text-primary',
-    warning: 'bg-warning-soft text-warning',
-    danger: 'bg-danger-soft text-danger'
-  };
-
-  let toneClass = $derived(toneClassMap[tone]);
+  let isDark = $derived(themeStore.config.mode === 'dark');
 </script>
 
-<div class="bg-body text-foreground flex min-h-screen flex-col items-center justify-center p-6 sm:p-10">
-  <div class="vexa-page-enter w-full max-w-4xl space-y-5">
-    <!-- Quiet Top Brand Bar -->
-    <div class="flex items-center justify-between px-1">
-      <a href={withBase('/dashboard')} class="inline-flex items-center gap-2.5">
-        <span
-          class="bg-primary-gradient text-primary-foreground shadow-brand flex h-8 w-8 items-center justify-center rounded-xl"
-        >
-          <Command size={15} />
-        </span>
-        <span class="text-sm font-bold tracking-tight">Vexa</span>
-      </a>
-      <span
-        class="border-border/80 bg-card/80 text-muted rounded-full border px-3 py-1 font-mono text-[11px] backdrop-blur-sm"
-      >
-        HTTP {code}{#if badge}
-          &middot; {badge}{/if}
-      </span>
+<div
+  class="bg-body text-foreground relative flex min-h-screen flex-col items-center justify-center px-6 py-10"
+>
+  <a
+    href={withBase('/dashboard')}
+    class="vexa-focus-ring absolute top-5 left-6 inline-flex items-center gap-2 rounded-lg"
+  >
+    <span class="bg-primary text-primary-foreground grid h-7 w-7 place-items-center rounded-lg">
+      <Command size={15} />
+    </span>
+    <span class="text-[15px] font-bold tracking-tight">Vexa</span>
+  </a>
+
+  <button
+    type="button"
+    class="vexa-btn-press vexa-focus-ring text-muted hover:bg-subtle hover:text-foreground absolute top-5 right-5 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors"
+    aria-label="Toggle color theme"
+    title={`Theme: ${themeStore.config.mode}`}
+    onclick={() => themeStore.cycleMode()}
+  >
+    {#if isDark}
+      <Sun size={17} />
+    {:else}
+      <Moon size={17} />
+    {/if}
+  </button>
+
+  <div class="vexa-page-enter w-full max-w-[440px] space-y-5 text-center">
+    <p class="font-mono-num text-muted text-[56px] leading-none font-bold tracking-tight opacity-55">
+      {code}
+    </p>
+
+    <div>
+      <h1 class="text-[22px] font-semibold tracking-tight">{title}</h1>
+      <p class="text-secondary mt-1.5 text-[13px] leading-relaxed">{description}</p>
     </div>
 
-    <!-- Editorial 2-Column Studio Card -->
-    <div class="vexa-card grid grid-cols-1 overflow-hidden rounded-2xl shadow-xl md:grid-cols-12">
-      <!-- Left Artwork Panel -->
-      <div
-        class="border-border/70 bg-subtle/70 relative flex items-center justify-center border-b md:col-span-6 md:border-r md:border-b-0"
-      >
-        {#if illustration}
-          <img
-            src={withBase(illustration)}
-            alt={illustrationAlt || title}
-            class="aspect-[4/3] h-full w-full object-cover"
-          />
-        {:else if icon}
-          <div class="flex flex-col items-center justify-center p-12">
-            <div class="flex h-16 w-16 items-center justify-center rounded-2xl {toneClass}">
-              {@render icon()}
-            </div>
-          </div>
-        {/if}
-      </div>
+    {#if children}
+      {@render children()}
+    {/if}
 
-      <!-- Right Copy & Actions Panel -->
-      <div class="flex flex-col justify-center p-8 sm:p-10 md:col-span-6">
-        {#if badge}
-          <div
-            class="inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold {toneClass}"
+    {#if actionLabel || actions}
+      <div class="flex flex-wrap justify-center gap-2.5">
+        {#if actionLabel}
+          <a
+            href={withBase(actionTo)}
+            class="vexa-btn-primary vexa-btn-press vexa-focus-ring inline-flex h-10 items-center justify-center rounded-lg px-4 text-[13px] font-semibold"
           >
-            {#if icon}
-              {@render icon()}
-            {/if}
-            <span>{badge}</span>
-          </div>
+            {actionLabel}
+          </a>
         {/if}
-
-        <p
-          class="font-mono-num text-foreground mt-4 text-5xl leading-none font-extrabold tracking-tight sm:text-6xl"
-        >
-          {code}
-        </p>
-        <h1 class="text-foreground mt-3 text-xl font-bold tracking-tight">{title}</h1>
-        <p class="text-secondary mt-2 text-sm leading-relaxed">
-          {description}
-        </p>
-
-        {#if children}
-          {@render children()}
-        {/if}
-
-        {#if actionLabel || actions}
-          <div class="mt-7 flex flex-wrap items-center gap-2.5">
-            {#if actionLabel}
-              <a
-                href={withBase(actionTo)}
-                class="vexa-btn-primary vexa-btn-press vexa-focus-ring inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-semibold"
-              >
-                <ArrowLeft size={14} />
-                {actionLabel}
-              </a>
-            {/if}
-            {#if actions}
-              {@render actions()}
-            {/if}
-          </div>
+        {#if actions}
+          {@render actions()}
         {/if}
       </div>
-    </div>
+    {/if}
+
+    {#if footer}
+      <div class="text-primary text-xs font-medium">
+        {@render footer()}
+      </div>
+    {/if}
   </div>
 </div>
