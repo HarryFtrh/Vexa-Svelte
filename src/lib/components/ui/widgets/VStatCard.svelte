@@ -49,7 +49,7 @@
         })
         .join(' ');
     }
-    if (!delta) return '';
+    if (!/^[+-]/.test(delta.trim())) return '';
     const base = trend === 'down' ? [6, 9, 8, 15, 13, 20, 24] : [22, 19, 21, 13, 15, 7, 4];
     const offset = (label.length % 3) - 1;
     return base
