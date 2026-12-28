@@ -259,13 +259,12 @@
       >
         <div class="border-border divide-y rounded-lg border">
           {#each sessions as s (s.id)}
-            {@const DeviceIcon = s.icon}
             <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
               <div class="flex items-center gap-3">
                 <div
                   class="border-border bg-subtle text-primary flex h-9 w-9 items-center justify-center rounded-lg border"
                 >
-                  <DeviceIcon size={16} />
+                  <s.icon size={16} />
                 </div>
                 <div>
                   <div class="flex items-center gap-2">

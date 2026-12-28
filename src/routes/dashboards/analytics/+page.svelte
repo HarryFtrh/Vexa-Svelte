@@ -51,6 +51,7 @@
   let range = $state<RangeKey>('7D');
 
   let current = $derived(ANALYTICS_DATA.ranges[range]);
+  let currentKpis = $derived(current.kpis.map((kpi, idx) => ({ ...kpi, Icon: kpiIcons[idx] })));
 
   const activityFeed = [
     {
@@ -228,8 +229,7 @@
   {/if}
 
   <div class="vexa-stagger vexa-auto-grid gap-4">
-    {#each current.kpis as kpi, kIdx (kpi.label)}
-      {@const KpiIcon = kpiIcons[kIdx]}
+    {#each currentKpis as kpi, kIdx (kpi.label)}
       <div
         class="{kIdx === 0
           ? 'vexa-card-hero'
@@ -242,7 +242,7 @@
                 ? 'bg-primary text-primary-foreground'
                 : 'bg-primary-soft text-primary'}"
             >
-              <KpiIcon size={14} />
+              <kpi.Icon size={14} />
             </span>
             <span class="text-secondary text-xs font-medium">{kpi.label}</span>
           </div>

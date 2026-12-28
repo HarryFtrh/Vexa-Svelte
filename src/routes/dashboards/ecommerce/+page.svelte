@@ -13,6 +13,7 @@
   import { ShoppingBag, DollarSign, PackageCheck, Repeat } from '@lucide/svelte';
 
   const kpiIcons = [DollarSign, ShoppingBag, PackageCheck, Repeat];
+  const statItems = ECOMMERCE_DATA.stats.map((s, idx) => ({ ...s, Icon: kpiIcons[idx % kpiIcons.length] }));
 
   type OrderFilter = 'All' | 'Delivered' | 'Shipped' | 'Processing';
   let orderFilter = $state<OrderFilter>('All');
@@ -98,10 +99,9 @@
   </VPageHeader>
 
   <div class="vexa-auto-grid gap-4">
-    {#each ECOMMERCE_DATA.stats as s, idx}
-      {@const KpiIcon = kpiIcons[idx % kpiIcons.length]}
+    {#each statItems as s, idx}
       <VStatCard label={s.label} value={s.value} delta={s.delta} hero={idx === 0}>
-        {#snippet icon()}<KpiIcon size={14} />{/snippet}
+        {#snippet icon()}<s.Icon size={14} />{/snippet}
       </VStatCard>
     {/each}
   </div>

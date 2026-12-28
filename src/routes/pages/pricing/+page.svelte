@@ -4,7 +4,7 @@
   import VBadge from '#lib/components/ui/primitives/VBadge.svelte';
   import VButton from '#lib/components/ui/primitives/VButton.svelte';
   import VSwitch from '#lib/components/ui/primitives/VSwitch.svelte';
-  import { Check, Sparkles } from '@lucide/svelte';
+  import { Check } from '@lucide/svelte';
 
   let annual = $state(true);
 
@@ -24,12 +24,6 @@
 
 <div class="vexa-page-enter space-y-8">
   <div class="mx-auto max-w-xl space-y-3 pt-2 text-center">
-    <div
-      class="border-border bg-card text-secondary inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium"
-    >
-      <Sparkles class="text-primary" size={12} />
-      Transparent SaaS Licensing
-    </div>
     <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Pricing Plans</h1>
     <p class="text-secondary text-xs sm:text-sm">
       All plans include full SvelteKit + Svelte 5 source access, semantic design tokens, and lifetime updates.

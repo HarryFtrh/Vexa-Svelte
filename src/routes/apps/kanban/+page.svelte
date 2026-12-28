@@ -15,6 +15,10 @@
   let detailOpen = $state(false);
   let activeTask = $state<{ colIdx: number; task: KanbanTask } | null>(null);
 
+  const animateList = (el: HTMLElement) => {
+    autoAnimate(el, { duration: 180 });
+  };
+
   const openTaskDetail = (colIdx: number, task: KanbanTask) => {
     activeTask = { colIdx, task };
     detailOpen = true;
@@ -146,7 +150,7 @@
           <VBadge variant="neutral">{col.tasks.length}</VBadge>
         </div>
 
-        <div use:autoAnimate={{ duration: 180 }} class="flex-1 space-y-2.5">
+        <div {@attach animateList} class="flex-1 space-y-2.5">
           {#each col.tasks as task (task.id)}
             <div
               role="button"
@@ -277,8 +281,11 @@
     {/if}
     {#snippet footer()}
       {#if activeTask}
-        {@const current = activeTask}
-        <VButton variant="danger" size="sm" onclick={() => deleteTask(current.colIdx, current.task.id)}>
+        <VButton
+          variant="danger"
+          size="sm"
+          onclick={() => activeTask && deleteTask(activeTask.colIdx, activeTask.task.id)}
+        >
           Delete
         </VButton>
         <VButton variant="primary" size="sm" onclick={saveTask}>Save Changes</VButton>

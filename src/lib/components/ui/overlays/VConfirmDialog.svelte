@@ -51,7 +51,7 @@
 
 {#if open}
   <div
-    use:portal
+    {@attach portal()}
     role="alertdialog"
     aria-modal="true"
     aria-labelledby={titleId}

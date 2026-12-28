@@ -113,7 +113,7 @@
   {/key}
 {/if}
 
-<div class="text-foreground flex min-h-screen">
+<div class="text-foreground flex min-h-dvh">
   {#if navigationStore.mobileMenuOpen}
     <button
       type="button"

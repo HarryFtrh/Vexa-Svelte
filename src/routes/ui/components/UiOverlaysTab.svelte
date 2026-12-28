@@ -13,7 +13,7 @@
     VStatusBar,
     VTooltip
   } from '#lib/components/ui';
-  import { ChevronDown, Sparkles } from '@lucide/svelte';
+  import { ChevronDown } from '@lucide/svelte';
 
   let confirmOpen = $state(false);
   const dropdownItems = [
@@ -119,9 +119,7 @@
         </VButton>
       </div>
       <div class="flex flex-wrap gap-2">
-        <VButton size="sm" onclick={runConfirmDialog}>
-          <Sparkles size={13} /> Confirm Dialog
-        </VButton>
+        <VButton size="sm" onclick={runConfirmDialog}>Confirm Dialog</VButton>
         <VButton variant="secondary" size="sm" onclick={runPromptDialog}>Prompt Dialog</VButton>
         <VButton variant="danger" size="sm" onclick={runDangerDialog}>Typed Guard</VButton>
         <VButton variant="ghost" size="sm" onclick={() => toast.success('Changes saved')}>

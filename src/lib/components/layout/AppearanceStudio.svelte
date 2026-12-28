@@ -9,7 +9,7 @@
   } from '#lib/utils/theme';
   import { themeStore } from '#lib/stores/theme.svelte';
   import { VBadge, VButton, VCard, VProgress } from '../ui';
-  import { Check, Palette, RotateCcw, Sparkles } from '@lucide/svelte';
+  import { Check, Palette, RotateCcw } from '@lucide/svelte';
 
   let theme = $derived(themeStore.config);
 
@@ -293,9 +293,7 @@
     <div class="vexa-card-hero flex flex-col justify-between gap-4 p-5 lg:col-span-5">
       <div class="space-y-3">
         <div class="flex items-center justify-between">
-          <VBadge variant="primary" solid>
-            <Sparkles size={11} class="mr-1 inline" /> Live Preview
-          </VBadge>
+          <VBadge variant="primary" solid>Live Preview</VBadge>
           <span class="text-muted font-mono text-[11px]">
             {theme.mode} · {theme.customColor || theme.preset}
           </span>

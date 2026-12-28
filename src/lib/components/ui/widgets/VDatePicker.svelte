@@ -344,7 +344,7 @@
       <div class="border-border flex flex-wrap gap-1 border-b pb-2.5">
         <button
           type="button"
-          class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
+          class="hover:bg-subtle/80 hover:text-foreground bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium transition-colors"
           onclick={() => applyPreset(0)}
         >
           {mode === 'year' ? 'This Year' : mode === 'month' ? 'This Month' : 'Today'}
@@ -352,21 +352,21 @@
         {#if mode === 'range'}
           <button
             type="button"
-            class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
+            class="hover:bg-subtle/80 hover:text-foreground bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium transition-colors"
             onclick={() => applyPreset(6)}
           >
             7D
           </button>
           <button
             type="button"
-            class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
+            class="hover:bg-subtle/80 hover:text-foreground bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium transition-colors"
             onclick={() => applyPreset(29)}
           >
             30D
           </button>
           <button
             type="button"
-            class="vexa-table-row bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium"
+            class="hover:bg-subtle/80 hover:text-foreground bg-subtle cursor-pointer rounded px-2 py-1 text-[11px] font-medium transition-colors"
             onclick={() => applyPreset('month')}
           >
             This Month

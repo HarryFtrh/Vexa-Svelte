@@ -40,6 +40,10 @@
     estimateSize: () => 40,
     overscan: 8
   });
+
+  let virtualRows = $derived(
+    $virtualizer.getVirtualItems().map((vRow) => ({ vRow, item: rows[vRow.index]! }))
+  );
 </script>
 
 <VCard
@@ -48,8 +52,7 @@
 >
   <div bind:this={scrollEl} class="border-border bg-subtle h-[300px] overflow-auto rounded-lg border">
     <div class="relative w-full" style="height: {$virtualizer.getTotalSize()}px">
-      {#each $virtualizer.getVirtualItems() as vRow (vRow.key)}
-        {@const item = rows[vRow.index]!}
+      {#each virtualRows as { vRow, item } (vRow.key)}
         <div
           class="vexa-table-row border-border absolute top-0 left-0 flex w-full items-center justify-between border-b px-3.5 text-xs"
           style="height: {vRow.size}px; transform: translateY({vRow.start}px)"

@@ -263,11 +263,10 @@
     {/if}
     {#snippet footer()}
       {#if selectedFile}
-        {@const current = selectedFile}
-        <VButton variant="secondary" size="sm" onclick={() => renameFile(current)}>
+        <VButton variant="secondary" size="sm" onclick={() => selectedFile && renameFile(selectedFile)}>
           <Pencil size={13} /> Rename
         </VButton>
-        <VButton variant="danger" size="sm" onclick={() => deleteFile(current)}>
+        <VButton variant="danger" size="sm" onclick={() => selectedFile && deleteFile(selectedFile)}>
           <Trash2 size={13} /> Delete
         </VButton>
       {/if}

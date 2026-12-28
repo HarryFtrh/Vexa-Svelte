@@ -14,6 +14,7 @@
   let txFilter = $state<TxFilter>('All');
   const tabs: TabKey[] = ['Pipeline', 'Closed', 'Expansion', 'Churn'];
   const kpiIcons = [Wallet, TrendingUp, Target, Activity];
+  const kpiItems = CRM_DATA.metrics.map((m, idx) => ({ ...m, Icon: kpiIcons[idx % kpiIcons.length] }));
   const timelineDotClass: Record<string, string> = {
     primary: 'bg-primary',
     success: 'bg-success',
@@ -87,7 +88,7 @@
     {#snippet actions()}
       <a
         href={withBase('/apps/invoice')}
-        class="vexa-table-row border-border bg-card rounded-md border px-3 py-1.5 text-xs font-medium"
+        class="hover:bg-subtle border-border bg-card rounded-md border px-3 py-1.5 text-xs font-medium transition-colors"
       >
         Billing Ledger
       </a>
@@ -101,8 +102,7 @@
   </VPageHeader>
 
   <div class="vexa-auto-grid gap-4">
-    {#each CRM_DATA.metrics as m, idx}
-      {@const KpiIcon = kpiIcons[idx % kpiIcons.length]}
+    {#each kpiItems as m, idx}
       <VStatCard
         label={m.label}
         value={m.value}
@@ -111,7 +111,7 @@
         trend={m.trend}
         hero={idx === 0}
       >
-        {#snippet icon()}<KpiIcon size={14} />{/snippet}
+        {#snippet icon()}<m.Icon size={14} />{/snippet}
       </VStatCard>
     {/each}
   </div>

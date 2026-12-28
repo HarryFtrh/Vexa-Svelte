@@ -54,14 +54,6 @@
     { key: 'actions', label: 'Actions', align: 'right' as const }
   ];
 
-  const roleIcon = (role: UserRecord['role']) => {
-    if (role === 'Admin') return Shield;
-    if (role === 'Editor') return PenTool;
-    if (role === 'Author') return Feather;
-    if (role === 'Maintainer') return Wrench;
-    return User;
-  };
-
   const roleAccentClass = (role: UserRecord['role']) => {
     if (role === 'Admin') return 'text-primary';
     if (role === 'Editor') return 'text-info';
@@ -291,11 +283,20 @@
           </div>
         </div>
       {:else if column.key === 'role'}
-        {@const RoleIcon = roleIcon(row.role)}
         <span
           class="border-border bg-subtle inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] font-medium"
         >
-          <RoleIcon size={12} class={roleAccentClass(row.role)} />
+          {#if row.role === 'Admin'}
+            <Shield size={12} class={roleAccentClass(row.role)} />
+          {:else if row.role === 'Editor'}
+            <PenTool size={12} class={roleAccentClass(row.role)} />
+          {:else if row.role === 'Author'}
+            <Feather size={12} class={roleAccentClass(row.role)} />
+          {:else if row.role === 'Maintainer'}
+            <Wrench size={12} class={roleAccentClass(row.role)} />
+          {:else}
+            <User size={12} class={roleAccentClass(row.role)} />
+          {/if}
           {row.role}
         </span>
       {:else if column.key === 'plan'}

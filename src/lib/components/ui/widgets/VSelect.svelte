@@ -177,18 +177,19 @@
       {/if}
       <div class="max-h-56 overflow-y-auto">
         {#each filtered as opt (String(opt.value))}
-          {@const selected = String(opt.value) === String(value)}
           <button
             type="button"
             role="option"
-            aria-selected={selected}
-            class="vexa-table-row flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition {selected
+            aria-selected={String(opt.value) === String(value)}
+            class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition-colors {String(
+              opt.value
+            ) === String(value)
               ? 'bg-primary-soft text-primary font-semibold'
-              : 'text-foreground'}"
+              : 'text-foreground hover:bg-subtle'}"
             onclick={() => selectOpt(opt.value)}
           >
             <span class="truncate">{opt.label}</span>
-            {#if selected}
+            {#if String(opt.value) === String(value)}
               <Check size={13} class="shrink-0" />
             {/if}
           </button>

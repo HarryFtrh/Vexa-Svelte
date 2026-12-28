@@ -107,7 +107,7 @@
     <div class="flex items-center gap-1">
       <button
         type="button"
-        class="vexa-table-row border-border text-secondary inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium disabled:opacity-40"
+        class="hover:bg-subtle hover:text-foreground border-border text-secondary inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors disabled:opacity-40"
         disabled={isEmpty || disabled}
         onclick={undo}
       >
@@ -115,7 +115,7 @@
       </button>
       <button
         type="button"
-        class="vexa-table-row border-border text-secondary inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium disabled:opacity-40"
+        class="hover:bg-subtle hover:text-foreground border-border text-secondary inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors disabled:opacity-40"
         disabled={isEmpty || disabled}
         onclick={clear}
       >
@@ -123,7 +123,7 @@
       </button>
       <button
         type="button"
-        class="vexa-table-row border-border text-secondary inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium disabled:opacity-40"
+        class="hover:bg-subtle hover:text-foreground border-border text-secondary inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors disabled:opacity-40"
         disabled={isEmpty || disabled}
         onclick={downloadPng}
       >

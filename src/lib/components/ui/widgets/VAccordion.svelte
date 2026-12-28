@@ -37,21 +37,20 @@
 
 <div class="space-y-2">
   {#each items as item, idx (item.id ?? item.title)}
-    {@const expanded = isOpen(idx)}
     <div class="border-border bg-card overflow-hidden rounded-lg border transition-colors">
       <button
         type="button"
-        aria-expanded={expanded}
-        class="vexa-table-row flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs font-semibold"
+        aria-expanded={isOpen(idx)}
+        class="hover:bg-subtle flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs font-semibold transition-colors"
         onclick={() => toggle(idx)}
       >
         <span>{item.title}</span>
         <ChevronDown
           size={15}
-          class="shrink-0 transition-transform duration-200 {expanded ? 'rotate-180' : ''} text-muted"
+          class="shrink-0 transition-transform duration-200 {isOpen(idx) ? 'rotate-180' : ''} text-muted"
         />
       </button>
-      <div class="vexa-nav-accordion" data-open={expanded ? 'true' : 'false'}>
+      <div class="vexa-nav-accordion" data-open={isOpen(idx) ? 'true' : 'false'}>
         <div>
           <div class="border-border text-secondary border-t px-3.5 py-2.5 text-xs leading-relaxed">
             {item.content}

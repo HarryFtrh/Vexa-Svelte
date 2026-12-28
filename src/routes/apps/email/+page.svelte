@@ -107,7 +107,6 @@
     </VButton>
     <div class="space-y-1 text-xs">
       {#each folders as f (f.id)}
-        {@const FolderIcon = f.icon}
         <button
           type="button"
           class="vexa-btn-press flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 font-medium {folder ===
@@ -119,7 +118,7 @@
             selected = null;
           }}
         >
-          <FolderIcon size={15} />
+          <f.icon size={15} />
           {f.label}
         </button>
       {/each}

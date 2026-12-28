@@ -46,7 +46,7 @@
 </script>
 
 <div
-  class="vexa-page-enter vexa-card grid grid-cols-1 overflow-hidden lg:h-[calc(100vh-160px)] lg:min-h-[540px] lg:grid-cols-12"
+  class="vexa-page-enter vexa-card grid grid-cols-1 overflow-hidden lg:h-[calc(100dvh-160px)] lg:min-h-[540px] lg:grid-cols-12"
 >
   <div
     class="border-border flex max-h-[240px] flex-col border-b lg:col-span-3 lg:max-h-none lg:border-r lg:border-b-0"

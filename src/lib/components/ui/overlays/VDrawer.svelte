@@ -50,7 +50,7 @@
 
 {#if open}
   <div
-    use:portal
+    {@attach portal()}
     role="dialog"
     aria-modal="true"
     aria-labelledby={titleId}

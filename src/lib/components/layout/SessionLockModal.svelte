@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { withBase } from '#lib/utils/paths';
   import { trapFocus } from '#lib/utils/focusTrap';
+  import { portal } from '#lib/utils/portal';
   import { VButton, VInput } from '#lib/components/ui';
   import { Lock, LogOut } from '@lucide/svelte';
 
@@ -51,6 +52,7 @@
 
 {#if open}
   <div
+    {@attach portal()}
     role="dialog"
     aria-modal="true"
     aria-labelledby="vexa-session-lock-title"

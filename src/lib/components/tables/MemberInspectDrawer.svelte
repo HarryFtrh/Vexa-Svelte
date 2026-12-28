@@ -32,6 +32,7 @@
   };
 
   const statusOptions: UserRecord['status'][] = ['Active', 'Pending', 'Inactive'];
+  let RoleIcon = $derived(user ? roleIcon(user.role) : User);
 </script>
 
 <VDrawer
@@ -40,7 +41,6 @@
   description="Quick-inspect row details and live status controls."
 >
   {#if user}
-    {@const RoleIcon = roleIcon(user.role)}
     <div class="space-y-5">
       <div class="border-border bg-subtle flex items-center gap-3.5 rounded-xl border p-4">
         <VAvatar initials={user.initials} color={user.avatarBg} size="lg" />

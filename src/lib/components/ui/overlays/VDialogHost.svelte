@@ -65,9 +65,8 @@
 <svelte:window onkeydown={handleKeydown} />
 
 {#if active}
-  {@const IconComp = iconMeta.icon}
   <div
-    use:portal
+    {@attach portal()}
     class="vexa-backdrop-in fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4 backdrop-blur-[3px]"
     role="alertdialog"
     aria-modal="true"
@@ -99,7 +98,7 @@
       <div
         class="vexa-swal-icon mx-auto flex h-16 w-16 items-center justify-center rounded-full ring-8 {iconMeta.ringClass}"
       >
-        <IconComp size={30} strokeWidth={2.25} />
+        <iconMeta.icon size={30} strokeWidth={2.25} />
       </div>
 
       <h3
