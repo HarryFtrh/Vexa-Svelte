@@ -157,7 +157,7 @@
           <div class="flex items-center gap-2">
             <h1 class="text-base font-bold tracking-tight">Create New Invoice</h1>
             <span
-              class="font-mono-num bg-primary-soft text-primary rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+              class="font-mono-num bg-primary-soft text-primary rounded-md px-2 py-0.5 text-[11px] font-semibold"
             >
               {nextInvoiceNumber}
             </span>
@@ -459,7 +459,7 @@
           </div>
         </div>
         <span
-          class="font-mono-num bg-primary-soft text-primary rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+          class="font-mono-num bg-primary-soft text-primary rounded-md px-2 py-0.5 text-[11px] font-semibold"
         >
           {filtered.length} invoices
         </span>

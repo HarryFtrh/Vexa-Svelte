@@ -22,7 +22,7 @@
       <h1 class="text-lg font-bold tracking-tight sm:text-xl">{title}</h1>
       {#if badge}
         <span
-          class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium {live
+          class="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-medium {live
             ? 'bg-success-soft text-success'
             : 'bg-primary-soft text-primary'}"
         >

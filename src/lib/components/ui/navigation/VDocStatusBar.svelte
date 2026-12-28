@@ -59,7 +59,7 @@
       {#each steps as step, idx (step.key)}
         <li class="flex items-center gap-1.5 text-xs">
           <span
-            class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium transition-colors {stepState(
+            class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium transition-colors {stepState(
               idx
             ) === 'done'
               ? 'bg-success-soft text-success'
