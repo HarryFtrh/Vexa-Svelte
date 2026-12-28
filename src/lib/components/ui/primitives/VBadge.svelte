@@ -25,16 +25,16 @@
   };
 
   const SOFT_CLASSES: Record<string, string> = {
-    primary: 'border border-primary/24 bg-primary-soft text-primary',
-    success: 'border border-success/24 bg-success-soft text-success',
-    warning: 'border border-warning/24 bg-warning-soft text-warning',
-    danger: 'border border-danger/24 bg-danger-soft text-danger',
-    info: 'border border-info/24 bg-info-soft text-info'
+    primary: 'bg-primary-soft text-primary',
+    success: 'bg-success-soft text-success',
+    warning: 'bg-warning-soft text-warning',
+    danger: 'bg-danger-soft text-danger',
+    info: 'bg-info-soft text-info'
   };
 
   let variantClass = $derived(
     variant === 'neutral'
-      ? 'border border-border bg-subtle text-secondary'
+      ? 'bg-subtle text-secondary'
       : solid
         ? (SOLID_CLASSES[variant] ?? SOLID_CLASSES.primary)
         : (SOFT_CLASSES[variant] ?? SOFT_CLASSES.primary)
@@ -43,7 +43,7 @@
 
 <span
   class={cn(
-    'text-2xs inline-flex items-center gap-1 rounded-full px-2 py-0.5 leading-4 font-medium whitespace-nowrap',
+    'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap',
     variantClass,
     className
   )}
