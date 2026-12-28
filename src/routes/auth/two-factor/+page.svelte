@@ -4,7 +4,6 @@
   import { VexaValidationError } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
   import { validateTwoFactor } from '#lib/utils/validation';
-  import { ShieldCheck } from '@lucide/svelte';
   import { VAlert, VAuthShell, VButton, VCopyButton, VInput, VOtpInput, VQrCode } from '#lib/components/ui';
 
   const TOTP_SECRET = 'JBSWY3DPEHPK3PXP';
@@ -45,25 +44,21 @@
 </script>
 
 <VAuthShell
-  title="Two-Factor Authentication"
+  title="Two-factor authentication"
   subtitle={useRecovery
     ? 'Enter one of your emergency 10-character recovery codes to regain access.'
     : 'Open your authenticator app and enter the 6-digit RFC 6238 TOTP code.'}
   brandLabel="Vexa"
 >
-  {#snippet logoIcon()}
-    <ShieldCheck size={17} />
-  {/snippet}
-
   {#if errorMsg}
     <VAlert variant="danger" description={errorMsg} />
   {/if}
 
   {#if !useRecovery}
-    <div class="border-border/80 bg-card flex flex-col items-center gap-3.5 rounded-2xl border p-5 shadow-xs">
+    <div class="border-border bg-body/60 flex flex-col items-center gap-3.5 rounded-xl border p-5">
       <VQrCode value={`otpauth://totp/Vexa:harry@vexa.dev?secret=${TOTP_SECRET}&issuer=Vexa`} size={132} />
       <div
-        class="border-border/70 bg-subtle/70 flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2"
+        class="border-border bg-card flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-2"
       >
         <div class="min-w-0">
           <p class="text-muted text-[10px] font-medium tracking-wider uppercase">Setup Secret Key</p>
@@ -90,7 +85,7 @@
       />
     {/if}
     <VButton type="submit" variant="primary" size="lg" block {loading}>
-      {loading ? 'Verifying...' : 'Verify & Continue'}
+      {loading ? 'Verifying...' : 'Verify & continue'}
     </VButton>
   </form>
 
@@ -98,7 +93,7 @@
     <div class="flex items-center justify-between">
       <button
         type="button"
-        class="text-primary cursor-pointer font-semibold hover:underline"
+        class="text-primary cursor-pointer font-medium hover:underline"
         onclick={() => {
           useRecovery = !useRecovery;
           errorMsg = '';

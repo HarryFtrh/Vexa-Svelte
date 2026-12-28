@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowLeft, CheckCircle2, RotateCw, Sparkles } from '@lucide/svelte';
+  import { ArrowLeft, CheckCircle2, RotateCw } from '@lucide/svelte';
   import { withBase } from '#lib/utils/paths';
   import { validateForgotPassword } from '#lib/utils/validation';
   import { VAuthShell, VButton, VInput } from '#lib/components/ui';
@@ -28,18 +28,14 @@
 </script>
 
 <VAuthShell
-  title="Forgot Password?"
+  title="Forgot password?"
   subtitle="Enter your email and we'll send you instructions to reset your password."
 >
-  {#snippet logoIcon()}
-    <Sparkles size={17} />
-  {/snippet}
-
   {#if sent}
-    <div class="border-success/30 bg-success-soft/60 space-y-3 rounded-2xl border p-4">
+    <div class="border-success/30 bg-success-soft/60 space-y-3 rounded-xl border p-4">
       <div class="flex items-start gap-3">
         <span
-          class="bg-success/15 text-success mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
+          class="bg-success/15 text-success mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
         >
           <CheckCircle2 size={16} />
         </span>
@@ -71,14 +67,22 @@
   {/if}
 
   <form class="space-y-4" novalidate onsubmit={submit}>
-    <VInput bind:value={email} label="Work Email" type="email" floating required error={fieldErrors.email} />
-    <VButton type="submit" variant="primary" size="lg" block>Send Reset Link</VButton>
+    <VInput
+      bind:value={email}
+      label="Work Email"
+      type="email"
+      autocomplete="email"
+      floating
+      required
+      error={fieldErrors.email}
+    />
+    <VButton type="submit" variant="primary" size="lg" block>Send reset link</VButton>
   </form>
 
   {#snippet footer()}
     <a
       href={withBase('/auth/login')}
-      class="text-primary inline-flex items-center justify-center gap-1.5 font-semibold hover:underline"
+      class="text-primary inline-flex items-center justify-center gap-1.5 font-medium hover:underline"
     >
       <ArrowLeft size={14} /> Back to login
     </a>

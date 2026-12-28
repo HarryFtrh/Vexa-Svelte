@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { Compass } from '@lucide/svelte';
-  import { VErrorPage } from '#lib/components/ui';
+  import { VButton, VErrorPage } from '#lib/components/ui';
 
   const goBack = () => {
     window.history.back();
@@ -9,22 +8,15 @@
 
 <VErrorPage
   code="404"
-  badge="Not Found"
-  illustration="/illustrations/error-404.webp"
-  illustrationAlt="Page not found illustration"
+  actionLabel="Back to dashboard"
   title="Page not found"
-  description="The page you're looking for doesn't exist or has been moved."
+  description="The link may be broken, or the page has been moved or removed."
 >
-  {#snippet icon()}
-    <Compass size={13} strokeWidth={2} />
-  {/snippet}
+  <p class="text-muted text-xs">
+    Tip: press <kbd class="vexa-kbd">⌘K</kbd> to search any page.
+  </p>
+
   {#snippet actions()}
-    <button
-      type="button"
-      class="vexa-table-row border-border cursor-pointer rounded-lg border px-4 py-2.5 text-xs font-semibold"
-      onclick={goBack}
-    >
-      Go back
-    </button>
+    <VButton variant="secondary" size="md" onclick={goBack}>Go back</VButton>
   {/snippet}
 </VErrorPage>

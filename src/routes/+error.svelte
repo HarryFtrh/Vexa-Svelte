@@ -1,31 +1,25 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { Compass, RotateCw, ServerCrash, ShieldAlert } from '@lucide/svelte';
-  import { VErrorPage } from '#lib/components/ui';
+  import { VButton, VErrorPage } from '#lib/components/ui';
 
   const status = $derived(page.status || 404);
   const isServerError = $derived(status >= 500);
   const isForbidden = $derived(status === 403);
 
-  const badge = $derived(isServerError ? 'Server Error' : isForbidden ? 'Forbidden' : 'Not Found');
-  const illustration = $derived(
-    isServerError
-      ? '/illustrations/error-500.webp'
-      : isForbidden
-        ? '/illustrations/error-403.webp'
-        : '/illustrations/error-404.webp'
-  );
   const title = $derived(
-    isServerError ? 'Internal server error' : isForbidden ? 'Access denied' : 'Page not found'
+    isServerError
+      ? 'Something went wrong'
+      : isForbidden
+        ? "You don't have access to this page"
+        : 'Page not found'
   );
   const description = $derived(
     isServerError
-      ? 'Something went wrong on our end. Please try again in a moment.'
+      ? 'An unexpected error happened on our side. It has been logged automatically.'
       : isForbidden
-        ? "You don't have permission to view this page. Contact your administrator if you think this is a mistake."
-        : "The page you're looking for doesn't exist or has been moved."
+        ? 'This area is limited to Admin and Finance roles. Ask a workspace admin to grant access.'
+        : 'The link may be broken, or the page has been moved or removed.'
   );
-  const tone = $derived<'primary' | 'danger'>(isServerError || isForbidden ? 'danger' : 'primary');
 
   const goBack = () => {
     window.history.back();
@@ -35,34 +29,18 @@
   };
 </script>
 
-<VErrorPage code={String(status)} {badge} {tone} {illustration} {title} {description}>
-  {#snippet icon()}
-    {#if isServerError}
-      <ServerCrash size={13} strokeWidth={2} />
-    {:else if isForbidden}
-      <ShieldAlert size={13} strokeWidth={2} />
-    {:else}
-      <Compass size={13} strokeWidth={2} />
-    {/if}
-  {/snippet}
+<VErrorPage code={String(status)} actionLabel="Back to dashboard" {title} {description}>
+  {#if !isServerError && !isForbidden}
+    <p class="text-muted text-xs">
+      Tip: press <kbd class="vexa-kbd">⌘K</kbd> to search any page.
+    </p>
+  {/if}
+
   {#snippet actions()}
     {#if isServerError}
-      <button
-        type="button"
-        class="vexa-table-row border-border inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-4 py-2.5 text-xs font-semibold"
-        onclick={reload}
-      >
-        <RotateCw size={13} />
-        Try again
-      </button>
+      <VButton variant="secondary" size="md" onclick={reload}>Try again</VButton>
     {:else}
-      <button
-        type="button"
-        class="vexa-table-row border-border cursor-pointer rounded-lg border px-4 py-2.5 text-xs font-semibold"
-        onclick={goBack}
-      >
-        Go back
-      </button>
+      <VButton variant="secondary" size="md" onclick={goBack}>Go back</VButton>
     {/if}
   {/snippet}
 </VErrorPage>
