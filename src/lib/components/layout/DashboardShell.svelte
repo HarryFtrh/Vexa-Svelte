@@ -32,11 +32,8 @@
   let theme = $derived(themeStore.config);
 
   const SECTION_ROOT: Record<string, string> = {
-    dashboards: '/dashboards/analytics',
-    apps: '/apps/users',
-    system: '/system/audit-logs',
-    ui: '/ui/components',
-    pages: '/pages/profile'
+    dashboard: '/dashboard',
+    settings: '/settings'
   };
 
   let currentPath = $derived(stripBase(page.url.pathname));
@@ -157,7 +154,7 @@
 
             {#if theme.layout === 'horizontal'}
               <a
-                href={withBase('/dashboards/analytics')}
+                href={withBase('/dashboard')}
                 class="mr-1 flex shrink-0 items-center gap-2 text-sm font-bold"
               >
                 <span
@@ -247,7 +244,7 @@
     locale={navigationStore.locale}
     onNavigate={navigateTo}
     onToggleLocale={() => navigationStore.toggleLocale()}
-    onOpenCustomizer={() => navigateTo('/pages/settings?tab=appearance')}
+    onOpenCustomizer={() => navigateTo('/settings?tab=appearance')}
   />
   <VShortcutsModal bind:open={navigationStore.shortcutsOpen} />
   <SessionLockModal />

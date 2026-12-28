@@ -33,7 +33,7 @@
 
   const openFullSettings = () => {
     open = false;
-    onNavigate('/pages/settings?tab=appearance');
+    onNavigate('/settings?tab=appearance');
   };
 
   onMount(() => {

@@ -44,7 +44,7 @@
       ? 'justify-center gap-0.5 px-1.5'
       : 'justify-between px-4'}"
   >
-    <a href={withBase('/dashboards/analytics')} class="flex items-center gap-2.5 overflow-hidden">
+    <a href={withBase('/dashboard')} class="flex items-center gap-2.5 overflow-hidden">
       <div
         class="text-primary-foreground shadow-brand bg-primary-gradient flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold"
       >
@@ -177,7 +177,7 @@
     {#if !theme.sidebarCollapsed}
       <div class="bg-sidebar-hover/60 flex items-center gap-2.5 rounded-lg px-2.5 py-2">
         <a
-          href={withBase('/pages/profile')}
+          href={withBase('/settings')}
           class="flex min-w-0 flex-1 items-center gap-2.5"
           onclick={onCloseMobile}
         >
@@ -194,7 +194,7 @@
           </span>
         </a>
         <a
-          href={withBase('/pages/settings')}
+          href={withBase('/settings')}
           class="vexa-focus-ring text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-text flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition"
           title="Workspace Settings"
           aria-label="Workspace Settings"
@@ -206,7 +206,7 @@
     {:else}
       <div class="flex justify-center">
         <a
-          href={withBase('/pages/profile')}
+          href={withBase('/settings')}
           class="vexa-focus-ring bg-primary-gradient text-primary-foreground flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-bold shadow-xs transition hover:opacity-90"
           title="Harry · Profile"
           aria-label="Harry · Profile"

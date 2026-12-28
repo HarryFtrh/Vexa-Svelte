@@ -23,7 +23,7 @@
     if (raw && /^\/(?!\/)/.test(raw)) {
       return raw;
     }
-    return '/dashboards/analytics';
+    return '/dashboard';
   };
 
   const login = async (e: Event) => {

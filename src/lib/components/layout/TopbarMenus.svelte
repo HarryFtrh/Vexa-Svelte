@@ -4,7 +4,7 @@
   import { abilityStore } from '#lib/stores/ability.svelte';
   import { tenantStore } from '#lib/stores/tenant.svelte';
   import { dialog } from '#lib/stores/dialog.svelte';
-  import { Bell, CreditCard, Lock, LogOut, Palette, Settings, User } from '@lucide/svelte';
+  import { Bell, Lock, LogOut, Palette, Settings, User } from '@lucide/svelte';
 
   let { onNavigate }: { onNavigate: (to: string) => void } = $props();
 
@@ -133,7 +133,7 @@
         <button
           type="button"
           class="text-primary cursor-pointer text-xs font-medium hover:underline"
-          onclick={() => go('/pages/notifications')}
+          onclick={() => go('/settings')}
         >
           View all notifications →
         </button>
@@ -179,30 +179,23 @@
       <button
         type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
-        onclick={() => go('/pages/profile')}
+        onclick={() => go('/settings')}
       >
         <User size={14} /> Profile
       </button>
       <button
         type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
-        onclick={() => go('/pages/settings')}
+        onclick={() => go('/settings')}
       >
         <Settings size={14} /> Settings
       </button>
       <button
         type="button"
         class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
-        onclick={() => go('/pages/settings?tab=appearance')}
+        onclick={() => go('/settings?tab=appearance')}
       >
         <Palette size={14} /> Appearance &amp; Theme
-      </button>
-      <button
-        type="button"
-        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
-        onclick={() => go('/pages/billing')}
-      >
-        <CreditCard size={14} /> Billing &amp; Usage
       </button>
       <button
         type="button"
