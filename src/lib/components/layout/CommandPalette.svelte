@@ -2,6 +2,7 @@
   import type { GlobalSearchHit } from '#lib/sdk';
   import { vexaClient } from '#lib/sdk/instance';
   import { themeStore } from '#lib/stores/theme.svelte';
+  import { portal } from '#lib/utils/portal';
   import { Search, X } from '@lucide/svelte';
 
   export interface PaletteRoute {
@@ -120,6 +121,7 @@
 
 {#if open}
   <div
+    {@attach portal()}
     role="dialog"
     aria-modal="true"
     tabindex="-1"

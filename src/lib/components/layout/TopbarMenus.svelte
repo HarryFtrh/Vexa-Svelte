@@ -178,28 +178,28 @@
       </div>
       <button
         type="button"
-        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
+        class="hover:bg-subtle hover:text-foreground flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-colors"
         onclick={() => go('/settings')}
       >
         <User size={14} /> Profile
       </button>
       <button
         type="button"
-        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
+        class="hover:bg-subtle hover:text-foreground flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-colors"
         onclick={() => go('/settings')}
       >
         <Settings size={14} /> Settings
       </button>
       <button
         type="button"
-        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
+        class="hover:bg-subtle hover:text-foreground flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-colors"
         onclick={() => go('/settings?tab=appearance')}
       >
         <Palette size={14} /> Appearance &amp; Theme
       </button>
       <button
         type="button"
-        class="vexa-table-row flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs"
+        class="hover:bg-subtle hover:text-foreground flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-colors"
         onclick={lockSession}
       >
         <Lock size={14} /> Lock Screen
@@ -207,7 +207,7 @@
       <div class="border-border my-1 border-t"></div>
       <button
         type="button"
-        class="vexa-table-row text-danger flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium"
+        class="hover:bg-subtle text-danger flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors"
         onclick={() => go('/auth/login')}
       >
         <LogOut size={14} /> Sign out

@@ -222,7 +222,7 @@
             type="button"
             role="option"
             aria-selected={value.includes(opt.value)}
-            class="vexa-table-row flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition"
+            class="hover:bg-subtle flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition-colors"
             onclick={() => toggleOption(opt.value)}
           >
             <div class="min-w-0">

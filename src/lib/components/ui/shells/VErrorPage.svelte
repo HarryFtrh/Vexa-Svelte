@@ -33,7 +33,7 @@
 </script>
 
 <div
-  class="bg-body text-foreground relative flex min-h-screen flex-col items-center justify-center px-6 py-10"
+  class="bg-body text-foreground relative flex min-h-dvh flex-col items-center justify-center px-6 pt-16 pb-10 sm:pt-10"
 >
   <a
     href={withBase('/dashboard')}

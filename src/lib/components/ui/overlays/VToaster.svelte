@@ -10,10 +10,14 @@
     error: 'text-danger',
     default: 'text-foreground'
   };
+
+  const animateList = (el: HTMLElement) => {
+    autoAnimate(el, { duration: 180 });
+  };
 </script>
 
 <div
-  use:autoAnimate={{ duration: 180 }}
+  {@attach animateList}
   aria-live="polite"
   class="vexa-toast-stack pointer-events-none fixed right-4 bottom-4 left-4 z-[100] flex flex-col gap-2 sm:right-5 sm:bottom-5 sm:left-auto sm:w-[340px]"
 >

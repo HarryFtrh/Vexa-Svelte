@@ -470,7 +470,6 @@
                 aria-label="Row density"
               >
                 {#each densityModes as mode (mode.id)}
-                  {@const Icon = mode.icon}
                   <button
                     type="button"
                     title="{mode.label} density"
@@ -480,7 +479,7 @@
                       : 'text-muted hover:text-foreground'}"
                     onclick={() => (density = mode.id)}
                   >
-                    <Icon size={13} />
+                    <mode.icon size={13} />
                   </button>
                 {/each}
               </div>
@@ -662,12 +661,10 @@
           </tr>
         {:else}
           {#each displayedRows as row, idx (getRowId(row, idx))}
-            {@const rId = getRowId(row, idx)}
-            {@const isSel = selectable && selectedKeys.includes(rId)}
             <tr
-              class="vexa-table-row {isSel ? 'vexa-table-row-selected' : ''} {clickableRows
-                ? 'cursor-pointer'
-                : ''}"
+              class="vexa-table-row {selectable && selectedKeys.includes(getRowId(row, idx))
+                ? 'vexa-table-row-selected'
+                : ''} {clickableRows ? 'cursor-pointer' : ''}"
               onclick={() => clickableRows && onrowclick?.(row)}
             >
               {#if selectable}
@@ -675,14 +672,16 @@
                   <button
                     type="button"
                     role="checkbox"
-                    aria-checked={isSel}
+                    aria-checked={selectedKeys.includes(getRowId(row, idx))}
                     aria-label="Select row"
-                    class="vexa-btn-press vexa-focus-ring flex h-4 w-4 cursor-pointer items-center justify-center rounded-[5px] border {isSel
+                    class="vexa-btn-press vexa-focus-ring flex h-4 w-4 cursor-pointer items-center justify-center rounded-[5px] border {selectedKeys.includes(
+                      getRowId(row, idx)
+                    )
                       ? 'bg-primary-gradient border-primary text-primary-foreground shadow-subtle'
                       : 'bg-input border-border-strong'}"
-                    onclick={() => toggleSelectRow(rId)}
+                    onclick={() => toggleSelectRow(getRowId(row, idx))}
                   >
-                    {#if isSel}
+                    {#if selectedKeys.includes(getRowId(row, idx))}
                       <Check size={11} strokeWidth={2.75} />
                     {/if}
                   </button>

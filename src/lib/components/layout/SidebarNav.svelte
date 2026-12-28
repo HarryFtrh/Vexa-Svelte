@@ -33,7 +33,7 @@
 
 <aside
   data-vexa-shell-sidebar
-  class="bg-sidebar text-sidebar-text border-sidebar-border fixed inset-y-0 left-0 z-50 flex flex-col transition-all duration-200 lg:sticky lg:top-0 lg:h-screen {theme.direction ===
+  class="bg-sidebar text-sidebar-text border-sidebar-border fixed inset-y-0 left-0 z-50 flex flex-col transition-all duration-200 lg:sticky lg:top-0 lg:h-dvh {theme.direction ===
   'rtl'
     ? 'border-l'
     : 'border-r'} {mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}"

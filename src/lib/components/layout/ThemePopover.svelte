@@ -92,7 +92,6 @@
       <div class="space-y-4 p-3.5">
         <div class="border-border bg-subtle grid grid-cols-3 gap-1 rounded-lg border p-1">
           {#each modes as m (m.id)}
-            {@const ModeIcon = m.icon}
             <button
               type="button"
               class="flex cursor-pointer items-center justify-center gap-1.5 rounded-md py-1.5 text-[11px] font-semibold transition {theme.mode ===
@@ -101,7 +100,7 @@
                 : 'text-secondary'}"
               onclick={() => themeStore.set('mode', m.id)}
             >
-              <ModeIcon size={12} />
+              <m.icon size={12} />
               {m.label}
             </button>
           {/each}

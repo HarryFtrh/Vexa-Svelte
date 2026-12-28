@@ -26,8 +26,6 @@
   style="--stepper-cols: {Math.max(1, steps.length)}"
 >
   {#each steps as s, idx (s.title)}
-    {@const active = current >= idx + 1 || completed}
-    {@const done = current > idx + 1 || completed}
     {#if clickable}
       <button
         type="button"
@@ -35,11 +33,14 @@
         onclick={() => onselect?.(idx + 1)}
       >
         <div
-          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-colors {active
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-colors {current >=
+            idx + 1 || completed
             ? 'bg-primary text-primary-foreground'
             : 'bg-subtle text-secondary'}"
         >
-          {#if done}<Check size={16} />{:else}<span class="font-mono-num">{idx + 1}</span>{/if}
+          {#if current > idx + 1 || completed}<Check size={16} />{:else}<span class="font-mono-num">
+              {idx + 1}
+            </span>{/if}
         </div>
         <div class="min-w-0">
           <p class="truncate text-xs font-semibold">{s.title}</p>
@@ -51,11 +52,14 @@
     {:else}
       <div class="flex items-center gap-3 text-left">
         <div
-          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-colors {active
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-colors {current >=
+            idx + 1 || completed
             ? 'bg-primary text-primary-foreground'
             : 'bg-subtle text-secondary'}"
         >
-          {#if done}<Check size={16} />{:else}<span class="font-mono-num">{idx + 1}</span>{/if}
+          {#if current > idx + 1 || completed}<Check size={16} />{:else}<span class="font-mono-num">
+              {idx + 1}
+            </span>{/if}
         </div>
         <div class="min-w-0">
           <p class="truncate text-xs font-semibold">{s.title}</p>

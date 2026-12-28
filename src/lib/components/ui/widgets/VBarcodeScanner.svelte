@@ -102,7 +102,11 @@
   </div>
 
   <div class="border-border bg-input rounded-control relative mb-3 overflow-hidden border">
-    <video bind:this={videoEl} class="h-48 w-full object-cover" class:opacity-30={!scanning} muted playsinline
+    <video
+      bind:this={videoEl}
+      class="h-48 w-full object-cover {scanning ? '' : 'opacity-30'}"
+      muted
+      playsinline
     ></video>
     {#if !scanning}
       <div

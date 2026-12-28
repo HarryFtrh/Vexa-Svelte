@@ -29,7 +29,7 @@
     <button
       type="button"
       aria-label="Clear search"
-      class="vexa-table-row vexa-focus-ring text-muted absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded p-1"
+      class="hover:bg-subtle hover:text-foreground vexa-focus-ring text-muted absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded p-1 transition-colors"
       onclick={() => {
         value = '';
         oninput?.('');

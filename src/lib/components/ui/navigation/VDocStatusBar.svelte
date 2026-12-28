@@ -57,17 +57,17 @@
 
     <ol class="flex flex-wrap items-center gap-1.5">
       {#each steps as step, idx (step.key)}
-        {@const st = stepState(idx)}
         <li class="flex items-center gap-1.5 text-xs">
           <span
-            class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium transition-colors {st ===
-            'done'
+            class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium transition-colors {stepState(
+              idx
+            ) === 'done'
               ? 'bg-success-soft text-success'
-              : st === 'current' && !voided
+              : stepState(idx) === 'current' && !voided
                 ? 'bg-primary text-primary-foreground'
                 : 'bg-subtle text-muted'}"
           >
-            {#if st === 'done'}
+            {#if stepState(idx) === 'done'}
               <Check class="h-3 w-3" />
             {/if}
             {step.label}

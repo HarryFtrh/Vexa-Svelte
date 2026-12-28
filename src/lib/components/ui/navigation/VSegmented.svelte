@@ -70,15 +70,14 @@
     ></span>
   {/if}
   {#each normalized as opt (opt.value)}
-    {@const active = value === opt.value}
     <button
       data-seg-item
       type="button"
-      aria-pressed={active}
+      aria-pressed={value === opt.value}
       class="vexa-btn-press vexa-focus-ring relative z-[1] shrink-0 cursor-pointer rounded-md font-medium whitespace-nowrap transition-colors duration-150 {size ===
       'xs'
         ? 'px-2.5 py-1'
-        : 'px-3 py-1.5'} {active
+        : 'px-3 py-1.5'} {value === opt.value
         ? indicatorReady
           ? accent
             ? 'text-primary-foreground'

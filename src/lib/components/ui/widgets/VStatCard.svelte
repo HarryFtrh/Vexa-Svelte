@@ -34,20 +34,9 @@
   let iconClass = $derived(
     hero ? 'bg-primary-gradient text-primary-foreground shadow-brand' : toneIconClass[tone]
   );
-
-  const onMove = (e: MouseEvent) => {
-    const el = e.currentTarget as HTMLElement;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    el.style.setProperty('--my', `${e.clientY - r.top}px`);
-  };
 </script>
 
-<div
-  role="presentation"
-  class={hero ? 'vexa-card-hero p-5' : 'vexa-card-interactive p-5'}
-  onmousemove={onMove}
->
+<div class={hero ? 'vexa-card-hero p-5' : 'vexa-card-interactive p-5'}>
   <div class="flex items-start justify-between gap-3">
     <span class="text-secondary truncate text-xs font-medium">{label}</span>
     {#if icon}

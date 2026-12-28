@@ -128,30 +128,28 @@
   {/if}
 
   {#each items as item, idx (item.value)}
-    {@const active = value === item.value}
-    {@const TabIcon = item.icon}
     <button
       type="button"
       role="tab"
-      tabindex={active ? 0 : -1}
-      aria-selected={active}
+      tabindex={value === item.value ? 0 : -1}
+      aria-selected={value === item.value}
       disabled={item.disabled}
       class="vexa-btn-press vexa-focus-ring relative z-[1] inline-flex shrink-0 cursor-pointer items-center gap-1.5 text-xs font-semibold whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-45 {grow &&
       orientation === 'horizontal'
         ? 'flex-1 justify-center'
         : ''} {orientation === 'vertical' ? 'w-full justify-start text-left' : ''} {variant === 'underline'
         ? orientation === 'vertical'
-          ? active
+          ? value === item.value
             ? indicatorReady
               ? 'text-primary -ml-px rounded-r-md border-l-2 border-transparent px-3.5 py-2'
               : 'border-primary text-primary -ml-px rounded-r-md border-l-2 px-3.5 py-2'
             : 'text-secondary hover:text-foreground hover:bg-subtle/60 -ml-px rounded-r-md border-l-2 border-transparent px-3.5 py-2'
-          : active
+          : value === item.value
             ? indicatorReady
               ? 'text-primary -mb-px rounded-t-md border-b-2 border-transparent px-3.5 py-2.5'
               : 'border-primary text-primary -mb-px rounded-t-md border-b-2 px-3.5 py-2.5'
             : 'text-secondary hover:text-foreground hover:bg-subtle/60 -mb-px rounded-t-md border-b-2 border-transparent px-3.5 py-2.5'
-        : active
+        : value === item.value
           ? indicatorReady
             ? 'text-primary-foreground rounded-md px-3 py-1.5'
             : 'bg-primary-gradient text-primary-foreground shadow-brand rounded-md px-3 py-1.5'
@@ -159,8 +157,8 @@
       onclick={() => select(item.value)}
       onkeydown={(e) => handleKeydown(e, idx)}
     >
-      {#if TabIcon}
-        <TabIcon size={14} class="shrink-0" />
+      {#if item.icon}
+        <item.icon size={14} class="shrink-0" />
       {/if}
       <span>{item.label}</span>
       {#if item.badge !== undefined}
@@ -168,7 +166,7 @@
           class="font-mono-num rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold transition-colors {orientation ===
           'vertical'
             ? 'ml-auto'
-            : ''} {active
+            : ''} {value === item.value
             ? variant === 'pill'
               ? 'text-primary-foreground bg-white/20'
               : 'bg-primary-soft text-primary'
