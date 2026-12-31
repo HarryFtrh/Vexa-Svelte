@@ -1,10 +1,11 @@
 ---
-name: vexa-template
+name: vexa-svelte
 description: >-
   Complete developer and AI reference for the Vexa Svelte 5 + SvelteKit Enterprise Admin Dashboard
-  template. Activate whenever building new pages, CRUD modules, forms, tables, dialogs, charts,
-  ERP workflows, RBAC permissions, subpath links, or styling inside this repository so you reuse
-  existing V* UI components, stores, SDK utilities, and semantic CSS tokens.
+  template (https://github.com/HarryFtrh/Vexa-Svelte). Activate whenever scaffolding, building,
+  debugging, or extending a Vexa Svelte 5 project (main or starter branch) so you reuse all 65 V*
+  UI components, Svelte 5 rune stores, CASL 7 RBAC, SweetAlert dialog.*(), withBase()/stripBase()
+  subpath helpers, {@attach portal()}, and semantic CSS tokens.
 ---
 
 # Vexa Svelte — Template Reference Skill
