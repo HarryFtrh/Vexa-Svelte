@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.27.0] - 2027-01-01
+
+### Added
+
+- **Consistent Floating Notched-Border Labels**: Enabled `floating = true` by default across all 9 form controls (`VInput`, `VTextarea`, `VSelect`, `VMultiSelect`, `VAsyncSelect`, `VDatePicker`, `VDateRangePicker`, `VCurrencyInput`, `VNumberInput`), plus `revealable` password toggle & `autocomplete` support in `VInput`.
+- **Production Auth, Print & PWA Lifecycle**: Added single-flight silent `refreshToken` queue for concurrent `401` responses in `src/lib/sdk/http.ts` (+ unit tests), safe internal `?redirect=` login flow, `SessionLockModal` (`vexa:session-lock`), `@media print` A4 stylesheet, zero-dependency production PWA service worker (`static/sw.js`), and Playwright `e2e/critical-flows.spec.ts`.
+- **Svelte 5 `{@attach portal()}` & Full-Page Invoice Builder**: Added Svelte 5 attachment portal across all full-screen overlays (`VDrawer`, `VModal`, `VConfirmDialog`, `VDialogHost`, `SessionLockModal`, `CommandPalette`) and replaced the invoice drawer with a full-page 2-column Invoice Builder.
+
+### Changed
+
+- **Zero-Warning Svelte 5 Modernization**: Migrated all `use:` actions to `{@attach ...}` and resolved all `{@const ...}` / `class:` deprecations (`svelte-check`: **0 errors, 0 warnings**).
+- **Floating Glass Shell, DataTable, KPI Sparklines & Auth/Error Redesign**: Achieved 1:1 parity with `vexa-vue` (floating glass topbar, breathable sidebar + User/Role card, `VDataTable` + `VPagination` rows-per-page, Style #3 `VStatCard` mini sparklines, borderless `rounded-md` `VBadge`, split editorial `VAuthShell`, calm `VErrorPage`, mobile `dvh` hardening, and AI-slop/dead-asset removal).
+- **Safe Dependency Updates (`0 vulnerabilities`)**: Updated `svelte 5.64.0`, `@sveltejs/kit 3.7.1`, `@sveltejs/adapter-static 4.0.3`, `@sveltejs/vite-plugin-svelte 7.4.0`, `svelte-check 4.8.2`, `vite 8.4.6`, `@lucide/svelte 1.98.0`, `@tanstack/svelte-table 9.3.8`, `@tanstack/svelte-query 6.4.15`, `@tanstack/svelte-virtual 3.14.7`, `@sentry/browser 11.30.0`, `typescript-eslint 8.79.0`, and `eslint-plugin-svelte 3.26.0`.
+
 ## [2.26.0] - 2026-12-20
 
 ### Added
